@@ -1,1 +1,99 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-clay: var(--surface-clay);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --color-lavender: var(--palette-lavender);
+  --color-pink: var(--palette-pink);
+  --color-mint: var(--palette-mint);
+  --color-yellow: var(--palette-yellow);
+  --color-royal-blue: var(--palette-royal-blue);
+  --color-peach: var(--palette-peach);
+  --color-sky-blue: var(--palette-sky-blue);
+  --color-coral: var(--palette-coral);
+  --color-teal: var(--palette-teal);
+  --color-lilac: var(--palette-lilac);
+  --color-clay-white: var(--palette-clay-white);
+  --color-charcoal: var(--palette-charcoal);
+
+  --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-clay-sm: var(--radius-sm);
+  --radius-clay-md: var(--radius-md);
+  --radius-clay-lg: var(--radius-lg);
+  --radius-clay-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.clay-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-clay-md);
+  border-radius: var(--radius-lg);
+}
+
+.clay-shell {
+  background-color: var(--surface-clay);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-clay-lg);
+  border-radius: var(--radius-xl);
+}
+
+.clay-pill {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-clay-sm);
+  border-radius: var(--radius-pill);
+}
+
+.clay-inset {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-clay-inset);
+}
