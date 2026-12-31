@@ -48,7 +48,7 @@ from app.services.users import UserLifecycleService
 from scripts.bootstrap_admin import bootstrap_platform_admin
 
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL", "")
-TEST_REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+TEST_REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
 
 
 @pytest.fixture(scope="module")
