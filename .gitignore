@@ -50,3 +50,6 @@ test-results/
 
 # Next.js generated type declarations
 next-env.d.ts
+
+# Third-party design reference images (excluded from Git)
+docs/design-references/
