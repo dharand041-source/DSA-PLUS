@@ -59,7 +59,7 @@ class UserRoleResponse(OrmBaseSchema):
 
 class StudentProfileCreate(StrictBaseSchema):
     user_id: uuid.UUID
-    register_number: str = Field(min_length=3, max_length=64)
+    register_number: str = Field(min_length=12, max_length=12, pattern=r"^[0-9]{12}$")
 
 
 class StudentProfileResponse(OrmBaseSchema):
@@ -71,7 +71,12 @@ class StudentProfileResponse(OrmBaseSchema):
 
 class StaffProfileCreate(StrictBaseSchema):
     user_id: uuid.UUID
-    staff_code: str = Field(min_length=3, max_length=64)
+    staff_code: str = Field(min_length=6, max_length=7, pattern=r"^(FD|HOD)[0-9]{4}$")
+
+    @field_validator("staff_code", mode="before")
+    @classmethod
+    def normalize_staff_code(cls, value: str) -> str:
+        return value.strip().upper() if isinstance(value, str) else value
 
 
 class StaffProfileResponse(OrmBaseSchema):

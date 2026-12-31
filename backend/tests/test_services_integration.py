@@ -205,28 +205,29 @@ def test_membership_code_service_collision_retry_and_lifecycle(db_session: Sessi
             membership_code_id=mc1.id, department_id=dept1.id, new_user_id=u2.id
         )
 
-    # Suspend preserves reservation; archive clears holder
+    # Suspend and reactivate preserve permanent holder
     msvc.suspend_code(membership_code_id=mc1.id, reason="Leave")
     assert mc1.current_user_id == u1.id
-    msvc.archive_code(membership_code_id=mc1.id, reason="Graduated")
-    assert mc1.current_user_id is None
+    msvc.reactivate_code(membership_code_id=mc1.id, reason="Returned")
+    assert mc1.current_user_id == u1.id
+    assert mc1.status == "active"
 
-    # Cross-department reassignment rejected
+    # Archive preserves permanent holder and rejects any reassignment
+    msvc.archive_code(membership_code_id=mc1.id, reason="Graduated")
+    assert mc1.current_user_id == u1.id
+
+    with pytest.raises(InvalidLifecycleError):
+        msvc.reassign_archived_code(
+            membership_code_id=mc1.id, department_id=dept1.id, new_user_id=u2.id
+        )
     with pytest.raises(InvalidLifecycleError):
         msvc.reassign_archived_code(
             membership_code_id=mc1.id, department_id=dept2.id, new_user_id=u2.id
         )
 
-    # Reassign mc1 to a 3rd user in same department after archiving mc2
-    u3 = usvc.create_pending_user(
-        UserCreate(email="m3@example.test", full_name="Member 3", primary_department_id=dept1.id)
-    )
-    msvc.reassign_archived_code(
-        membership_code_id=mc1.id, department_id=dept1.id, new_user_id=u3.id, reason="Reassigned"
-    )
     history = msvc.list_history(mc1.id)
     assert len(history) == 4
-    assert {h.action for h in history} == {"assigned", "suspended", "archived", "reassigned"}
+    assert {h.action for h in history} == {"assigned", "suspended", "reactivated", "archived"}
 
 
 def test_enrollment_progression_and_hod_replacement(db_session: Session) -> None:
@@ -337,7 +338,11 @@ def test_audit_service_redacts_secrets_and_openapi_excludes_protected_routes(
     }
 
     openapi = create_app().openapi()
-    assert set(openapi["paths"].keys()) == {"/api/v1/health", "/api/v1/ready"}
+    paths = set(openapi["paths"].keys())
+    assert {"/api/v1/health", "/api/v1/ready", "/api/v1/auth/login", "/api/v1/auth/me"} <= paths
+    assert not any(
+        p.startswith("/api/v1/users") or p.startswith("/api/v1/institutions") for p in paths
+    )
 
 
 def test_uow_commit_and_flush_failure_rollback_and_savepoint_does_not_commit_outer(
@@ -506,28 +511,17 @@ def test_membership_retry_exhaustion_and_concurrent_allocation_and_reassignment(
         finally:
             s_retry.close()
 
-        # 2. Concurrent reassignment of the same archived code via two independent sessions
-        def try_reassign(target_user_id: uuid.UUID) -> str:
-            sess = Session(pg_engine)
-            try:
-                with UnitOfWork(sess):
-                    MembershipCodeService(sess, institution_id=inst_id).reassign_archived_code(
-                        membership_code_id=mc_arch.id,
-                        department_id=dept.id,
-                        new_user_id=target_user_id,
-                    )
-                return "ok"
-            except InvalidLifecycleError:
-                return "rejected"
-            finally:
-                sess.close()
-
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            f1 = pool.submit(try_reassign, u2.id)
-            f2 = pool.submit(try_reassign, u3.id)
-            results = sorted([f1.result(), f2.result()])
-
-        assert results == ["ok", "rejected"]
+        # 2. Archived code reassignment is permanently rejected
+        s_reassign = Session(pg_engine)
+        try:
+            with pytest.raises(InvalidLifecycleError):
+                MembershipCodeService(s_reassign, institution_id=inst_id).reassign_archived_code(
+                    membership_code_id=mc_arch.id,
+                    department_id=dept.id,
+                    new_user_id=u3.id,
+                )
+        finally:
+            s_reassign.close()
 
         # 3. Concurrent allocation for same user across two independent sessions
         def try_allocate_same_user() -> str:

@@ -92,7 +92,16 @@ def test_openapi_disabled_in_production_and_enabled_in_dev() -> None:
     assert dev_client.get("/openapi.json").status_code == 200
     assert dev_client.get("/docs").status_code == 200
 
-    prod_client = TestClient(create_app(Settings(app_env="production")))
+    prod_client = TestClient(
+        create_app(
+            Settings(
+                app_env="production",
+                session_hmac_secret="prod-test-session-hmac-secret-32chars!",
+                csrf_hmac_secret="prod-test-csrf-hmac-secret-32chars-min!",
+                mfa_encryption_key="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            )
+        )
+    )
     assert prod_client.get("/openapi.json").status_code == 404
     assert prod_client.get("/docs").status_code == 404
     assert prod_client.get("/redoc").status_code == 404

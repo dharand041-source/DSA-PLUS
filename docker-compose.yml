@@ -41,6 +41,9 @@ services:
       APP_DEBUG: ${APP_DEBUG:-true}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}
+      SESSION_HMAC_SECRET: ${SESSION_HMAC_SECRET:-dev-only-session-hmac-secret-change-before-prod}
+      CSRF_HMAC_SECRET: ${CSRF_HMAC_SECRET:-dev-only-csrf-hmac-secret-change-before-prod}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-ZGV2LW9ubHktbWZhLWZlcm5ldC1rZXktMzItYnl0ZXM=}
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://dsa_dev:dev_only_local_password@postgres:5432/dsa_virtual_lab}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       READINESS_TIMEOUT_SECONDS: ${READINESS_TIMEOUT_SECONDS:-2.0}

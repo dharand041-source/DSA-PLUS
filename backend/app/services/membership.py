@@ -21,6 +21,12 @@ def generate_membership_code(dept_code: str) -> str:
     return f"DSA-{dept_code.upper()}-{suffix}"
 
 
+def generate_admin_code() -> str:
+    """Generate a cryptographically random DSA-ADM-XXXXXX platform admin identifier."""
+    suffix = "".join(secrets.choice(_CODE_ALPHABET) for _ in range(6))
+    return f"DSA-ADM-{suffix}"
+
+
 class MembershipCodeService:
     """Concurrency-safe membership code allocation and lifecycle transitions."""
 
@@ -121,6 +127,39 @@ class MembershipCodeService:
         )
         return mc
 
+    def reactivate_code(
+        self,
+        *,
+        membership_code_id: uuid.UUID,
+        actor_user_id: uuid.UUID | None = None,
+        reason: str | None = None,
+    ) -> MembershipCode:
+        mc = self.repo.get_by_id_for_update(membership_code_id)
+        if mc is None:
+            raise NotFoundError("Membership code not found")
+        if mc.status != "suspended":
+            raise InvalidLifecycleError("Only suspended membership codes can be reactivated")
+
+        mc.status = "active"
+        self.db.flush()
+
+        self.repo.record_history(
+            membership_code_id=mc.id,
+            department_id=mc.department_id,
+            user_id=mc.current_user_id,
+            action="reactivated",
+            actor_user_id=actor_user_id,
+            reason=reason,
+        )
+        self.audit.record(
+            actor_user_id=actor_user_id,
+            action="membership_code.reactivated",
+            resource_type="membership_code",
+            resource_id=str(mc.id),
+            metadata={"code": mc.code},
+        )
+        return mc
+
     def archive_code(
         self,
         *,
@@ -131,18 +170,16 @@ class MembershipCodeService:
         mc = self.repo.get_by_id_for_update(membership_code_id)
         if mc is None:
             raise NotFoundError("Membership code not found")
-        if mc.status not in {"active", "suspended"} or mc.current_user_id is None:
+        if mc.status not in {"active", "suspended"}:
             raise InvalidLifecycleError("Membership code is already archived")
 
-        previous_holder = mc.current_user_id
         mc.status = "archived"
-        mc.current_user_id = None
         self.db.flush()
 
         self.repo.record_history(
             membership_code_id=mc.id,
             department_id=mc.department_id,
-            user_id=previous_holder,
+            user_id=mc.current_user_id,
             action="archived",
             actor_user_id=actor_user_id,
             reason=reason,
@@ -165,40 +202,9 @@ class MembershipCodeService:
         actor_user_id: uuid.UUID | None = None,
         reason: str | None = None,
     ) -> MembershipCode:
-        mc = self.repo.get_by_id_for_update(membership_code_id)
-        if mc is None:
-            raise NotFoundError("Membership code not found")
-        if mc.status != "archived":
-            raise InvalidLifecycleError("Only archived membership codes can be reassigned")
-        if mc.department_id != department_id:
-            raise InvalidLifecycleError(
-                "Archived membership codes can only be reassigned within the same department"
-            )
-
-        user = self.user_repo.get_user_by_id(new_user_id)
-        if user is None:
-            raise NotFoundError("Target user not found in institution")
-
-        mc.status = "active"
-        mc.current_user_id = new_user_id
-        self.db.flush()
-
-        self.repo.record_history(
-            membership_code_id=mc.id,
-            department_id=mc.department_id,
-            user_id=new_user_id,
-            action="reassigned",
-            actor_user_id=actor_user_id,
-            reason=reason,
+        raise InvalidLifecycleError(
+            "Membership codes are permanent, non-transferable, and cannot be reassigned"
         )
-        self.audit.record(
-            actor_user_id=actor_user_id,
-            action="membership_code.reassigned",
-            resource_type="membership_code",
-            resource_id=str(mc.id),
-            metadata={"code": mc.code, "department_id": str(mc.department_id)},
-        )
-        return mc
 
     def list_history(self, membership_code_id: uuid.UUID) -> list[MembershipCodeHistory]:
         return self.repo.list_history(membership_code_id)

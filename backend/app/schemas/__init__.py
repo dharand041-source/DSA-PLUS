@@ -30,7 +30,6 @@ from app.schemas.common import (
 from app.schemas.membership import (
     MembershipCodeAllocate,
     MembershipCodeHistoryResponse,
-    MembershipCodeReassign,
     MembershipCodeResponse,
     MembershipCodeTransition,
 )
@@ -63,7 +62,6 @@ __all__ = [
     "InstitutionResponse",
     "MembershipCodeAllocate",
     "MembershipCodeHistoryResponse",
-    "MembershipCodeReassign",
     "MembershipCodeResponse",
     "MembershipCodeTransition",
     "OrmBaseSchema",

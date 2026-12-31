@@ -103,7 +103,7 @@ docker compose exec -T backend python -m scripts.seed
 
 ## Current Milestone Status
 
-- **Milestone 4 — Backend API Architecture**: Completed on branch `feature/backend-api`. See [docs/backend-api-architecture.md](docs/backend-api-architecture.md) and [docs/database-architecture.md](docs/database-architecture.md).
+- **Milestone 5 — Authentication, Sessions, Staff TOTP & RBAC**: Completed on branch `feature/authentication`. See [docs/authentication-architecture.md](docs/authentication-architecture.md), [docs/backend-api-architecture.md](docs/backend-api-architecture.md), and [docs/database-architecture.md](docs/database-architecture.md).
 
 ## Troubleshooting
 
