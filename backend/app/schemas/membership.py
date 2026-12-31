@@ -16,19 +16,13 @@ class MembershipCodeTransition(StrictBaseSchema):
     reason: str | None = Field(default=None, max_length=255)
 
 
-class MembershipCodeReassign(StrictBaseSchema):
-    department_id: uuid.UUID
-    new_user_id: uuid.UUID
-    reason: str | None = Field(default=None, max_length=255)
-
-
 class MembershipCodeResponse(OrmBaseSchema):
     id: uuid.UUID
     institution_id: uuid.UUID
     department_id: uuid.UUID
     code: str
     status: str
-    current_user_id: uuid.UUID | None
+    current_user_id: uuid.UUID
     created_at: datetime
     updated_at: datetime
 

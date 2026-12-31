@@ -28,12 +28,59 @@ class Settings(BaseSettings):
     readiness_timeout_seconds: float = 2.0
     enable_openapi_docs: bool | None = None
 
+    # Authentication & Cryptography (separate keys per purpose)
+    session_hmac_secret: str = "dev-only-session-hmac-secret-change-before-prod"
+    csrf_hmac_secret: str = "dev-only-csrf-hmac-secret-change-before-prod"
+    mfa_encryption_key: str = "ZGV2LW9ubHktbWZhLWZlcm5ldC1rZXktMzItYnl0ZXM="
+
+    session_cookie_name: str = "dsa_session"
+    mfa_challenge_cookie_name: str = "dsa_mfa_challenge"
+    csrf_cookie_name: str = "dsa_csrf"
+    cookie_secure: bool | None = None
+
+    session_idle_timeout_minutes: int = 30
+    session_absolute_timeout_hours: int = 12
+    session_renew_threshold_minutes: int = 20
+    mfa_challenge_ttl_minutes: int = 5
+    activation_token_ttl_hours: int = 24
+    recovery_token_ttl_minutes: int = 30
+
+    trusted_proxy_ips: list[str] = Field(default_factory=lambda: ["127.0.0.1", "::1"])
+    dev_token_delivery_enabled: bool = False
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env.lower() == "production"
+
+    @property
+    def effective_cookie_secure(self) -> bool:
+        if self.cookie_secure is not None:
+            return self.cookie_secure
+        return self.is_production
+
     @property
     def openapi_enabled(self) -> bool:
         """Enable OpenAPI docs in non-production unless explicitly overridden."""
         if self.enable_openapi_docs is not None:
             return self.enable_openapi_docs
-        return self.app_env.lower() != "production"
+        return not self.is_production
+
+    def validate_production_security(self) -> None:
+        """Fail closed at startup if production security configuration is unsafe."""
+        if not self.is_production:
+            return
+        if "dev-only" in self.session_hmac_secret or len(self.session_hmac_secret) < 32:
+            raise RuntimeError("Production SESSION_HMAC_SECRET is missing or insecure")
+        if "dev-only" in self.csrf_hmac_secret or len(self.csrf_hmac_secret) < 32:
+            raise RuntimeError("Production CSRF_HMAC_SECRET is missing or insecure")
+        if self.mfa_encryption_key == "ZGV2LW9ubHktbWZhLWZlcm5ldC1rZXktMzItYnl0ZXM=":
+            raise RuntimeError("Production MFA_ENCRYPTION_KEY is missing or insecure")
+        if not self.effective_cookie_secure:
+            raise RuntimeError("Production COOKIE_SECURE must be enabled")
+        if not self.allowed_origins or "*" in self.allowed_origins:
+            raise RuntimeError("Production ALLOWED_ORIGINS must be explicit without wildcards")
+        if self.dev_token_delivery_enabled:
+            raise RuntimeError("dev_token_delivery_enabled must be False in production")
 
 
 @lru_cache

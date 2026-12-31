@@ -10,6 +10,7 @@ from app.core.middleware import RequestContextMiddleware
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     resolved_settings = settings or get_settings()
+    resolved_settings.validate_production_security()
 
     application = FastAPI(
         title=resolved_settings.app_name,

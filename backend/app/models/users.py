@@ -6,11 +6,9 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
-    Index,
     String,
     UniqueConstraint,
     func,
-    text,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -56,6 +54,16 @@ class User(Base, TimestampMixin):
             "primary_department_id IS NULL OR institution_id IS NOT NULL",
             name="user_dept_requires_institution",
         ),
+        CheckConstraint(
+            "admin_code IS NULL OR "
+            "(institution_id IS NULL AND admin_code ~ '^DSA-ADM-[A-Z0-9]{6}$')",
+            name="user_admin_code_valid",
+        ),
+        CheckConstraint(
+            "admin_login_id IS NULL OR "
+            "(institution_id IS NULL AND admin_login_id ~ '^ADM[0-9]{4}$')",
+            name="user_admin_login_id_valid",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -68,6 +76,8 @@ class User(Base, TimestampMixin):
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     full_name: Mapped[str] = mapped_column(String(200), nullable=False)
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    admin_code: Mapped[str | None] = mapped_column(String(24), unique=True, nullable=True)
+    admin_login_id: Mapped[str | None] = mapped_column(String(16), unique=True, nullable=True)
     status: Mapped[str] = mapped_column(
         String(32), default="pending_activation", nullable=False
     )
@@ -143,6 +153,11 @@ class StudentProfile(Base, TimestampMixin):
             name="fk_student_profiles_user_inst",
         ),
         UniqueConstraint("institution_id", "register_number", name="uq_student_register_per_inst"),
+        UniqueConstraint("register_number", name="uq_student_register_global"),
+        CheckConstraint(
+            "register_number ~ '^[0-9]{12}$'",
+            name="student_register_number_12_digits",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -161,6 +176,11 @@ class StaffProfile(Base, TimestampMixin):
             name="fk_staff_profiles_user_inst",
         ),
         UniqueConstraint("institution_id", "staff_code", name="uq_staff_code_per_inst"),
+        UniqueConstraint("staff_code", name="uq_staff_code_global"),
+        CheckConstraint(
+            "staff_code ~ '^(FD|HOD)[0-9]{4}$'",
+            name="staff_code_format_valid",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -192,19 +212,7 @@ class MembershipCode(Base, TimestampMixin):
             "status IN ('active', 'suspended', 'archived')",
             name="membership_code_status_valid",
         ),
-        CheckConstraint(
-            "("
-            "(status IN ('active', 'suspended') AND current_user_id IS NOT NULL) OR "
-            "(status = 'archived' AND current_user_id IS NULL)"
-            ")",
-            name="membership_code_holder_consistency",
-        ),
-        Index(
-            "uq_membership_active_holder",
-            "current_user_id",
-            unique=True,
-            postgresql_where=text("current_user_id IS NOT NULL"),
-        ),
+        UniqueConstraint("current_user_id", name="uq_membership_codes_owner"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -212,14 +220,14 @@ class MembershipCode(Base, TimestampMixin):
     department_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
     code: Mapped[str] = mapped_column(String(24), unique=True, nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="active", nullable=False)
-    current_user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    current_user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
 
 
 class MembershipCodeHistory(Base):
     __tablename__ = "membership_code_history"
     __table_args__ = (
         CheckConstraint(
-            "action IN ('assigned', 'suspended', 'archived', 'reassigned')",
+            "action IN ('assigned', 'suspended', 'reactivated', 'archived', 'reassigned')",
             name="membership_history_action_valid",
         ),
     )

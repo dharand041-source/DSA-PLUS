@@ -41,6 +41,14 @@ class MembershipRepository(ScopedRepository):
             )
         )
 
+    def get_by_user_id(self, user_id: uuid.UUID) -> MembershipCode | None:
+        return self.db.scalar(
+            select(MembershipCode).where(
+                MembershipCode.current_user_id == user_id,
+                MembershipCode.institution_id == self.institution_id,
+            )
+        )
+
     def record_history(
         self,
         *,

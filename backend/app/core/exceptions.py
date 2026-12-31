@@ -80,6 +80,10 @@ def register_exception_handlers(application: FastAPI) -> None:
 
     @application.exception_handler(AppError)
     async def handle_app_error(request: Request, exc: AppError) -> JSONResponse:
+        headers: dict[str, str] | None = None
+        retry_after = getattr(exc, "retry_after_seconds", None)
+        if retry_after is not None:
+            headers = {"Retry-After": str(retry_after)}
         return JSONResponse(
             status_code=exc.status_code,
             content=build_error_payload(
@@ -88,6 +92,7 @@ def register_exception_handlers(application: FastAPI) -> None:
                 request_id=_get_request_id(request),
                 details=exc.details,
             ),
+            headers=headers,
         )
 
     @application.exception_handler(RequestValidationError)

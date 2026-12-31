@@ -428,29 +428,19 @@ def test_membership_code_lifecycle_and_cross_dept_rejection(db_session: Session)
     db_session.flush()
     assert mc.current_user_id == u1.id
 
-    # Archive clears holder before reassignment
+    # Archive preserves permanent owner
     mc.status = "archived"
-    mc.current_user_id = None
     db_session.flush()
+    assert mc.current_user_id == u1.id
 
-    # Reassign within same institution & department to u2, preserving history
-    mc.status = "active"
-    mc.current_user_id = u2.id
-    db_session.add(
-        MembershipCodeHistory(
-            membership_code_id=mc.id,
-            institution_id=h["institution_id"],
-            department_id=h["department_id"],
-            user_id=u2.id,
-            action="reassigned",
-        )
-    )
-    db_session.flush()
+    # Transferring ownership is blocked at database level by immutable trigger
+    from sqlalchemy.exc import DBAPIError
 
-    history = db_session.scalars(
-        select(MembershipCodeHistory).where(MembershipCodeHistory.membership_code_id == mc.id)
-    ).all()
-    assert [entry.action for entry in history] == ["assigned", "reassigned"]
+    with pytest.raises(DBAPIError), db_session.begin_nested():
+        mc.current_user_id = u2.id
+        db_session.flush()
+    db_session.refresh(mc)
+    assert mc.current_user_id == u1.id
 
     # Cross-institution department on membership code rejected
     inst_b = _create_hierarchy(db_session, "MB")
@@ -461,7 +451,7 @@ def test_membership_code_lifecycle_and_cross_dept_rejection(db_session: Session)
                 department_id=inst_b["department_id"],
                 code="DSA-DM1-XYZ999",
                 status="archived",
-                current_user_id=None,
+                current_user_id=u2.id,
             )
         )
         db_session.flush()
@@ -544,6 +534,22 @@ def test_token_and_session_constraints(db_session: Session) -> None:
     db_session.flush()
 
     now = datetime.now(UTC)
+    role = db_session.scalar(select(Role).where(Role.name == "student"))
+    if role is None:
+        role = Role(name="student", scope_type="section", description="Student")
+        db_session.add(role)
+        db_session.flush()
+    ur = UserRole(
+        user_id=user.id,
+        role_id=role.id,
+        role_scope_type="section",
+        scope_level="section",
+        institution_id=h["institution_id"],
+        department_id=h["department_id"],
+    )
+    db_session.add(ur)
+    db_session.flush()
+
     db_session.add(
         AccountToken(
             user_id=user.id,
@@ -555,8 +561,11 @@ def test_token_and_session_constraints(db_session: Session) -> None:
     db_session.add(
         UserSession(
             user_id=user.id,
+            active_user_role_id=ur.id,
             session_token_hash="sha256_session_digest_example_123456",
+            csrf_token_hash="sha256_csrf_digest_example_123456",
             expires_at=now + timedelta(hours=8),
+            idle_expires_at=now + timedelta(minutes=30),
         )
     )
     db_session.flush()
