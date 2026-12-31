@@ -93,9 +93,17 @@ npm test
 npm run build
 ```
 
+## Database Migrations & Synthetic Seed
+
+Run Alembic migrations and the idempotent synthetic development seed inside the `backend` container:
+```powershell
+docker compose exec -T backend alembic upgrade head
+docker compose exec -T backend python -m scripts.seed
+```
+
 ## Current Milestone Status
 
-- **Milestone 1 — Project Foundation**: In progress / verification on branch `setup/project-foundation`.
+- **Milestone 3 — Database Architecture**: Completed on branch `feature/database`. See [docs/database-architecture.md](docs/database-architecture.md) for the ER diagram and data dictionary.
 
 ## Troubleshooting
 
