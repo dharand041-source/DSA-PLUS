@@ -26,6 +26,14 @@ class Settings(BaseSettings):
     )
     redis_url: str = "redis://127.0.0.1:6379/0"
     readiness_timeout_seconds: float = 2.0
+    enable_openapi_docs: bool | None = None
+
+    @property
+    def openapi_enabled(self) -> bool:
+        """Enable OpenAPI docs in non-production unless explicitly overridden."""
+        if self.enable_openapi_docs is not None:
+            return self.enable_openapi_docs
+        return self.app_env.lower() != "production"
 
 
 @lru_cache

@@ -84,5 +84,8 @@ def test_unhandled_exception_returns_generic_500() -> None:
     response = client.get("/api/v1/boom")
 
     assert response.status_code == 500
-    assert response.json() == {"detail": "Internal server error"}
+    payload = response.json()
+    assert payload["error"]["code"] == "INTERNAL_SERVER_ERROR"
+    assert payload["error"]["message"] == "Internal server error"
+    assert payload["error"]["request_id"] == response.headers["X-Request-ID"]
     assert "sensitive internal detail" not in response.text

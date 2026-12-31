@@ -103,7 +103,7 @@ docker compose exec -T backend python -m scripts.seed
 
 ## Current Milestone Status
 
-- **Milestone 3 — Database Architecture**: Completed on branch `feature/database`. See [docs/database-architecture.md](docs/database-architecture.md) for the ER diagram and data dictionary.
+- **Milestone 4 — Backend API Architecture**: Completed on branch `feature/backend-api`. See [docs/backend-api-architecture.md](docs/backend-api-architecture.md) and [docs/database-architecture.md](docs/database-architecture.md).
 
 ## Troubleshooting
 
