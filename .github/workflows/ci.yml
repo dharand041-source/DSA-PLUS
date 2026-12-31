@@ -59,6 +59,43 @@ jobs:
       - name: Run Ruff lint
         run: ruff check app tests
 
+      - name: Verify PostgreSQL connectivity
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://dsa_ci:ci_only_test_password@127.0.0.1:5432/dsa_virtual_lab_test
+        run: |
+          python -c "import os, psycopg; conn = psycopg.connect(os.environ['TEST_DATABASE_URL'].replace('+psycopg', '')); cur = conn.execute('SELECT 1'); assert cur.fetchone() == (1,); conn.close(); print('POSTGRES_OK')"
+
+      - name: Apply Alembic migrations and verify schema on test database
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://dsa_ci:ci_only_test_password@127.0.0.1:5432/dsa_virtual_lab_test
+        run: |
+          alembic -x db_url="$TEST_DATABASE_URL" upgrade head
+          alembic -x db_url="$TEST_DATABASE_URL" current
+          alembic -x db_url="$TEST_DATABASE_URL" check
+
+      - name: Verify required tables and initialize reference roles
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://dsa_ci:ci_only_test_password@127.0.0.1:5432/dsa_virtual_lab_test
+        run: |
+          python -c "
+          import os
+          from sqlalchemy import create_engine, inspect
+          from sqlalchemy.orm import Session
+          from scripts.seed import ROLE_DEFINITIONS
+          from app.models.users import Role
+          engine = create_engine(os.environ['TEST_DATABASE_URL'])
+          tables = set(inspect(engine).get_table_names())
+          for required in ('roles', 'users', 'user_sessions', 'membership_codes'):
+              assert required in tables, f'Missing table: {required}'
+          with Session(engine) as s:
+              for name, scope_type, desc in ROLE_DEFINITIONS:
+                  if s.query(Role).filter_by(name=name).first() is None:
+                      s.add(Role(name=name, scope_type=scope_type, description=desc))
+              s.commit()
+          engine.dispose()
+          print('SCHEMA_AND_ROLES_OK')
+          "
+
       - name: Verify Redis connectivity
         env:
           REDIS_URL: redis://127.0.0.1:6379/0
