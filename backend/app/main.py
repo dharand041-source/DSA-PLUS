@@ -1,35 +1,34 @@
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
+from app.core.exceptions import register_exception_handlers
+from app.core.middleware import RequestContextMiddleware
 
 
-def create_app() -> FastAPI:
+def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the FastAPI application instance."""
-    settings = get_settings()
+    resolved_settings = settings or get_settings()
 
     application = FastAPI(
-        title=settings.app_name,
-        version=settings.app_version,
+        title=resolved_settings.app_name,
+        version=resolved_settings.app_version,
+        docs_url="/docs" if resolved_settings.openapi_enabled else None,
+        redoc_url="/redoc" if resolved_settings.openapi_enabled else None,
+        openapi_url="/openapi.json" if resolved_settings.openapi_enabled else None,
     )
 
+    application.add_middleware(RequestContextMiddleware)
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.allowed_origins,
+        allow_origins=resolved_settings.allowed_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
 
-    @application.exception_handler(Exception)
-    async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
-        return JSONResponse(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"detail": "Internal server error"},
-        )
-
+    register_exception_handlers(application)
     application.include_router(api_router)
     return application
 
