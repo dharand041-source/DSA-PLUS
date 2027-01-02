@@ -1,0 +1,102 @@
+{
+  "id": "c-38",
+  "slug": "priority-queues",
+  "title": "Priority Queues",
+  "module_slug": "trees-and-heaps",
+  "difficulty": "intermediate",
+  "prerequisites": ["heaps"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "heaps",
+  "next_slug": "graph-representations",
+  "learning_objectives": [
+    "Distinguish a Priority Queue (highest/lowest priority first) from a FIFO Queue.",
+    "Implement push (sift-up) and pop-min (swap root with last, sift-down) in O(log n).",
+    "Connect priority queues to Dijkstra's and Prim's algorithms."
+  ],
+  "introduction": "A priority queue is an abstract data type where every element has a priority, and the element with the highest priority (or smallest key in a Min-Priority Queue) is always served first. Binary heaps provide the standard O(log n) implementation.",
+  "real_world_examples": [
+    "Hospital emergency room triage where critical patients are treated before minor injuries."
+  ],
+  "working_principle": "PUSH appends x at the end of the heap array and sifts up while x < parent. POP removes index 0, moves the last element to index 0, and sifts down to restore the heap invariant.",
+  "algorithm_explanation": "Read n operations (PUSH x, POP) on a Min-Priority Queue and print each popped minimum or EMPTY when empty.",
+  "pseudocode": "PUSH(x): append x; sift_up\nPOP(): IF empty RETURN EMPTY; min=h[0]; h[0]=h.pop(); sift_down(0); RETURN min",
+  "dry_run": [
+    {"step": 1, "state": "PUSH 15, PUSH 4, PUSH 9", "explanation": "Min-heap root becomes 4."},
+    {"step": 2, "state": "POP, POP, POP, POP", "explanation": "Prints 4, 9, 15, EMPTY."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(log n)",
+    "worst_time": "O(log n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Peek is O(1); push and pop take O(log n) time."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int n, h[100], sz = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    char op[16];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%15s\", op);\n        if (strcmp(op, \"PUSH\") == 0) {\n            int x; scanf(\"%d\", &x);\n            int cur = sz++; h[cur] = x;\n            while (cur > 0) {\n                int p = (cur - 1) / 2;\n                if (h[p] <= h[cur]) break;\n                int t = h[p]; h[p] = h[cur]; h[cur] = t; cur = p;\n            }\n        } else if (strcmp(op, \"POP\") == 0) {\n            if (sz == 0) printf(\"EMPTY\\n\");\n            else {\n                printf(\"%d\\n\", h[0]);\n                h[0] = h[--sz];\n                int cur = 0;\n                while (1) {\n                    int sm = cur, l = 2 * cur + 1, r = 2 * cur + 2;\n                    if (l < sz && h[l] < h[sm]) sm = l;\n                    if (r < sz && h[r] < h[sm]) sm = r;\n                    if (sm == cur) break;\n                    int t = h[cur]; h[cur] = h[sm]; h[sm] = t; cur = sm;\n                }\n            }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "7\nPUSH 15\nPUSH 4\nPUSH 9\nPOP\nPOP\nPOP\nPOP\n",
+      "expected_output": "4\n9\n15\nEMPTY",
+      "assumptions": ["At most 100 items"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <functional>\n#include <iostream>\n#include <queue>\n#include <string>\n#include <vector>\n\nint main() {\n    int n; if (!(std::cin >> n)) return 0;\n    std::priority_queue<int, std::vector<int>, std::greater<int>> pq;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"PUSH\") { int x; std::cin >> x; pq.push(x); }\n        else if (op == \"POP\") {\n            if (pq.empty()) std::cout << \"EMPTY\\n\";\n            else { std::cout << pq.top() << '\\n'; pq.pop(); }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "7\nPUSH 15\nPUSH 4\nPUSH 9\nPOP\nPOP\nPOP\nPOP\n",
+      "expected_output": "4\n9\n15\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "PriorityQueueDemo",
+      "source_code": "import java.util.PriorityQueue;\nimport java.util.Scanner;\n\npublic class PriorityQueueDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"PUSH\")) pq.offer(sc.nextInt());\n            else if (op.equals(\"POP\")) System.out.println(pq.isEmpty() ? \"EMPTY\" : pq.poll());\n        }\n    }\n}",
+      "sample_input": "7\nPUSH 15\nPUSH 4\nPUSH 9\nPOP\nPOP\nPOP\nPOP\n",
+      "expected_output": "4\n9\n15\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import heapq\nimport sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    pq = []\n    idx = 1\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"PUSH\":\n            heapq.heappush(pq, int(data[idx])); idx += 1\n        elif op == \"POP\":\n            print(heapq.heappop(pq) if pq else \"EMPTY\")\n",
+      "sample_input": "7\nPUSH 15\nPUSH 4\nPUSH 9\nPOP\nPOP\nPOP\nPOP\n",
+      "expected_output": "4\n9\n15\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "EMPTY"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Always retrieves the highest-priority item in O(log n) time."
+  ],
+  "limitations": [
+    "Updating an arbitrary item's priority requires an index map or lazy-deletion entries."
+  ],
+  "common_mistakes": [
+    "Forgetting that C++ std::priority_queue defaults to a Max-Heap unless std::greater<> is passed."
+  ],
+  "practice_exercises": [
+    {
+      "title": "K-th Largest Element",
+      "prompt": "How can a Min-Priority Queue of size k find the k-th largest element in a stream of n numbers?",
+      "hint": "Keep only the k largest elements seen so far; whenever size > k, pop the minimum."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:priority-queues", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:priority-queues", "status": "planned", "target_milestone": 7, "notes": "Priority queue visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:priority-queues", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:priority-queues", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

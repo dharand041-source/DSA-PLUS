@@ -1,0 +1,103 @@
+{
+  "id": "c-09",
+  "slug": "multidimensional-arrays",
+  "title": "Multidimensional Arrays",
+  "module_slug": "arrays-and-strings",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "array-insertion-deletion",
+  "next_slug": "string-operations",
+  "learning_objectives": [
+    "Represent grids and matrices using 2D arrays with row and column indices.",
+    "Understand row-major memory layout and cache-friendly row-by-row traversal.",
+    "Compute row sums or matrix transposes using nested loops."
+  ],
+  "introduction": "A multidimensional array—most commonly a 2D array or matrix—organizes elements in rows and columns. In C, C++, and Python-style contiguous buffers, 2D arrays are stored in row-major order, meaning row 0 sits contiguously before row 1.",
+  "real_world_examples": [
+    "A classroom seating chart with R rows and C columns.",
+    "A grayscale image represented as a 2D grid of pixel brightness values."
+  ],
+  "working_principle": "Element (r, c) in an R x C matrix is stored at linear offset r * C + c in row-major order. Traversing rows in the outer loop and columns in the inner loop accesses memory sequentially.",
+  "algorithm_explanation": "Read dimensions R and C and an R x C integer matrix. Compute and print the sum of each row separated by spaces.",
+  "pseudocode": "FOR r <- 0 TO R - 1:\n  row_sum <- 0\n  FOR c <- 0 TO C - 1: row_sum <- row_sum + mat[r][c]\n  PRINT row_sum",
+  "dry_run": [
+    {"step": 1, "state": "R=2, C=3, mat=[[1,2,3],[4,5,6]]", "explanation": "Read 2x3 matrix."},
+    {"step": 2, "state": "r=0: row_sum=6", "explanation": "Sum row 0: 1+2+3=6."},
+    {"step": 3, "state": "r=1: row_sum=15", "explanation": "Sum row 1: 4+5+6=15."}
+  ],
+  "complexity": {
+    "best_time": "O(R * C)",
+    "average_time": "O(R * C)",
+    "worst_time": "O(R * C)",
+    "auxiliary_space": "O(1)"
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    if (scanf(\"%d %d\", &r, &c) != 2 || r <= 0 || c <= 0 || r > 50 || c > 50) return 0;\n    int mat[50][50];\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) scanf(\"%d\", &mat[i][j]);\n    }\n    for (int i = 0; i < r; i++) {\n        long long sum = 0;\n        for (int j = 0; j < c; j++) sum += mat[i][j];\n        printf(\"%lld%s\", sum, (i + 1 == r) ? \"\\n\" : \" \");\n    }\n    return 0;\n}",
+      "sample_input": "2 3\n1 2 3\n4 5 6\n",
+      "expected_output": "6 15",
+      "assumptions": ["1 <= r, c <= 50"],
+      "edge_cases": [
+        {"label": "single-cell", "sample_input": "1 1\n42\n", "expected_output": "42"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int r, c;\n    if (!(std::cin >> r >> c) || r <= 0 || c <= 0) return 0;\n    std::vector<std::vector<int>> mat(r, std::vector<int>(c));\n    for (int i = 0; i < r; ++i)\n        for (int j = 0; j < c; ++j)\n            std::cin >> mat[i][j];\n    for (int i = 0; i < r; ++i) {\n        long long sum = 0;\n        for (int j = 0; j < c; ++j) sum += mat[i][j];\n        std::cout << sum << (i + 1 == r ? '\\n' : ' ');\n    }\n    return 0;\n}",
+      "sample_input": "2 3\n1 2 3\n4 5 6\n",
+      "expected_output": "6 15",
+      "assumptions": ["r >= 1, c >= 1"],
+      "edge_cases": [
+        {"label": "single-cell", "sample_input": "1 1\n42\n", "expected_output": "42"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "MatrixRowSum",
+      "source_code": "import java.util.Scanner;\n\npublic class MatrixRowSum {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] mat = new int[r][c];\n        for (int i = 0; i < r; i++)\n            for (int j = 0; j < c; j++)\n                mat[i][j] = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < r; i++) {\n            long sum = 0;\n            for (int j = 0; j < c; j++) sum += mat[i][j];\n            if (i > 0) sb.append(' ');\n            sb.append(sum);\n        }\n        System.out.println(sb.toString());\n    }\n}",
+      "sample_input": "2 3\n1 2 3\n4 5 6\n",
+      "expected_output": "6 15",
+      "assumptions": ["r >= 1, c >= 1"],
+      "edge_cases": [
+        {"label": "single-cell", "sample_input": "1 1\n42\n", "expected_output": "42"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    r, c = int(data[0]), int(data[1])\n    idx = 2\n    sums = []\n    for _ in range(r):\n        row = [int(x) for x in data[idx:idx + c]]\n        idx += c\n        sums.append(str(sum(row)))\n    print(\" \".join(sums))\n",
+      "sample_input": "2 3\n1 2 3\n4 5 6\n",
+      "expected_output": "6 15",
+      "assumptions": ["r >= 1, c >= 1"],
+      "edge_cases": [
+        {"label": "single-cell", "sample_input": "1 1\n42\n", "expected_output": "42"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Natural representation for tables, grids, and adjacency matrices."
+  ],
+  "limitations": [
+    "Dense R x C allocation wastes memory if most cells are zero (sparse matrices)."
+  ],
+  "common_mistakes": [
+    "Swapping row and column bounds (using mat[c][r] instead of mat[r][c])."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Matrix Transpose",
+      "prompt": "Print the transpose of an R x C matrix by swapping rows and columns.",
+      "hint": "Output has C rows and R columns where out[j][i] = mat[i][j]."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:multidimensional-arrays", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:multidimensional-arrays", "status": "planned", "target_milestone": 7, "notes": "2D grid visualizer in Milestone 7"},
+  "code_mentor_ref": {"ref_id": "mentor:multidimensional-arrays", "status": "planned", "target_milestone": 7, "notes": "Code Mentor annotations in Milestone 7"},
+  "viva_ref": {"ref_id": "viva:multidimensional-arrays", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

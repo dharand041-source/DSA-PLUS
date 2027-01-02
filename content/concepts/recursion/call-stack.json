@@ -1,0 +1,102 @@
+{
+  "id": "c-19",
+  "slug": "call-stack",
+  "title": "Call Stack",
+  "module_slug": "recursion",
+  "difficulty": "intermediate",
+  "prerequisites": ["recursive-calls"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "recursive-calls",
+  "next_slug": "recursive-problem-solving",
+  "learning_objectives": [
+    "Explain how stack frames store local variables and return addresses during recursion.",
+    "Trace LIFO push and pop order of recursive calls.",
+    "Predict output order when statements appear before vs after a recursive call."
+  ],
+  "introduction": "Whenever a function is called, the runtime pushes a stack frame onto the call stack to hold its parameters, local variables, and return address. When the function returns, its frame is popped in Last-In, First-Out (LIFO) order.",
+  "real_world_examples": [
+    "Pausing a book to read a footnote, pausing the footnote to check a glossary entry, and returning in reverse order."
+  ],
+  "working_principle": "Code before the recursive call executes while frames are pushed (descending). Code after the recursive call executes while frames are popped (unwinding). Printing n after rec(n - 1) produces ascending 1..n, whereas printing before produces descending n..1.",
+  "algorithm_explanation": "Read n and print numbers from 1 to n in ascending order by placing the print statement after the recursive call.",
+  "pseudocode": "PRINT_ASC(n):\n  IF n <= 0 THEN RETURN\n  PRINT_ASC(n - 1)\n  PRINT n",
+  "dry_run": [
+    {"step": 1, "state": "push PRINT_ASC(3) -> (2) -> (1) -> (0)", "explanation": "Frames stack up until n == 0 returns."},
+    {"step": 2, "state": "pop (1), (2), (3)", "explanation": "Prints 1, then 2, then 3 during unwinding."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(n)",
+    "notes": "Maximum call stack depth is n + 1 frames."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nvoid print_asc(int n, int max_n) {\n    if (n <= 0) return;\n    print_asc(n - 1, max_n);\n    printf(\"%d%c\", n, n == max_n ? '\\n' : ' ');\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 1000) return 0;\n    print_asc(n, n);\n    return 0;\n}",
+      "sample_input": "4\n",
+      "expected_output": "1 2 3 4",
+      "assumptions": ["1 <= n <= 1000"],
+      "edge_cases": [
+        {"label": "single-step", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nvoid print_asc(int n, int max_n) {\n    if (n <= 0) return;\n    print_asc(n - 1, max_n);\n    std::cout << n << (n == max_n ? '\\n' : ' ');\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    print_asc(n, n);\n    return 0;\n}",
+      "sample_input": "4\n",
+      "expected_output": "1 2 3 4",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-step", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "CallStackDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class CallStackDemo {\n    static void printAsc(int n, int maxN, StringBuilder sb) {\n        if (n <= 0) return;\n        printAsc(n - 1, maxN, sb);\n        if (sb.length() > 0) sb.append(' ');\n        sb.append(n);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        StringBuilder sb = new StringBuilder();\n        printAsc(n, n, sb);\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4\n",
+      "expected_output": "1 2 3 4",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-step", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef print_asc(n: int, out: list[str]) -> None:\n    if n <= 0:\n        return\n    print_asc(n - 1, out)\n    out.append(str(n))\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    if n > 0:\n        out: list[str] = []\n        print_asc(n, out)\n        print(\" \".join(out))\n",
+      "sample_input": "4\n",
+      "expected_output": "1 2 3 4",
+      "assumptions": ["1 <= n <= 900"],
+      "edge_cases": [
+        {"label": "single-step", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Implicit call stack eliminates manual stack management in tree and graph algorithms."
+  ],
+  "limitations": [
+    "Deep recursion (e.g., > 1000 frames in Python) can trigger RecursionError / stack overflow."
+  ],
+  "common_mistakes": [
+    "Assuming all recursive functions use O(1) space without counting call stack frames."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Descending Order",
+      "prompt": "How do you change print_asc to print n down to 1?",
+      "hint": "Move the print statement before the recursive call."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:call-stack", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:call-stack", "status": "planned", "target_milestone": 7, "notes": "Call stack frame visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:call-stack", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:call-stack", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

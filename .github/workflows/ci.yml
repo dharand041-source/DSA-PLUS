@@ -57,7 +57,12 @@ jobs:
           pip install --no-deps -e .
 
       - name: Run Ruff lint
-        run: ruff check app tests
+        run: ruff check app tests alembic scripts
+
+      - name: Validate curriculum content and quiz banks
+        run: |
+          python -m scripts.validate_content --strict-release
+          python -m scripts.validate_quizzes --bank both
 
       - name: Verify PostgreSQL connectivity
         env:

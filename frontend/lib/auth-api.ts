@@ -66,6 +66,10 @@ export function clearClientAuthState(): void {
   memoryCsrfToken = null;
 }
 
+export function getClientCsrfToken(): string | null {
+  return memoryCsrfToken ?? readCsrfCookie();
+}
+
 async function authFetch<T>(
   path: string,
   options: RequestInit & { includeCsrf?: boolean } = {},

@@ -1,0 +1,268 @@
+{
+  "concept_slug": "intro-algorithms",
+  "module_slug": "dsa-foundations",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Define an algorithm and list its five essential properties: input, output, definiteness, finiteness, and effectiveness."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Introduction to Algorithms regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Introduction to Algorithms."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in DSA Foundations."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Introduction to Algorithms focuses on: Define an algorithm and list its five essential properties: input, output, definiteness, finiteness, and effectiveness.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "A cooking recipe lists exact ingredients (input), clear instructions (steps), and a finished dish (output)."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Introduction to Algorithms is: A cooking recipe lists exact ingredients (input), clear instructions (steps), and a finished dish (output).",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "An algorithm breaks a problem into elementary operations that execute in a predictable order."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Introduction to Algorithms, this step is essential because it establishes the core invariant: Every step must be unambiguous (definiteness) and the process must eventually halt (finiteness) for all valid inputs.",
+      "difficulty": "beginner",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Enables reasoning about correctness and performance before coding."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Introduction to Algorithms: Enables reasoning about correctness and performance before coding.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "An algorithm that ignores edge cases such as empty input or negative values can fail when implemented."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: An algorithm that ignores edge cases such as empty input or negative values can fail when implemented.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Writing steps that never terminate (violating finiteness), such as a loop whose counter never advances."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Introduction to Algorithms: Writing steps that never terminate (violating finiteness), such as a loop whose counter never advances.",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "Why is Introduction to Algorithms classified as a foundational theoretical concept in DSA Foundations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only applies to GPU shader pipelines."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It replaces asymptotic analysis with wall-clock stopwatch timing."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It builds the analytical vocabulary needed to evaluate algorithms before coding."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It requires compiling four separate kernel modules."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Introduction to Algorithms is theoretical and establishes core analytical principles in DSA Foundations.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "Which secondary objective is covered in Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skipping base-case verification in proofs."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Distinguish between an algorithm (logic) and a program (language-specific implementation)."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Hardcoding magic constants for every test input."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Ignoring memory footprint during algorithm selection."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Another objective of Introduction to Algorithms is: Distinguish between an algorithm (logic) and a program (language-specific implementation).",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "When solving 'Spot the Missing Base Case' in Introduction to Algorithms, what helpful hint applies?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Always validate that at least one element exists before initializing the maximum."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Always assume input size is fixed at 10 elements."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Avoid comparing different complexity classes."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Ignore worst-case bounds when inputs scale."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Practice guidance: Always validate that at least one element exists before initializing the maximum.",
+      "difficulty": "beginner",
+      "category": "operations"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "Which best practice helps avoid errors when applying Introduction to Algorithms?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Rely solely on hardware clock speed instead of algorithmic analysis."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Assume every operation takes constant O(1) time without checking."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Skip testing boundary inputs after writing pseudocode."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Always validate that at least one element exists before initializing the maximum."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Recommended practice: Always validate that at least one element exists before initializing the maximum.",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import sys
 
 import pytest
 
+from tests.test_quiz_engine import pg_engine, quiz_env  # noqa: F401
+
 
 @pytest.fixture(scope="session", autouse=True)
 def ensure_disposable_test_schema() -> None:

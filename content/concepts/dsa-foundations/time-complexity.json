@@ -1,0 +1,53 @@
+{
+  "id": "c-03",
+  "slug": "time-complexity",
+  "title": "Time Complexity",
+  "module_slug": "dsa-foundations",
+  "difficulty": "beginner",
+  "prerequisites": ["intro-algorithms"],
+  "content_version": "1.0.0",
+  "is_theoretical": true,
+  "previous_slug": "intro-algorithms",
+  "next_slug": "space-complexity",
+  "learning_objectives": [
+    "Explain why we measure operation growth rather than wall-clock seconds.",
+    "Count primitive operations in simple loops and nested loops as a function of input size n.",
+    "Identify constant, linear, logarithmic, and quadratic growth patterns."
+  ],
+  "introduction": "Time complexity measures how the number of basic operations performed by an algorithm grows as the input size n increases. Instead of timing a program in seconds—which depends on CPU speed, compiler flags, and background load—time complexity gives a hardware-independent way to compare algorithms.",
+  "real_world_examples": [
+    "Checking the first page of a dictionary takes constant effort regardless of dictionary size.",
+    "Reading every name on an attendance sheet grows linearly with the number of students."
+  ],
+  "working_principle": "We count how many times key operations (comparisons, assignments, arithmetic steps) execute in terms of input size n. A single loop over n items performs roughly n steps, whereas two nested loops of size n perform roughly n * n steps.",
+  "advantages": [
+    "Predicts whether an algorithm will scale from 100 items to 1,000,000 items.",
+    "Independent of hardware, operating system, and programming language."
+  ],
+  "limitations": [
+    "Ignores constant factors and CPU cache effects that can matter for very small inputs."
+  ],
+  "common_mistakes": [
+    "Assuming two sequential loops of size n give quadratic O(n^2) time; sequential loops add (n + n = 2n), which is still linear.",
+    "Measuring execution in milliseconds and treating it as time complexity."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Loop Operations",
+      "prompt": "Determine how many times the print statement executes when an outer loop runs n times and an inner loop runs 5 times.",
+      "hint": "5 is a constant, so 5 * n grows linearly with n."
+    }
+  ],
+  "quiz_ref": {
+    "ref_id": "quiz:time-complexity",
+    "status": "planned",
+    "target_milestone": 6,
+    "notes": "10-question assessment bank in Phase 6.7"
+  },
+  "viva_ref": {
+    "ref_id": "viva:time-complexity",
+    "status": "planned",
+    "target_milestone": 10,
+    "notes": "Viva questions in Milestone 10"
+  }
+}

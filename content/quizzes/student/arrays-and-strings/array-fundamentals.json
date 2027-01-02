@@ -1,0 +1,268 @@
+{
+  "concept_slug": "array-fundamentals",
+  "module_slug": "arrays-and-strings",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Explain how arrays store elements in contiguous memory locations."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Array Fundamentals regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Array Fundamentals."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Arrays and Strings."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Array Fundamentals focuses on: Explain how arrays store elements in contiguous memory locations.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Numbered lockers along a school hallway: knowing the starting locker number lets you walk straight to locker #14."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Array Fundamentals is: Numbered lockers along a school hallway: knowing the starting locker number lets you walk straight to locker #14.",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Arrays use 0-based indexing in C, C++, Java, and Python."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Array Fundamentals, this step is essential because it establishes the core invariant: Given base address B and element size S, element i sits at memory address B + i * S.",
+      "difficulty": "beginner",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1) random access by index."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Array Fundamentals: O(1) random access by index.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Fixed capacity in static arrays; resizing requires allocating a new array and copying elements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Fixed capacity in static arrays; resizing requires allocating a new array and copying elements.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Accessing index n instead of n - 1 (off-by-one out-of-bounds access)."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Array Fundamentals: Accessing index n instead of n - 1 (off-by-one out-of-bounds access).",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(log n)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Array Fundamentals is O(1). O(1) applies to indexed read/write; allocating an array of size n takes O(n) total space.",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Array Fundamentals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n + k)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Array Fundamentals is O(1). O(1) applies to indexed read/write; allocating an array of size n takes O(n) total space.",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Array Fundamentals at step 1 (n=4, arr=[10, 20, 30, 40], k=2), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Array allocated with 4 contiguous slots."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: Array allocated with 4 contiguous slots.",
+      "difficulty": "beginner",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Array Fundamentals (out-of-bounds), given input '3 | 5 6 7 | 3', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "INVALID"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'out-of-bounds', the verified program outputs: INVALID.",
+      "difficulty": "beginner",
+      "category": "output"
+    }
+  ]
+}

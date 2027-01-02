@@ -1,0 +1,102 @@
+{
+  "id": "c-28",
+  "slug": "circular-queue",
+  "title": "Circular Queues",
+  "module_slug": "stacks-and-queues",
+  "difficulty": "intermediate",
+  "prerequisites": ["queue-operations"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "queue-operations",
+  "next_slug": "deque",
+  "learning_objectives": [
+    "Use modulo arithmetic (index + 1) % capacity to wrap front and rear around a fixed array.",
+    "Distinguish full vs empty states cleanly using a size counter.",
+    "Handle OVERFLOW and UNDERFLOW in a fixed-capacity ring buffer."
+  ],
+  "introduction": "A circular queue (ring buffer) reuses vacated slots at the front of a fixed-size array by wrapping the rear and front indices modulo the buffer capacity. Tracking count (size) makes distinguishing empty (size == 0) from full (size == cap) unambiguous.",
+  "real_world_examples": [
+    "Audio/video streaming buffers and network packet ring buffers."
+  ],
+  "working_principle": "Initialize front = 0, rear = 0, size = 0. Enqueue checks size == cap (OVERFLOW); otherwise stores buf[rear] = x, sets rear = (rear + 1) % cap, and increments size. Dequeue checks size == 0 (UNDERFLOW); otherwise reads buf[front], sets front = (front + 1) % cap, and decrements size.",
+  "algorithm_explanation": "Read ring buffer capacity cap and n operations (ENQ x, DEQ), printing OVERFLOW when full and dequeued values or UNDERFLOW when empty.",
+  "pseudocode": "ENQ(x): IF size == cap THEN PRINT OVERFLOW ELSE buf[rear]=x; rear=(rear+1)%cap; size++\nDEQ(): IF size == 0 THEN PRINT UNDERFLOW ELSE val=buf[front]; front=(front+1)%cap; size--; PRINT val",
+  "dry_run": [
+    {"step": 1, "state": "cap=2: ENQ 1, ENQ 2, ENQ 3", "explanation": "1 and 2 fit (size=2); ENQ 3 prints OVERFLOW."},
+    {"step": 2, "state": "DEQ, ENQ 4, DEQ, DEQ", "explanation": "DEQ prints 1 (front wraps); ENQ 4 wraps rear to 0; DEQ prints 2, then 4."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "notes": "Fixed O(cap) buffer with zero shifting and O(1) operations."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int cap, n, buf[100], front = 0, rear = 0, size = 0;\n    if (scanf(\"%d %d\", &cap, &n) != 2 || cap <= 0 || cap > 100) return 0;\n    char op[16];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%15s\", op) != 1) break;\n        if (strcmp(op, \"ENQ\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (size == cap) printf(\"OVERFLOW\\n\");\n            else { buf[rear] = x; rear = (rear + 1) % cap; size++; }\n        } else if (strcmp(op, \"DEQ\") == 0) {\n            if (size == 0) printf(\"UNDERFLOW\\n\");\n            else { printf(\"%d\\n\", buf[front]); front = (front + 1) % cap; size--; }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "2 7\nENQ 1\nENQ 2\nENQ 3\nDEQ\nENQ 4\nDEQ\nDEQ\n",
+      "expected_output": "OVERFLOW\n1\n2\n4",
+      "assumptions": ["1 <= cap <= 100"],
+      "edge_cases": [
+        {"label": "empty-ring", "sample_input": "3 1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    int cap, n;\n    if (!(std::cin >> cap >> n) || cap <= 0) return 0;\n    std::vector<int> buf(cap);\n    int front = 0, rear = 0, size = 0;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"ENQ\") {\n            int x; std::cin >> x;\n            if (size == cap) std::cout << \"OVERFLOW\\n\";\n            else { buf[rear] = x; rear = (rear + 1) % cap; ++size; }\n        } else if (op == \"DEQ\") {\n            if (size == 0) std::cout << \"UNDERFLOW\\n\";\n            else { std::cout << buf[front] << '\\n'; front = (front + 1) % cap; --size; }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "2 7\nENQ 1\nENQ 2\nENQ 3\nDEQ\nENQ 4\nDEQ\nDEQ\n",
+      "expected_output": "OVERFLOW\n1\n2\n4",
+      "assumptions": ["cap >= 1"],
+      "edge_cases": [
+        {"label": "empty-ring", "sample_input": "3 1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "CircularQueueDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class CircularQueueDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt(), n = sc.nextInt();\n        if (cap <= 0) return;\n        int[] buf = new int[cap];\n        int front = 0, rear = 0, size = 0;\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"ENQ\")) {\n                int x = sc.nextInt();\n                if (size == cap) System.out.println(\"OVERFLOW\");\n                else { buf[rear] = x; rear = (rear + 1) % cap; size++; }\n            } else if (op.equals(\"DEQ\")) {\n                if (size == 0) System.out.println(\"UNDERFLOW\");\n                else { System.out.println(buf[front]); front = (front + 1) % cap; size--; }\n            }\n        }\n    }\n}",
+      "sample_input": "2 7\nENQ 1\nENQ 2\nENQ 3\nDEQ\nENQ 4\nDEQ\nDEQ\n",
+      "expected_output": "OVERFLOW\n1\n2\n4",
+      "assumptions": ["cap >= 1"],
+      "edge_cases": [
+        {"label": "empty-ring", "sample_input": "3 1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    cap, n = int(data[0]), int(data[1])\n    buf = [0] * cap\n    front = rear = size = 0\n    idx = 2\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"ENQ\":\n            x = int(data[idx]); idx += 1\n            if size == cap:\n                print(\"OVERFLOW\")\n            else:\n                buf[rear] = x; rear = (rear + 1) % cap; size += 1\n        elif op == \"DEQ\":\n            if size == 0:\n                print(\"UNDERFLOW\")\n            else:\n                print(buf[front]); front = (front + 1) % cap; size -= 1\n",
+      "sample_input": "2 7\nENQ 1\nENQ 2\nENQ 3\nDEQ\nENQ 4\nDEQ\nDEQ\n",
+      "expected_output": "OVERFLOW\n1\n2\n4",
+      "assumptions": ["cap >= 1"],
+      "edge_cases": [
+        {"label": "empty-ring", "sample_input": "3 1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Reuses freed array space in O(1) without shifting elements."
+  ],
+  "limitations": [
+    "Fixed maximum capacity unless resized explicitly."
+  ],
+  "common_mistakes": [
+    "Confusing front == rear for both empty and full states when not tracking size."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Wrap-Around Index",
+      "prompt": "If cap = 5, front = 3, and size = 4, which array index holds the next free slot?",
+      "hint": "rear = (front + size) % cap = (3 + 4) % 5 = 2."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:circular-queue", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:circular-queue", "status": "planned", "target_milestone": 7, "notes": "Circular queue visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:circular-queue", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:circular-queue", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -1,0 +1,268 @@
+{
+  "concept_slug": "kruskal-algorithm",
+  "module_slug": "graphs",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Kruskal's Algorithm is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Kruskal's Algorithm is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Kruskal's algorithm finds a Minimum Spanning Tree (MST) by sorting all edges in ascending order of weight and adding each edge to the forest if its endpoints belong to different connected components (checked via Disjoint Set Union)."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Kruskal's Algorithm is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: Kruskal's algorithm finds a Minimum Spanning Tree (MST) by sorting all edges in ascending order of weight and adding each edge to the forest if its endpoints belong to different connected components (checked via Disjoint Set Union).",
+      "difficulty": "advanced",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Kruskal's Algorithm, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Verify connectivity when V - 1 edges have been added."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Verify connectivity when V - 1 edges have been added.",
+      "difficulty": "advanced",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Connecting remote islands with bridges by picking the cheapest bridge first that connects two previously separate island groups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: Connecting remote islands with bridges by picking the cheapest bridge first that connects two previously separate island groups.",
+      "difficulty": "advanced",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the best-case time complexity of Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(E log E)"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Best-case time complexity is O(E log E).",
+      "difficulty": "advanced",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Under typical inputs, what is the average time complexity of Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(E log E)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Average time complexity is O(E log E).",
+      "difficulty": "advanced",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Forgetting to check used == V - 1 when the input graph may be disconnected."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Forgetting to check used == V - 1 when the input graph may be disconnected.",
+      "difficulty": "advanced",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Kruskal's Algorithm when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Simple edge-list implementation; ideal for sparse graphs."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Simple edge-list implementation; ideal for sparse graphs.",
+      "difficulty": "advanced",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Kruskal's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Requires sorting all E edges upfront."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: Requires sorting all E edges upfront.",
+      "difficulty": "advanced",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Kruskal vs Prim', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Prim's with adjacency list/matrix avoids sorting 400,000 edges."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: Prim's with adjacency list/matrix avoids sorting 400,000 edges.",
+      "difficulty": "advanced",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] For Kruskal's Algorithm, given sample input '4 5 | 0 1 1 | 0 2 4 | 1 2 2 | 1 3 5 | 2 3 3', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "6"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Sample execution produces: 6.",
+      "difficulty": "advanced",
+      "category": "output"
+    }
+  ]
+}

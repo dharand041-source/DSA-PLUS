@@ -1,0 +1,104 @@
+{
+  "id": "c-25",
+  "slug": "circular-linked-list",
+  "title": "Circular Linked Lists",
+  "module_slug": "linked-lists",
+  "difficulty": "intermediate",
+  "prerequisites": ["singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "doubly-linked-list",
+  "next_slug": "stack-operations",
+  "learning_objectives": [
+    "Understand how the tail node points back to head instead of NULL.",
+    "Traverse a circular linked list safely using a do-while / stop-at-head condition.",
+    "Identify round-robin scheduling as a classic circular-list use case."
+  ],
+  "introduction": "In a circular linked list, the last node's next pointer points back to the head node instead of NULL, forming a closed ring. Any node can be a starting point to visit the entire list.",
+  "real_world_examples": [
+    "Round-robin CPU task scheduling where each process gets a time slice in turn.",
+    "Turn rotation in a multiplayer board game."
+  ],
+  "working_principle": "Keep head and tail where tail.next == head. To traverse n nodes (or print one full cycle), start at head and stop when cur returns to head.",
+  "algorithm_explanation": "Build a circular singly linked list of n elements and traverse k steps around the ring, printing each visited value.",
+  "pseudocode": "IF head == NULL THEN RETURN\ncur = head\nFOR step = 1 TO k:\n  PRINT cur.data\n  cur = cur.next",
+  "dry_run": [
+    {"step": 1, "state": "ring: 1 -> 2 -> 3 -> (back to 1), k=5", "explanation": "Visits 1, 2, 3, then wraps around to 1, 2."},
+    {"step": 2, "state": "output", "explanation": "1 2 3 1 2."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Visiting one full cycle takes O(n) time and O(1) extra space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\nint main(void) {\n    int n, k;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    Node *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        int x; scanf(\"%d\", &x);\n        Node *node = (Node *)malloc(sizeof(Node));\n        if (!node) return 0;\n        node->data = x;\n        if (!head) { head = tail = node; node->next = head; }\n        else { tail->next = node; tail = node; tail->next = head; }\n    }\n    if (scanf(\"%d\", &k) != 1 || k <= 0) k = n;\n    Node *cur = head;\n    for (int i = 0; i < k; i++) {\n        printf(\"%d%c\", cur->data, i + 1 == k ? '\\n' : ' ');\n        cur = cur->next;\n    }\n    tail->next = NULL;\n    for (Node *p = head; p; ) { Node *nxt = p->next; free(p); p = nxt; }\n    return 0;\n}",
+      "sample_input": "3\n1 2 3\n5\n",
+      "expected_output": "1 2 3 1 2",
+      "assumptions": ["n >= 1", "k >= 1"],
+      "edge_cases": [
+        {"label": "single-node-cycle", "sample_input": "1\n9\n3\n", "expected_output": "9 9 9"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nstruct Node {\n    int data;\n    Node *next;\n    Node(int v) : data(v), next(nullptr) {}\n};\n\nint main() {\n    int n, k;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    Node *head = nullptr, *tail = nullptr;\n    for (int i = 0; i < n; ++i) {\n        int x; std::cin >> x;\n        Node *node = new Node(x);\n        if (!head) { head = tail = node; node->next = head; }\n        else { tail->next = node; tail = node; tail->next = head; }\n    }\n    if (!(std::cin >> k) || k <= 0) k = n;\n    Node *cur = head;\n    for (int i = 0; i < k; ++i) {\n        std::cout << cur->data << (i + 1 == k ? '\\n' : ' ');\n        cur = cur->next;\n    }\n    tail->next = nullptr;\n    for (Node *p = head; p; ) { Node *nxt = p->next; delete p; p = nxt; }\n    return 0;\n}",
+      "sample_input": "3\n1 2 3\n5\n",
+      "expected_output": "1 2 3 1 2",
+      "assumptions": ["n >= 1", "k >= 1"],
+      "edge_cases": [
+        {"label": "single-node-cycle", "sample_input": "1\n9\n3\n", "expected_output": "9 9 9"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "CircularLinkedListDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class CircularLinkedListDemo {\n    static class Node {\n        int data;\n        Node next;\n        Node(int d) { data = d; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        Node head = null, tail = null;\n        for (int i = 0; i < n; i++) {\n            Node node = new Node(sc.nextInt());\n            if (head == null) { head = tail = node; node.next = head; }\n            else { tail.next = node; tail = node; tail.next = head; }\n        }\n        int k = sc.hasNextInt() ? sc.nextInt() : n;\n        StringBuilder sb = new StringBuilder();\n        Node cur = head;\n        for (int i = 0; i < k; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(cur.data);\n            cur = cur.next;\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "3\n1 2 3\n5\n",
+      "expected_output": "1 2 3 1 2",
+      "assumptions": ["n >= 1", "k >= 1"],
+      "edge_cases": [
+        {"label": "single-node-cycle", "sample_input": "1\n9\n3\n", "expected_output": "9 9 9"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\nclass Node:\n    def __init__(self, data: int):\n        self.data = data\n        self.next: Node | None = None\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    if n > 0:\n        head = tail = None\n        for x in data[1:1 + n]:\n            node = Node(int(x))\n            if head is None:\n                head = tail = node\n                node.next = head\n            else:\n                tail.next = node\n                tail = node\n                tail.next = head\n        k = int(data[1 + n]) if len(data) > 1 + n else n\n        out = []\n        cur = head\n        for _ in range(k):\n            out.append(str(cur.data))\n            cur = cur.next\n        print(\" \".join(out))\n",
+      "sample_input": "3\n1 2 3\n5\n",
+      "expected_output": "1 2 3 1 2",
+      "assumptions": ["n >= 1", "k >= 1"],
+      "edge_cases": [
+        {"label": "single-node-cycle", "sample_input": "1\n9\n3\n", "expected_output": "9 9 9"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Natural representation for cyclic buffers and round-robin scheduling."
+  ],
+  "limitations": [
+    "Careless traversal without a stop-at-head check causes an infinite loop."
+  ],
+  "common_mistakes": [
+    "Using while (cur != NULL) on a circular list, which never terminates.",
+    "Forgetting to break the cycle before freeing nodes in C/C++."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Single-Node Circular List",
+      "prompt": "What does head.next point to when a circular linked list has only 1 node?",
+      "hint": "It points to itself (head.next == head)."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:circular-linked-list", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:circular-linked-list", "status": "planned", "target_milestone": 7, "notes": "Circular linked list visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:circular-linked-list", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:circular-linked-list", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

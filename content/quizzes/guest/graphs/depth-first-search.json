@@ -1,0 +1,268 @@
+{
+  "concept_slug": "depth-first-search",
+  "module_slug": "graphs",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Depth-First Search is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Depth-First Search is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Depth-First Search (DFS) explores as far down each branch as possible before backtracking."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Depth-First Search is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: Depth-First Search (DFS) explores as far down each branch as possible before backtracking.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Depth-First Search, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Identify DFS applications: cycle detection, topological sorting, and connected components."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Identify DFS applications: cycle detection, topological sorting, and connected components.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Exploring a maze by following one corridor until a dead end, then backtracking."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: Exploring a maze by following one corridor until a dead end, then backtracking.",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the best-case time complexity of Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(V + E)"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Best-case time complexity is O(V + E).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Under typical inputs, what is the average time complexity of Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(V + E)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Average time complexity is O(V + E).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Omitting the visited check, causing infinite loops on cyclic graphs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Omitting the visited check, causing infinite loops on cyclic graphs.",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Depth-First Search when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Simple recursive structure; ideal for cycle detection, topological sort, and backtracking."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Simple recursive structure; ideal for cycle detection, topological sort, and backtracking.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Depth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Does not guarantee shortest paths in unweighted graphs."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: Does not guarantee shortest paths in unweighted graphs.",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Iterative DFS', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "LIFO pops the last pushed item first, so pushing in reverse pops the smallest neighbor first."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: LIFO pops the last pushed item first, so pushing in reverse pops the smallest neighbor first.",
+      "difficulty": "intermediate",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] For Depth-First Search, given sample input '4 3 | 0 1 | 0 2 | 1 3 | 0', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0 1 3 2"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Sample execution produces: 0 1 3 2.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

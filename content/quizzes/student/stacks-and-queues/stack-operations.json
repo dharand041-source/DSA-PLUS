@@ -1,0 +1,268 @@
+{
+  "concept_slug": "stack-operations",
+  "module_slug": "stacks-and-queues",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Explain the Last-In, First-Out (LIFO) principle of a stack."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Stack Operations regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Stack Operations."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Stacks and Queues."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Stack Operations focuses on: Explain the Last-In, First-Out (LIFO) principle of a stack.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "A stack of plates in a cafeteria: you place a clean plate on top and take the top plate first."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Stack Operations is: A stack of plates in a cafeteria: you place a clean plate on top and take the top plate first.",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Maintain an array stack[0."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Stack Operations, this step is essential because it establishes the core invariant: Maintain an array stack[0..CAP-1] and integer top = -1.",
+      "difficulty": "beginner",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "All core operations (push, pop, peek, isEmpty) take O(1) time."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Stack Operations: All core operations (push, pop, peek, isEmpty) take O(1) time.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Only the top element is directly accessible; searching takes O(n)."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Only the top element is directly accessible; searching takes O(n).",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Popping or peeking without checking whether the stack is empty (underflow)."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Stack Operations: Popping or peeking without checking whether the stack is empty (underflow).",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(log n)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Stack Operations is O(1). Each push, pop, and peek operation runs in O(1) time; stack storage is O(n).",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Stack Operations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n + k)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Stack Operations is O(1). Each push, pop, and peek operation runs in O(1) time; stack storage is O(n).",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Stack Operations at step 1 (PUSH 10, PUSH 20), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "stack=[10, 20], top=1."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: stack=[10, 20], top=1.",
+      "difficulty": "beginner",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Stack Operations (pop-empty), given input '1 | POP', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "UNDERFLOW"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'pop-empty', the verified program outputs: UNDERFLOW.",
+      "difficulty": "beginner",
+      "category": "output"
+    }
+  ]
+}

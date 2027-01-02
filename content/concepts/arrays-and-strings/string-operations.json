@@ -1,0 +1,103 @@
+{
+  "id": "c-10",
+  "slug": "string-operations",
+  "title": "String Operations",
+  "module_slug": "arrays-and-strings",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "multidimensional-arrays",
+  "next_slug": "linear-search",
+  "learning_objectives": [
+    "Understand how strings are stored as character arrays (null-terminated in C, immutable objects in Java/Python).",
+    "Implement two-pointer palindrome checking in O(n) time and O(1) auxiliary space.",
+    "Avoid accidental O(n^2) string concatenation inside loops."
+  ],
+  "introduction": "A string is a sequence of characters. In C, strings are null-terminated char arrays ('\\0' marks the end), while C++ std::string is mutable and Java String / Python str are immutable sequences. Mastering index-based two-pointer traversal solves many string problems cleanly.",
+  "real_world_examples": [
+    "Validating usernames, register numbers, and search queries.",
+    "Checking whether a word or DNA sequence reads the same forward and backward."
+  ],
+  "working_principle": "Using two indices—left starting at 0 and right starting at len - 1—we compare s[left] and s[right] while moving inward until left >= right.",
+  "algorithm_explanation": "Read a single-word string s. Compare characters from both ends moving toward the center. Print PALINDROME if all pairs match, otherwise NOT_PALINDROME.",
+  "pseudocode": "left <- 0; right <- length(s) - 1\nWHILE left < right:\n  IF s[left] != s[right] THEN PRINT 'NOT_PALINDROME'; STOP\n  left <- left + 1; right <- right - 1\nPRINT 'PALINDROME'",
+  "dry_run": [
+    {"step": 1, "state": "s='radar', left=0, right=4", "explanation": "s[0]='r' == s[4]='r'."},
+    {"step": 2, "state": "left=1, right=3", "explanation": "s[1]='a' == s[3]='a'."},
+    {"step": 3, "state": "left=2, right=2", "explanation": "Loop ends; print PALINDROME."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)"
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[1001];\n    if (scanf(\"%1000s\", s) != 1) return 0;\n    size_t left = 0;\n    size_t right = strlen(s);\n    if (right > 0) right--;\n    int ok = 1;\n    while (left < right) {\n        if (s[left] != s[right]) {\n            ok = 0;\n            break;\n        }\n        left++;\n        right--;\n    }\n    printf(\"%s\\n\", ok ? \"PALINDROME\" : \"NOT_PALINDROME\");\n    return 0;\n}",
+      "sample_input": "radar\n",
+      "expected_output": "PALINDROME",
+      "assumptions": ["Non-empty token <= 1000 chars"],
+      "edge_cases": [
+        {"label": "mismatch", "sample_input": "hello\n", "expected_output": "NOT_PALINDROME"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s;\n    if (!(std::cin >> s)) return 0;\n    size_t left = 0;\n    size_t right = s.empty() ? 0 : s.size() - 1;\n    bool ok = true;\n    while (left < right) {\n        if (s[left] != s[right]) {\n            ok = false;\n            break;\n        }\n        ++left;\n        --right;\n    }\n    std::cout << (ok ? \"PALINDROME\" : \"NOT_PALINDROME\") << '\\n';\n    return 0;\n}",
+      "sample_input": "radar\n",
+      "expected_output": "PALINDROME",
+      "assumptions": ["Single non-empty token"],
+      "edge_cases": [
+        {"label": "mismatch", "sample_input": "hello\n", "expected_output": "NOT_PALINDROME"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "StringPalindrome",
+      "source_code": "import java.util.Scanner;\n\npublic class StringPalindrome {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String s = sc.next();\n        int left = 0;\n        int right = s.length() - 1;\n        boolean ok = true;\n        while (left < right) {\n            if (s.charAt(left) != s.charAt(right)) {\n                ok = false;\n                break;\n            }\n            left++;\n            right--;\n        }\n        System.out.println(ok ? \"PALINDROME\" : \"NOT_PALINDROME\");\n    }\n}",
+      "sample_input": "radar\n",
+      "expected_output": "PALINDROME",
+      "assumptions": ["Single non-empty token"],
+      "edge_cases": [
+        {"label": "mismatch", "sample_input": "hello\n", "expected_output": "NOT_PALINDROME"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ns = sys.stdin.read().strip()\nif s:\n    left, right = 0, len(s) - 1\n    ok = True\n    while left < right:\n        if s[left] != s[right]:\n            ok = False\n            break\n        left += 1\n        right -= 1\n    print(\"PALINDROME\" if ok else \"NOT_PALINDROME\")\n",
+      "sample_input": "radar\n",
+      "expected_output": "PALINDROME",
+      "assumptions": ["Single non-empty token"],
+      "edge_cases": [
+        {"label": "mismatch", "sample_input": "hello\n", "expected_output": "NOT_PALINDROME"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Two-pointer scan avoids allocating a reversed copy of the string."
+  ],
+  "limitations": [
+    "In C, omitting space for the '\\0' null terminator causes buffer overflows."
+  ],
+  "common_mistakes": [
+    "Building a string with s = s + ch inside a loop in Java/Python, which can degrade to O(n^2) instead of using StringBuilder or list.append + join."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Vowels",
+      "prompt": "Count the number of vowels in a lowercase string in one O(n) pass.",
+      "hint": "Check each character against 'a', 'e', 'i', 'o', 'u'."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:string-operations", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:string-operations", "status": "planned", "target_milestone": 7, "notes": "Two-pointer string visualizer in Milestone 7"},
+  "code_mentor_ref": {"ref_id": "mentor:string-operations", "status": "planned", "target_milestone": 7, "notes": "Code Mentor annotations in Milestone 7"},
+  "viva_ref": {"ref_id": "viva:string-operations", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

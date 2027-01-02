@@ -1,0 +1,102 @@
+{
+  "id": "c-39",
+  "slug": "greedy-algorithms",
+  "title": "Greedy Algorithms",
+  "module_slug": "algorithmic-techniques",
+  "difficulty": "intermediate",
+  "prerequisites": ["asymptotic-notation", "quick-sort"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "kruskal-algorithm",
+  "next_slug": "backtracking",
+  "learning_objectives": [
+    "Understand the greedy-choice property and optimal substructure.",
+    "Solve Activity Selection by sorting intervals by earliest finish time.",
+    "Recognize when greedy fails (e.g., 0/1 Knapsack) and DP is required instead."
+  ],
+  "introduction": "A greedy algorithm builds a solution step by step by always choosing the locally optimal option without reconsidering past choices. When a problem satisfies the greedy-choice property—such as Activity Selection—this produces the global optimum in O(n log n) time.",
+  "real_world_examples": [
+    "Scheduling the maximum number of non-overlapping meetings in one conference room by picking the meeting that ends earliest."
+  ],
+  "working_principle": "Sort intervals (start, end) by end time ascending. Select the first interval and set last_end = end. For each subsequent interval, if start >= last_end, select it and update last_end = end.",
+  "algorithm_explanation": "Read n intervals (start, end), compute the maximum number of non-overlapping intervals using greedy Activity Selection, and print the count.",
+  "pseudocode": "Sort intervals by end ascending\ncount = 0; last_end = -INF\nFOR (s, e) IN intervals:\n  IF s >= last_end THEN count++; last_end = e\nRETURN count",
+  "dry_run": [
+    {"step": 1, "state": "[(1,4), (3,5), (0,6), (5,7), (8,9)]", "explanation": "Already sorted by end."},
+    {"step": 2, "state": "pick (1,4), skip (3,5) and (0,6), pick (5,7), pick (8,9)", "explanation": "Maximum count = 3."}
+  ],
+  "complexity": {
+    "best_time": "O(n log n)",
+    "average_time": "O(n log n)",
+    "worst_time": "O(n log n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Sorting dominates time; greedy scan takes O(n) time and O(1) extra space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { int s, e; } Act;\nstatic int cmp_a(const void *a, const void *b) { return ((const Act*)a)->e - ((const Act*)b)->e; }\n\nint main(void) {\n    int n; Act a[100];\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) { printf(\"0\\n\"); return 0; }\n    for (int i=0;i<n;i++) scanf(\"%d %d\", &a[i].s, &a[i].e);\n    qsort(a, (size_t)n, sizeof(Act), cmp_a);\n    int cnt = 0, last_e = -1000000000;\n    for (int i=0;i<n;i++) if (a[i].s >= last_e) { cnt++; last_e = a[i].e; }\n    printf(\"%d\\n\", cnt);\n    return 0;\n}",
+      "sample_input": "5\n1 4\n3 5\n0 6\n5 7\n8 9\n",
+      "expected_output": "3",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "all-overlapping", "sample_input": "3\n1 10\n2 9\n3 8\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\n\nint main() {\n    int n; if (!(std::cin >> n) || n <= 0) { std::cout << \"0\\n\"; return 0; }\n    std::vector<std::pair<int, int>> a(n);\n    for (int i=0;i<n;++i) std::cin >> a[i].first >> a[i].second;\n    std::sort(a.begin(), a.end(), [](auto& x, auto& y){ return x.second < y.second; });\n    int cnt = 0, last_e = -1000000000;\n    for (auto& [s, e] : a) if (s >= last_e) { ++cnt; last_e = e; }\n    std::cout << cnt << '\\n';\n    return 0;\n}",
+      "sample_input": "5\n1 4\n3 5\n0 6\n5 7\n8 9\n",
+      "expected_output": "3",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "all-overlapping", "sample_input": "3\n1 10\n2 9\n3 8\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "GreedyAlgorithmsDemo",
+      "source_code": "import java.util.*;\n\npublic class GreedyAlgorithmsDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(); if (n <= 0) { System.out.println(0); return; }\n        int[][] a = new int[n][2];\n        for (int i=0;i<n;i++) { a[i][0]=sc.nextInt(); a[i][1]=sc.nextInt(); }\n        Arrays.sort(a, Comparator.comparingInt(x -> x[1]));\n        int cnt = 0, lastE = Integer.MIN_VALUE;\n        for (int[] act : a) if (act[0] >= lastE) { cnt++; lastE = act[1]; }\n        System.out.println(cnt);\n    }\n}",
+      "sample_input": "5\n1 4\n3 5\n0 6\n5 7\n8 9\n",
+      "expected_output": "3",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "all-overlapping", "sample_input": "3\n1 10\n2 9\n3 8\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    acts = []\n    idx = 1\n    for _ in range(n):\n        acts.append((int(data[idx]), int(data[idx + 1]))); idx += 2\n    acts.sort(key=lambda x: x[1])\n    cnt = 0; last_e = -10**18\n    for s, e in acts:\n        if s >= last_e: cnt += 1; last_e = e\n    print(cnt)\n",
+      "sample_input": "5\n1 4\n3 5\n0 6\n5 7\n8 9\n",
+      "expected_output": "3",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "all-overlapping", "sample_input": "3\n1 10\n2 9\n3 8\n", "expected_output": "1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Fast and simple O(n log n) or O(n) solutions when the greedy-choice property holds."
+  ],
+  "limitations": [
+    "Does not work for all optimization problems (e.g., arbitrary coin denominations or 0/1 Knapsack)."
+  ],
+  "common_mistakes": [
+    "Sorting intervals by start time or duration instead of earliest finish time in Activity Selection."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Counterexample for Start-Time Greedy",
+      "prompt": "Give 3 intervals where picking the earliest start time gives 1 activity instead of the optimal 2.",
+      "hint": "[0, 10], [1, 3], [4, 6]."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:greedy-algorithms", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:greedy-algorithms", "status": "planned", "target_milestone": 7, "notes": "Greedy interval visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:greedy-algorithms", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:greedy-algorithms", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

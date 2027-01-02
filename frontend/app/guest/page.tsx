@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, LogIn } from "lucide-react";
+import { ArrowRight, BookOpen, LogIn } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,10 +35,17 @@ export default function GuestLandingPage() {
             marks, and institutional leaderboards require an authenticated account.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col items-start gap-3">
           <p className="text-sm text-muted-foreground">
             Guest access does not create a server-side session or database account.
           </p>
+          <Button asChild size="sm">
+            <Link href="/guest/concepts">
+              <BookOpen className="size-4" aria-hidden="true" />
+              Explore DSA Learning Roadmap
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </CardContent>
       </Card>
     </main>

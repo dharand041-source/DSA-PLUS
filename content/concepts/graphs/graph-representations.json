@@ -1,0 +1,103 @@
+{
+  "id": "c-41",
+  "slug": "graph-representations",
+  "title": "Graph Representations",
+  "module_slug": "graphs",
+  "difficulty": "intermediate",
+  "prerequisites": ["array-traversal", "singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "disjoint-set-union",
+  "next_slug": "breadth-first-search",
+  "learning_objectives": [
+    "Compare Adjacency Matrix (O(V^2) space) and Adjacency List (O(V + E) space).",
+    "Build an undirected adjacency list from V vertices and E edges.",
+    "Choose the right representation for sparse vs dense graphs."
+  ],
+  "introduction": "A graph G = (V, E) consists of vertices V connected by edges E. The two standard representations are the Adjacency Matrix (a V x V grid) and the Adjacency List (an array of neighbor lists per vertex).",
+  "real_world_examples": [
+    "Road networks connecting cities (sparse graph -> adjacency list).",
+    "Airline flight availability between every pair of hubs (dense graph -> adjacency matrix)."
+  ],
+  "working_principle": "Read V and E, then for each undirected edge (u, v), add v to adj[u] and u to adj[v]. Print each vertex's sorted neighbor list or degree.",
+  "algorithm_explanation": "Read V, E, and E undirected edges (0-indexed), build the adjacency list, and print the degree of each vertex 0..V-1.",
+  "pseudocode": "FOR i = 1 TO E:\n  READ u, v\n  adj[u].append(v); adj[v].append(u)\nFOR u = 0 TO V - 1: PRINT deg(u)",
+  "dry_run": [
+    {"step": 1, "state": "V=4, E=3: (0,1), (0,2), (1,3)", "explanation": "adj[0]=[1,2], adj[1]=[0,3], adj[2]=[0], adj[3]=[1]."},
+    {"step": 2, "state": "degrees", "explanation": "2 2 1 1."}
+  ],
+  "complexity": {
+    "best_time": "O(V + E)",
+    "average_time": "O(V + E)",
+    "worst_time": "O(V + E)",
+    "auxiliary_space": "O(V + E)",
+    "notes": "Adjacency list uses O(V + E) space; adjacency matrix uses O(V^2) space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int V, E, deg[100] = {0};\n    if (scanf(\"%d %d\", &V, &E) != 2 || V <= 0 || V > 100) return 0;\n    for (int i = 0; i < E; i++) {\n        int u, v; scanf(\"%d %d\", &u, &v);\n        if (u >= 0 && u < V && v >= 0 && v < V) { deg[u]++; deg[v]++; }\n    }\n    for (int i = 0; i < V; i++) printf(\"%d%c\", deg[i], i + 1 == V ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n",
+      "expected_output": "2 2 1 1",
+      "assumptions": ["1 <= V <= 100", "0-indexed vertices"],
+      "edge_cases": [
+        {"label": "isolated-vertices", "sample_input": "3 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int V, E; if (!(std::cin >> V >> E) || V <= 0) return 0;\n    std::vector<std::vector<int>> adj(V);\n    for (int i = 0; i < E; ++i) {\n        int u, v; std::cin >> u >> v;\n        adj[u].push_back(v); adj[v].push_back(u);\n    }\n    for (int i = 0; i < V; ++i) std::cout << adj[i].size() << (i + 1 == V ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n",
+      "expected_output": "2 2 1 1",
+      "assumptions": ["0-indexed vertices"],
+      "edge_cases": [
+        {"label": "isolated-vertices", "sample_input": "3 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "GraphRepresentationsDemo",
+      "source_code": "import java.util.*;\n\npublic class GraphRepresentationsDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int V = sc.nextInt(), E = sc.nextInt();\n        List<List<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());\n        for (int i = 0; i < E; i++) {\n            int u = sc.nextInt(), v = sc.nextInt();\n            adj.get(u).add(v); adj.get(v).add(u);\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < V; i++) { if (i > 0) sb.append(' '); sb.append(adj.get(i).size()); }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n",
+      "expected_output": "2 2 1 1",
+      "assumptions": ["0-indexed vertices"],
+      "edge_cases": [
+        {"label": "isolated-vertices", "sample_input": "3 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    V, E = int(data[0]), int(data[1])\n    adj = [[] for _ in range(V)]\n    idx = 2\n    for _ in range(E):\n        u, v = int(data[idx]), int(data[idx + 1]); idx += 2\n        adj[u].append(v); adj[v].append(u)\n    print(\" \".join(str(len(adj[i])) for i in range(V)))\n",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n",
+      "expected_output": "2 2 1 1",
+      "assumptions": ["0-indexed vertices"],
+      "edge_cases": [
+        {"label": "isolated-vertices", "sample_input": "3 0\n", "expected_output": "0 0 0"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Adjacency lists save memory (O(V + E)) and iterate over actual neighbors quickly."
+  ],
+  "limitations": [
+    "Checking if a specific edge (u, v) exists takes O(deg(u)) in an adjacency list vs O(1) in a matrix."
+  ],
+  "common_mistakes": [
+    "Adding only adj[u].push(v) for an undirected graph, forgetting the reverse edge adj[v].push(u)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Directed vs Undirected Degree",
+      "prompt": "For a directed graph with E edges, what is the sum of out-degrees across all vertices?",
+      "hint": "Each directed edge contributes 1 to its source's out-degree, so the sum is E (not 2E)."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:graph-representations", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:graph-representations", "status": "planned", "target_milestone": 7, "notes": "Graph representation visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:graph-representations", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:graph-representations", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

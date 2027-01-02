@@ -1,0 +1,268 @@
+{
+  "concept_slug": "deque",
+  "module_slug": "stacks-and-queues",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Explain how a double-ended queue (deque) supports O(1) insertion and removal at both front and rear."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Deques regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Deques."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Stacks and Queues."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Deques focuses on: Explain how a double-ended queue (deque) supports O(1) insertion and removal at both front and rear.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Sliding-window maximum tracking and work-stealing thread schedulers."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Deques is: Sliding-window maximum tracking and work-stealing thread schedulers.",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using a circular buffer of capacity cap, push_back advances rear = (rear + 1) % cap while push_front steps front backward as front = (front - 1 + cap) % cap before writing."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Deques, this rule ensures the algorithm maintains correctness and expected complexity across valid inputs.",
+      "difficulty": "intermediate",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Unifies stack and queue capabilities with O(1) operations at both ends."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Deques: Unifies stack and queue capabilities with O(1) operations at both ends.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Middle insertions/deletions still take O(n)."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Middle insertions/deletions still take O(n).",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Computing (front - 1) % CAP in C/C++/Java without adding CAP, which yields negative indices."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Deques: Computing (front - 1) % CAP in C/C++/Java without adding CAP, which yields negative indices.",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(log n)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Deques is O(1). All four endpoint operations run in O(1) time.",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Deques?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n + k)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Deques is O(1). All four endpoint operations run in O(1) time.",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Deques at step 1 (PB 10, PF 5, PB 20), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Deque order: [5, 10, 20]."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: Deque order: [5, 10, 20].",
+      "difficulty": "intermediate",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Deques (empty-pop-back), given input '1 | POPB', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "INVALID"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "EMPTY"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'empty-pop-back', the verified program outputs: EMPTY.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

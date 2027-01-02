@@ -1,0 +1,102 @@
+{
+  "id": "c-32",
+  "slug": "hash-tables",
+  "title": "Hash Tables",
+  "module_slug": "hashing",
+  "difficulty": "intermediate",
+  "prerequisites": ["hash-functions"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "hash-functions",
+  "next_slug": "collision-handling",
+  "learning_objectives": [
+    "Understand how a hash table stores key-value pairs in an array of buckets.",
+    "Perform insert, lookup, and delete in O(1) average time.",
+    "Explain load factor (n / M) and why resizing keeps operations fast."
+  ],
+  "introduction": "A hash table combines an array with a hash function to support O(1) average-case insertion, lookup, and deletion by key. When the load factor (items / buckets) grows too high, the table resizes (rehashes) to keep chains short.",
+  "real_world_examples": [
+    "Dictionaries/maps in Python (dict), Java (HashMap), and C++ (unordered_map)."
+  ],
+  "working_principle": "Compute bucket = ((key % M) + M) % M. Store key-value pairs in that bucket. On lookup, hash the key and inspect only that bucket instead of scanning all n entries.",
+  "algorithm_explanation": "Implement a small integer-key hash table with separate buckets supporting PUT k v and GET k operations, printing retrieved values or NOT_FOUND.",
+  "pseudocode": "PUT(k, v): idx = hash(k); update k in bucket[idx] or append (k, v)\nGET(k): idx = hash(k); search bucket[idx] for k",
+  "dry_run": [
+    {"step": 1, "state": "M=5: PUT 12 100, PUT 7 200", "explanation": "12%5=2, 7%5=2 (both in bucket 2)."},
+    {"step": 2, "state": "GET 7, GET 99", "explanation": "GET 7 -> 200; GET 99 -> NOT_FOUND."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(n + M)",
+    "notes": "Average O(1) assumes load factor n/M = O(1); worst-case O(n) occurs if all keys collide."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define M 11\ntypedef struct Entry { int key, val; struct Entry *next; } Entry;\n\nint main(void) {\n    Entry *buckets[M] = {0};\n    int n; if (scanf(\"%d\", &n) != 1) return 0;\n    char op[8];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%7s\", op);\n        if (strcmp(op, \"PUT\") == 0) {\n            int k, v; scanf(\"%d %d\", &k, &v);\n            int b = ((k % M) + M) % M;\n            Entry *cur = buckets[b];\n            while (cur && cur->key != k) cur = cur->next;\n            if (cur) cur->val = v;\n            else { Entry *e = malloc(sizeof(Entry)); e->key=k; e->val=v; e->next=buckets[b]; buckets[b]=e; }\n        } else if (strcmp(op, \"GET\") == 0) {\n            int k; scanf(\"%d\", &k);\n            int b = ((k % M) + M) % M;\n            Entry *cur = buckets[b];\n            while (cur && cur->key != k) cur = cur->next;\n            if (cur) printf(\"%d\\n\", cur->val); else printf(\"NOT_FOUND\\n\");\n        }\n    }\n    for (int b = 0; b < M; b++) for (Entry *c = buckets[b]; c; ) { Entry *nx=c->next; free(c); c=nx; }\n    return 0;\n}",
+      "sample_input": "4\nPUT 12 100\nPUT 7 200\nGET 7\nGET 99\n",
+      "expected_output": "200\nNOT_FOUND",
+      "assumptions": ["Valid PUT/GET commands"],
+      "edge_cases": [
+        {"label": "overwrite-key", "sample_input": "3\nPUT 5 10\nPUT 5 99\nGET 5\n", "expected_output": "99"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <list>\n#include <string>\n#include <utility>\n#include <vector>\n\nint main() {\n    const int M = 11;\n    std::vector<std::list<std::pair<int, int>>> buckets(M);\n    int n; if (!(std::cin >> n)) return 0;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"PUT\") {\n            int k, v; std::cin >> k >> v;\n            int b = ((k % M) + M) % M;\n            bool found = false;\n            for (auto& kv : buckets[b]) if (kv.first == k) { kv.second = v; found = true; break; }\n            if (!found) buckets[b].push_front({k, v});\n        } else if (op == \"GET\") {\n            int k; std::cin >> k;\n            int b = ((k % M) + M) % M;\n            bool found = false;\n            for (const auto& kv : buckets[b]) if (kv.first == k) { std::cout << kv.second << '\\n'; found = true; break; }\n            if (!found) std::cout << \"NOT_FOUND\\n\";\n        }\n    }\n    return 0;\n}",
+      "sample_input": "4\nPUT 12 100\nPUT 7 200\nGET 7\nGET 99\n",
+      "expected_output": "200\nNOT_FOUND",
+      "assumptions": ["Valid PUT/GET commands"],
+      "edge_cases": [
+        {"label": "overwrite-key", "sample_input": "3\nPUT 5 10\nPUT 5 99\nGET 5\n", "expected_output": "99"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "HashTableDemo",
+      "source_code": "import java.util.LinkedList;\nimport java.util.Scanner;\n\npublic class HashTableDemo {\n    static class Entry { int k, v; Entry(int k, int v) { this.k = k; this.v = v; } }\n    public static void main(String[] args) {\n        final int M = 11;\n        @SuppressWarnings(\"unchecked\")\n        LinkedList<Entry>[] buckets = new LinkedList[M];\n        for (int i = 0; i < M; i++) buckets[i] = new LinkedList<>();\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"PUT\")) {\n                int k = sc.nextInt(), v = sc.nextInt();\n                int b = ((k % M) + M) % M;\n                boolean found = false;\n                for (Entry e : buckets[b]) if (e.k == k) { e.v = v; found = true; break; }\n                if (!found) buckets[b].addFirst(new Entry(k, v));\n            } else if (op.equals(\"GET\")) {\n                int k = sc.nextInt();\n                int b = ((k % M) + M) % M;\n                Integer ans = null;\n                for (Entry e : buckets[b]) if (e.k == k) { ans = e.v; break; }\n                System.out.println(ans != null ? ans : \"NOT_FOUND\");\n            }\n        }\n    }\n}",
+      "sample_input": "4\nPUT 12 100\nPUT 7 200\nGET 7\nGET 99\n",
+      "expected_output": "200\nNOT_FOUND",
+      "assumptions": ["Valid PUT/GET commands"],
+      "edge_cases": [
+        {"label": "overwrite-key", "sample_input": "3\nPUT 5 10\nPUT 5 99\nGET 5\n", "expected_output": "99"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\nM = 11\nbuckets = [[] for _ in range(M)]\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    idx = 1\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"PUT\":\n            k, v = int(data[idx]), int(data[idx + 1]); idx += 2\n            b = k % M\n            for pair in buckets[b]:\n                if pair[0] == k:\n                    pair[1] = v\n                    break\n            else:\n                buckets[b].append([k, v])\n        elif op == \"GET\":\n            k = int(data[idx]); idx += 1\n            b = k % M\n            ans = next((p[1] for p in buckets[b] if p[0] == k), None)\n            print(ans if ans is not None else \"NOT_FOUND\")\n",
+      "sample_input": "4\nPUT 12 100\nPUT 7 200\nGET 7\nGET 99\n",
+      "expected_output": "200\nNOT_FOUND",
+      "assumptions": ["Valid PUT/GET commands"],
+      "edge_cases": [
+        {"label": "overwrite-key", "sample_input": "3\nPUT 5 10\nPUT 5 99\nGET 5\n", "expected_output": "99"}
+      ]
+    }
+  ],
+  "advantages": [
+    "O(1) average-case insert, update, lookup, and delete."
+  ],
+  "limitations": [
+    "Does not maintain sorted key order; worst-case O(n) under heavy collisions."
+  ],
+  "common_mistakes": [
+    "Inserting duplicate keys instead of updating the existing value for the same key."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Load Factor Calculation",
+      "prompt": "A hash table of 16 buckets holds 12 entries. What is its load factor?",
+      "hint": "alpha = n / M = 12 / 16 = 0.75."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:hash-tables", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:hash-tables", "status": "planned", "target_milestone": 7, "notes": "Hash table visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:hash-tables", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:hash-tables", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

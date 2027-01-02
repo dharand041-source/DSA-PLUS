@@ -1,0 +1,107 @@
+{
+  "id": "c-50",
+  "slug": "bit-manipulation",
+  "title": "Bit Manipulation",
+  "module_slug": "advanced-dsa",
+  "difficulty": "intermediate",
+  "prerequisites": ["asymptotic-notation", "array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "tries",
+  "next_slug": null,
+  "learning_objectives": [
+    "Use bitwise AND (&), OR (|), XOR (^), and shifts (<<, >>) on integers.",
+    "Count set bits using Brian Kernighan's trick: n &= (n - 1).",
+    "Use XOR properties (a ^ a = 0, a ^ 0 = a) to find a unique element in O(1) space."
+  ],
+  "introduction": "Bit manipulation operates directly on the binary representation of integers using hardware-level bitwise operators (&, |, ^, ~, <<, >>). It enables O(1) space tricks for parity checks, bitmasks, and counting set bits.",
+  "real_world_examples": [
+    "Compact permission flags (read=1, write=2, execute=4) stored in a single integer bitmask."
+  ],
+  "working_principle": "Brian Kernighan's algorithm clears the lowest set bit of n in each iteration using n = n & (n - 1), counting set bits in O(popcount) steps. Separately, XOR-ing all elements cancels pairs (x ^ x = 0) and leaves the single unique element.",
+  "algorithm_explanation": "Read a non-negative integer x and print its set-bit count (popcount) and whether it is a power of two (YES/NO).",
+  "pseudocode": "cnt = 0; tmp = x\nWHILE tmp > 0: tmp = tmp & (tmp - 1); cnt++\nis_pow2 = (x > 0) AND ((x & (x - 1)) == 0)",
+  "dry_run": [
+    {"step": 1, "state": "x=12 (binary 1100)", "explanation": "12 & 11 = 8 (cnt=1); 8 & 7 = 0 (cnt=2)."},
+    {"step": 2, "state": "power-of-two check", "explanation": "12 & 11 = 8 != 0 -> NO. Output: 2 NO."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(k)",
+    "worst_time": "O(log x)",
+    "auxiliary_space": "O(1)",
+    "notes": "k is the number of set bits in x (at most 32 or 64 for standard integers)."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    unsigned long long x;\n    if (scanf(\"%llu\", &x) != 1) return 0;\n    unsigned long long tmp = x;\n    int cnt = 0;\n    while (tmp) { tmp &= (tmp - 1); cnt++; }\n    int pow2 = (x > 0) && ((x & (x - 1)) == 0);\n    printf(\"%d %s\\n\", cnt, pow2 ? \"YES\" : \"NO\");\n    return 0;\n}",
+      "sample_input": "12\n",
+      "expected_output": "2 NO",
+      "assumptions": ["x >= 0"],
+      "edge_cases": [
+        {"label": "power-of-two", "sample_input": "16\n", "expected_output": "1 YES"},
+        {"label": "zero", "sample_input": "0\n", "expected_output": "0 NO"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nint main() {\n    unsigned long long x;\n    if (!(std::cin >> x)) return 0;\n    unsigned long long tmp = x;\n    int cnt = 0;\n    while (tmp) { tmp &= (tmp - 1); ++cnt; }\n    bool pow2 = (x > 0) && ((x & (x - 1)) == 0);\n    std::cout << cnt << ' ' << (pow2 ? \"YES\" : \"NO\") << '\\n';\n    return 0;\n}",
+      "sample_input": "12\n",
+      "expected_output": "2 NO",
+      "assumptions": ["x >= 0"],
+      "edge_cases": [
+        {"label": "power-of-two", "sample_input": "16\n", "expected_output": "1 YES"},
+        {"label": "zero", "sample_input": "0\n", "expected_output": "0 NO"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BitManipulationDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class BitManipulationDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long x = sc.nextLong();\n        long tmp = x; int cnt = 0;\n        while (tmp != 0) { tmp &= (tmp - 1); cnt++; }\n        boolean pow2 = (x > 0) && ((x & (x - 1)) == 0);\n        System.out.println(cnt + \" \" + (pow2 ? \"YES\" : \"NO\"));\n    }\n}",
+      "sample_input": "12\n",
+      "expected_output": "2 NO",
+      "assumptions": ["x >= 0"],
+      "edge_cases": [
+        {"label": "power-of-two", "sample_input": "16\n", "expected_output": "1 YES"},
+        {"label": "zero", "sample_input": "0\n", "expected_output": "0 NO"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    x = int(data[0])\n    tmp = x; cnt = 0\n    while tmp > 0:\n        tmp &= (tmp - 1); cnt += 1\n    pow2 = (x > 0) and ((x & (x - 1)) == 0)\n    print(f\"{cnt} {'YES' if pow2 else 'NO'}\")\n",
+      "sample_input": "12\n",
+      "expected_output": "2 NO",
+      "assumptions": ["x >= 0"],
+      "edge_cases": [
+        {"label": "power-of-two", "sample_input": "16\n", "expected_output": "1 YES"},
+        {"label": "zero", "sample_input": "0\n", "expected_output": "0 NO"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Ultra-fast O(1)-space operations for subsets, flags, and parity."
+  ],
+  "limitations": [
+    "Bit-level tricks can reduce readability and depend on integer bit-width in C/C++/Java."
+  ],
+  "common_mistakes": [
+    "Forgetting x > 0 when testing power-of-two with (x & (x - 1)) == 0, which wrongly accepts x = 0.",
+    "Left-shifting a signed 1 past bit 30 in 32-bit C/C++ (use 1ULL)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Single Number",
+      "prompt": "Given an array where every number appears twice except one, find the unique number in O(n) time and O(1) space.",
+      "hint": "XOR all elements together; duplicates cancel out."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:bit-manipulation", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:bit-manipulation", "status": "planned", "target_milestone": 7, "notes": "Bit manipulation visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:bit-manipulation", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:bit-manipulation", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

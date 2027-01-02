@@ -1,0 +1,106 @@
+{
+  "id": "c-06",
+  "slug": "array-fundamentals",
+  "title": "Array Fundamentals",
+  "module_slug": "arrays-and-strings",
+  "difficulty": "beginner",
+  "prerequisites": ["asymptotic-notation"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "asymptotic-notation",
+  "next_slug": "array-traversal",
+  "learning_objectives": [
+    "Explain how arrays store elements in contiguous memory locations.",
+    "Compute direct element addresses using base_address + index * element_size for O(1) random access.",
+    "Access and update array elements safely with bounds checking."
+  ],
+  "introduction": "An array is a linear data structure that stores a fixed-size sequence of elements of the same data type in contiguous (back-to-back) memory locations. Because every element occupies the same number of bytes and sits right next to its neighbors, the computer can jump directly to any index in constant O(1) time.",
+  "real_world_examples": [
+    "Numbered lockers along a school hallway: knowing the starting locker number lets you walk straight to locker #14.",
+    "Storing daily temperatures for a 7-day week."
+  ],
+  "working_principle": "Arrays use 0-based indexing in C, C++, Java, and Python. Given base address B and element size S, element i sits at memory address B + i * S. Accessing index i requires one arithmetic calculation, regardless of array length.",
+  "algorithm_explanation": "Read n elements into an array, read a target index k, validate that 0 <= k < n, and print the element at index k (or 'INVALID' if out of bounds).",
+  "pseudocode": "READ n\nREAD arr[0..n-1]\nREAD k\nIF 0 <= k < n THEN PRINT arr[k] ELSE PRINT 'INVALID'",
+  "dry_run": [
+    {"step": 1, "state": "n=4, arr=[10, 20, 30, 40], k=2", "explanation": "Array allocated with 4 contiguous slots."},
+    {"step": 2, "state": "0 <= 2 < 4 is true", "explanation": "Index 2 is within valid bounds."},
+    {"step": 3, "state": "output = 30", "explanation": "Direct O(1) lookup returns arr[2]."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "notes": "O(1) applies to indexed read/write; allocating an array of size n takes O(n) total space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n, k;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) return 0;\n    }\n    if (scanf(\"%d\", &k) != 1) return 0;\n    if (k >= 0 && k < n) {\n        printf(\"%d\\n\", arr[k]);\n    } else {\n        printf(\"INVALID\\n\");\n    }\n    return 0;\n}",
+      "sample_input": "4\n10 20 30 40\n2\n",
+      "expected_output": "30",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "out-of-bounds", "sample_input": "3\n5 6 7\n3\n", "expected_output": "INVALID"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    int k;\n    if (!(std::cin >> k)) return 0;\n    if (k >= 0 && k < n) {\n        std::cout << arr[k] << '\\n';\n    } else {\n        std::cout << \"INVALID\\n\";\n    }\n    return 0;\n}",
+      "sample_input": "4\n10 20 30 40\n2\n",
+      "expected_output": "30",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "out-of-bounds", "sample_input": "3\n5 6 7\n3\n", "expected_output": "INVALID"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "ArrayFundamentals",
+      "source_code": "import java.util.Scanner;\n\npublic class ArrayFundamentals {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int k = sc.nextInt();\n        if (k >= 0 && k < n) {\n            System.out.println(arr[k]);\n        } else {\n            System.out.println(\"INVALID\");\n        }\n    }\n}",
+      "sample_input": "4\n10 20 30 40\n2\n",
+      "expected_output": "30",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "out-of-bounds", "sample_input": "3\n5 6 7\n3\n", "expected_output": "INVALID"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    k = int(data[1 + n])\n    print(arr[k] if 0 <= k < n else \"INVALID\")\n",
+      "sample_input": "4\n10 20 30 40\n2\n",
+      "expected_output": "30",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "out-of-bounds", "sample_input": "3\n5 6 7\n3\n", "expected_output": "INVALID"}
+      ]
+    }
+  ],
+  "advantages": [
+    "O(1) random access by index.",
+    "Excellent CPU cache locality due to contiguous memory."
+  ],
+  "limitations": [
+    "Fixed capacity in static arrays; resizing requires allocating a new array and copying elements."
+  ],
+  "common_mistakes": [
+    "Accessing index n instead of n - 1 (off-by-one out-of-bounds access).",
+    "Forgetting to check negative indices in C/C++."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Swap First and Last",
+      "prompt": "Given an array of n elements, swap arr[0] and arr[n - 1] using O(1) auxiliary space.",
+      "hint": "Handle n <= 1 safely before swapping."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:array-fundamentals", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:array-fundamentals", "status": "planned", "target_milestone": 7, "notes": "Memory cell visualizer in Milestone 7"},
+  "code_mentor_ref": {"ref_id": "mentor:array-fundamentals", "status": "planned", "target_milestone": 7, "notes": "Code Mentor annotations in Milestone 7"},
+  "viva_ref": {"ref_id": "viva:array-fundamentals", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -6,8 +6,8 @@ An independent, zero-cost educational web platform for learning Data Structures 
 
 ## Architecture Overview
 
-- **Frontend (`frontend/`)**: Next.js App Router, React, TypeScript, Tailwind CSS, Vitest. Proxies `/api/v1/*` requests same-origin to the FastAPI backend via `BACKEND_INTERNAL_URL`.
-- **Backend (`backend/`)**: Python 3.12, FastAPI modular monolith under `/api/v1`, Pydantic Settings, SQLAlchemy + `psycopg`, Redis client, Pytest, Ruff.
+- **Frontend (`frontend/`)**: Next.js App Router, React, TypeScript, Tailwind CSS, Vitest. Proxies `/api/v1/*` requests same-origin to the FastAPI backend via `BACKEND_INTERNAL_URL`. Includes Student & Guest DSA Learning Roadmaps (`/student/concepts`, `/guest/concepts`), Dynamic Concept Detail Pages (`/student/concepts/[slug]`, `/guest/concepts/[slug]`), and Quiz Pages (`/student/concepts/[slug]/quiz`, `/guest/concepts/[slug]/quiz`).
+- **Backend (`backend/`)**: Python 3.12, FastAPI modular monolith under `/api/v1`, Pydantic Settings, SQLAlchemy + `psycopg`, Redis client, Pytest, Ruff. Includes the DSA curriculum sync CLI (`python -m scripts.sync_curriculum [--dry-run]`, 12 modules / 50 authored concepts) and `/api/v1/learning/*` APIs.
 - **Infrastructure (`docker-compose.yml`)**: Local-first container stack with `frontend`, `backend`, `postgres` (`postgres:16-alpine`), and `redis` (`redis:7-alpine`).
 - Additional technical decisions are documented in [docs/architecture.md](docs/architecture.md).
 
@@ -104,6 +104,12 @@ docker compose exec -T backend python -m scripts.seed
 ## Current Milestone Status
 
 - **Milestone 5 — Authentication, Sessions, Staff TOTP & RBAC**: Completed on branch `feature/authentication`. See [docs/authentication-architecture.md](docs/authentication-architecture.md), [docs/backend-api-architecture.md](docs/backend-api-architecture.md), and [docs/database-architecture.md](docs/database-architecture.md).
+- **Milestone 6, Phases 6.1–6.9 — DSA Learning System, Progress & Sequential Unlocking**: Implemented on branch `feature/dsa-learning` (12 modules, 50 authored concepts, 85 prerequisite edges, 500 student + 500 guest MCQs, server-side quiz engine, student PostgreSQL progress + reconciliation, guest IndexedDB progress, and full 50-concept sequential unlocking). See [docs/dsa-learning-architecture.md](docs/dsa-learning-architecture.md).
+  - Quiz & progress verification commands:
+    - `docker compose exec -T backend python -m scripts.validate_content --strict-release`
+    - `docker compose exec -T backend python -m scripts.validate_quizzes --bank both`
+    - `docker compose exec -T backend python -m scripts.sync_quizzes --dry-run`
+    - `docker compose exec -T backend python -m scripts.reconcile_progress --dry-run`
 
 ## Troubleshooting
 

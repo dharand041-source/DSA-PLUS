@@ -1,0 +1,268 @@
+{
+  "concept_slug": "tree-traversals",
+  "module_slug": "trees-and-heaps",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Tree Traversals is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Tree Traversals is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Tree traversal visits every node in a tree in a systematic order."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Tree Traversals is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: Tree traversal visits every node in a tree in a systematic order.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Tree Traversals, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Distinguish DFS-style traversals (using recursion/stack) from BFS-style level order (using a queue)."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Distinguish DFS-style traversals (using recursion/stack) from BFS-style level order (using a queue).",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Printing an arithmetic expression tree in Inorder (infix), Preorder (prefix), or Postorder (postfix)."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: Printing an arithmetic expression tree in Inorder (infix), Preorder (prefix), or Postorder (postfix).",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the best-case time complexity of Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Best-case time complexity is O(n).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Under typical inputs, what is the average time complexity of Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Average time complexity is O(n).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Mixing up Preorder (N-L-R) and Postorder (L-R-N)."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Mixing up Preorder (N-L-R) and Postorder (L-R-N).",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Tree Traversals when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Inorder traversal of a BST yields sorted order; Preorder/Postorder support tree serialization and bottom-up evaluation."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Inorder traversal of a BST yields sorted order; Preorder/Postorder support tree serialization and bottom-up evaluation.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Tree Traversals?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Recursive traversals can overflow the call stack on very deep skewed trees."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: Recursive traversals can overflow the call stack on very deep skewed trees.",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Postorder Traversal', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Visit Left (2), Right (3), then Root (1) -> 2 3 1."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: Visit Left (2), Right (3), then Root (1) -> 2 3 1.",
+      "difficulty": "intermediate",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] For Tree Traversals, given sample input '3 | 1 2 3', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "2 1 3\n1 2 3"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Sample execution produces: 2 1 3\n1 2 3.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

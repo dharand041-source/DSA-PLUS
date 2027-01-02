@@ -1,0 +1,103 @@
+{
+  "id": "c-27",
+  "slug": "queue-operations",
+  "title": "Queue Operations",
+  "module_slug": "stacks-and-queues",
+  "difficulty": "beginner",
+  "prerequisites": ["array-fundamentals", "singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "stack-operations",
+  "next_slug": "circular-queue",
+  "learning_objectives": [
+    "Explain the First-In, First-Out (FIFO) principle of a queue.",
+    "Implement enqueue, dequeue, and front operations in O(1) time.",
+    "Handle empty queue underflow safely."
+  ],
+  "introduction": "A queue is a linear data structure following First-In, First-Out (FIFO) order. New elements are added at the rear (enqueue), and elements are removed from the front (dequeue).",
+  "real_world_examples": [
+    "Students waiting in line at a ticket counter: first in line is served first.",
+    "Print jobs queued on a shared printer."
+  ],
+  "working_principle": "Track front and rear pointers (or a doubly ended container / linked list). Enqueue appends at rear; dequeue checks empty state and advances front.",
+  "algorithm_explanation": "Read n queue operations (ENQ x, DEQ, FRONT) and print dequeued/front elements or UNDERFLOW when empty.",
+  "pseudocode": "ENQ(x): append x at rear\nDEQ(): IF empty THEN UNDERFLOW ELSE remove and return front",
+  "dry_run": [
+    {"step": 1, "state": "ENQ 5, ENQ 8", "explanation": "queue=[5, 8]."},
+    {"step": 2, "state": "FRONT, DEQ, DEQ, DEQ", "explanation": "Prints 5, 5, 8, UNDERFLOW."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "notes": "Using a linked list or circular buffer gives O(1) enqueue and dequeue."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int n, q[100], front = 0, rear = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    char op[16];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%15s\", op) != 1) break;\n        if (strcmp(op, \"ENQ\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (rear < 100) q[rear++] = x;\n        } else if (strcmp(op, \"DEQ\") == 0) {\n            if (front == rear) printf(\"UNDERFLOW\\n\");\n            else printf(\"%d\\n\", q[front++]);\n        } else if (strcmp(op, \"FRONT\") == 0) {\n            if (front == rear) printf(\"EMPTY\\n\");\n            else printf(\"%d\\n\", q[front]);\n        }\n    }\n    return 0;\n}",
+      "sample_input": "6\nENQ 5\nENQ 8\nFRONT\nDEQ\nDEQ\nDEQ\n",
+      "expected_output": "5\n5\n8\nUNDERFLOW",
+      "assumptions": ["At most 100 enqueues"],
+      "edge_cases": [
+        {"label": "empty-dequeue", "sample_input": "1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <queue>\n#include <string>\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::queue<int> q;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"ENQ\") { int x; std::cin >> x; q.push(x); }\n        else if (op == \"DEQ\") {\n            if (q.empty()) std::cout << \"UNDERFLOW\\n\";\n            else { std::cout << q.front() << '\\n'; q.pop(); }\n        } else if (op == \"FRONT\") {\n            if (q.empty()) std::cout << \"EMPTY\\n\";\n            else std::cout << q.front() << '\\n';\n        }\n    }\n    return 0;\n}",
+      "sample_input": "6\nENQ 5\nENQ 8\nFRONT\nDEQ\nDEQ\nDEQ\n",
+      "expected_output": "5\n5\n8\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-dequeue", "sample_input": "1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "QueueOperationsDemo",
+      "source_code": "import java.util.ArrayDeque;\nimport java.util.Queue;\nimport java.util.Scanner;\n\npublic class QueueOperationsDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Queue<Integer> q = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"ENQ\")) q.offer(sc.nextInt());\n            else if (op.equals(\"DEQ\")) System.out.println(q.isEmpty() ? \"UNDERFLOW\" : q.poll());\n            else if (op.equals(\"FRONT\")) System.out.println(q.isEmpty() ? \"EMPTY\" : q.peek());\n        }\n    }\n}",
+      "sample_input": "6\nENQ 5\nENQ 8\nFRONT\nDEQ\nDEQ\nDEQ\n",
+      "expected_output": "5\n5\n8\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-dequeue", "sample_input": "1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    idx = 1\n    q = deque()\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"ENQ\":\n            q.append(int(data[idx])); idx += 1\n        elif op == \"DEQ\":\n            print(q.popleft() if q else \"UNDERFLOW\")\n        elif op == \"FRONT\":\n            print(q[0] if q else \"EMPTY\")\n",
+      "sample_input": "6\nENQ 5\nENQ 8\nFRONT\nDEQ\nDEQ\nDEQ\n",
+      "expected_output": "5\n5\n8\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-dequeue", "sample_input": "1\nDEQ\n", "expected_output": "UNDERFLOW"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Preserves arrival order (FIFO) in O(1) per operation."
+  ],
+  "limitations": [
+    "A naive linear-array queue wastes vacated front slots unless wrapped into a circular queue."
+  ],
+  "common_mistakes": [
+    "Using list.pop(0) in Python, which takes O(n) instead of O(1) with collections.deque.popleft()."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Linear Arrays Waste Space",
+      "prompt": "After 50 enqueues and 50 dequeues in a capacity-100 linear array, how many more enqueues fit without shifting?",
+      "hint": "rear is at 50, so only 50 slots remain despite the queue being empty."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:queue-operations", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:queue-operations", "status": "planned", "target_milestone": 7, "notes": "Queue visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:queue-operations", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:queue-operations", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

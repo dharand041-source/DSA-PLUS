@@ -1,0 +1,109 @@
+{
+  "id": "c-12",
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "module_slug": "searching",
+  "difficulty": "beginner",
+  "prerequisites": ["linear-search"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "linear-search",
+  "next_slug": "bubble-sort",
+  "learning_objectives": [
+    "Explain why binary search requires a sorted array.",
+    "Trace low, mid, and high pointers as the search interval halves each step.",
+    "Compute mid safely as low + (high - low) / 2 to avoid integer overflow."
+  ],
+  "introduction": "Binary search finds a target value inside a sorted array by repeatedly dividing the search interval in half. By comparing the target with the middle element, half of the remaining elements are eliminated in a single step, achieving O(log n) time.",
+  "real_world_examples": [
+    "Opening a dictionary near the middle to look up a word, then flipping left or right.",
+    "Guessing a number between 1 and 100 by always picking the midpoint."
+  ],
+  "working_principle": "Maintain low = 0 and high = n - 1. While low <= high, compute mid = low + (high - low) // 2. If arr[mid] == target, return mid. If arr[mid] < target, search the right half (low = mid + 1); otherwise search the left half (high = mid - 1).",
+  "algorithm_explanation": "Read sorted array size n, n sorted integers, and target. Use iterative binary search to print the matching index or -1 if absent.",
+  "pseudocode": "low = 0, high = n - 1\nWHILE low <= high:\n  mid = low + (high - low) / 2\n  IF arr[mid] == target THEN RETURN mid\n  ELSE IF arr[mid] < target THEN low = mid + 1\n  ELSE high = mid - 1\nRETURN -1",
+  "dry_run": [
+    {"step": 1, "state": "arr=[2, 5, 8, 12, 16], target=12, low=0, high=4, mid=2", "explanation": "arr[2]=8 < 12, so set low = 3."},
+    {"step": 2, "state": "low=3, high=4, mid=3", "explanation": "arr[3]=12 == 12 (match!). Return index 3."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(log n)",
+    "worst_time": "O(log n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Iterative binary search uses O(1) space; recursive binary search uses O(log n) stack space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n, target;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) return 0;\n    }\n    if (scanf(\"%d\", &target) != 1) return 0;\n    int low = 0, high = n - 1, found = -1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) { found = mid; break; }\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    printf(\"%d\\n\", found);\n    return 0;\n}",
+      "sample_input": "5\n2 5 8 12 16\n12\n",
+      "expected_output": "3",
+      "assumptions": ["Input array is sorted in non-decreasing order", "0 <= n <= 100"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "4\n1 3 5 7\n4\n", "expected_output": "-1"},
+        {"label": "single-element-match", "sample_input": "1\n10\n10\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    int target;\n    if (!(std::cin >> target)) return 0;\n    int low = 0, high = n - 1, found = -1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) { found = mid; break; }\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    std::cout << found << '\\n';\n    return 0;\n}",
+      "sample_input": "5\n2 5 8 12 16\n12\n",
+      "expected_output": "3",
+      "assumptions": ["Input array is sorted in non-decreasing order"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "4\n1 3 5 7\n4\n", "expected_output": "-1"},
+        {"label": "single-element-match", "sample_input": "1\n10\n10\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BinarySearch",
+      "source_code": "import java.util.Scanner;\n\npublic class BinarySearch {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n < 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int target = sc.nextInt();\n        int low = 0, high = n - 1, found = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] == target) { found = mid; break; }\n            if (arr[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(found);\n    }\n}",
+      "sample_input": "5\n2 5 8 12 16\n12\n",
+      "expected_output": "3",
+      "assumptions": ["Input array is sorted in non-decreasing order"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "4\n1 3 5 7\n4\n", "expected_output": "-1"},
+        {"label": "single-element-match", "sample_input": "1\n10\n10\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    low, high, found = 0, n - 1, -1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if arr[mid] == target:\n            found = mid\n            break\n        if arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    print(found)\n",
+      "sample_input": "5\n2 5 8 12 16\n12\n",
+      "expected_output": "3",
+      "assumptions": ["Input array is sorted in non-decreasing order"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "4\n1 3 5 7\n4\n", "expected_output": "-1"},
+        {"label": "single-element-match", "sample_input": "1\n10\n10\n", "expected_output": "0"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Extremely fast O(log n) lookup on large sorted arrays.",
+    "Uses O(1) extra memory in its iterative form."
+  ],
+  "limitations": [
+    "Requires the input to be sorted and support O(1) random access (not suitable for singly linked lists)."
+  ],
+  "common_mistakes": [
+    "Using (low + high) / 2, which can overflow 32-bit integers.",
+    "Using while (low < high) instead of while (low <= high), missing single-element checks."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Lower Bound Index",
+      "prompt": "Find the first index where arr[i] >= target in a sorted array with duplicates.",
+      "hint": "When arr[mid] >= target, record mid as a candidate and continue searching left (high = mid - 1)."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:binary-search", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:binary-search", "status": "planned", "target_milestone": 7, "notes": "Binary search interval visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:binary-search", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:binary-search", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

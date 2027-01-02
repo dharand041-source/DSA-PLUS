@@ -1,0 +1,103 @@
+{
+  "id": "c-08",
+  "slug": "array-insertion-deletion",
+  "title": "Array Insertion and Deletion",
+  "module_slug": "arrays-and-strings",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "array-traversal",
+  "next_slug": "multidimensional-arrays",
+  "learning_objectives": [
+    "Insert an element at a given index by shifting trailing elements right.",
+    "Delete an element at a given index by shifting trailing elements left.",
+    "Explain why inserting/deleting at index 0 takes O(n) while at the end takes O(1)."
+  ],
+  "introduction": "Because array elements sit in contiguous memory, inserting or removing an item in the middle requires shifting all subsequent elements to keep the sequence contiguous without gaps.",
+  "real_world_examples": [
+    "A row of students sitting on a bench: when someone joins at seat 2, everyone from seat 2 onward shifts one seat right."
+  ],
+  "working_principle": "To insert at index pos, shift elements from n - 1 down to pos one step right (so nothing is overwritten), then write the new value at arr[pos] and increment n. To delete at pos, shift elements from pos + 1 up to n - 1 one step left and decrement n.",
+  "algorithm_explanation": "Read n elements, insert value x at index pos (0 <= pos <= n) by shifting right, then delete index del_pos (0 <= del_pos < new_n) by shifting left, and print the resulting array.",
+  "pseudocode": "FOR i <- n - 1 DOWNTO pos: arr[i + 1] <- arr[i]\narr[pos] <- x; n <- n + 1\nFOR i <- del_pos TO n - 2: arr[i] <- arr[i + 1]\nn <- n - 1",
+  "dry_run": [
+    {"step": 1, "state": "arr=[10, 20, 30], insert 99 at pos=1", "explanation": "Shift 30->idx 3, 20->idx 2."},
+    {"step": 2, "state": "arr=[10, 99, 20, 30]", "explanation": "Place 99 at idx 1 (n=4)."},
+    {"step": 3, "state": "delete del_pos=2", "explanation": "Shift 30->idx 2; final arr=[10, 99, 30]."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "O(1) at the end of an array with spare capacity; O(n) at index 0."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n, pos, x, del_pos;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n >= 100) return 0;\n    int arr[101];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    if (scanf(\"%d %d %d\", &pos, &x, &del_pos) != 3) return 0;\n    if (pos < 0 || pos > n) return 0;\n    for (int i = n - 1; i >= pos; i--) arr[i + 1] = arr[i];\n    arr[pos] = x;\n    n++;\n    if (del_pos < 0 || del_pos >= n) return 0;\n    for (int i = del_pos; i < n - 1; i++) arr[i] = arr[i + 1];\n    n--;\n    for (int i = 0; i < n; i++) {\n        printf(\"%d%s\", arr[i], (i + 1 == n) ? \"\\n\" : \" \");\n    }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n1 99 2\n",
+      "expected_output": "10 99 30",
+      "assumptions": ["0 <= n < 100", "valid pos and del_pos"],
+      "edge_cases": [
+        {"label": "insert-at-end-delete-front", "sample_input": "2\n5 6\n2 7 0\n", "expected_output": "6 7"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    int pos, x, del_pos;\n    if (!(std::cin >> pos >> x >> del_pos)) return 0;\n    arr.insert(arr.begin() + pos, x);\n    arr.erase(arr.begin() + del_pos);\n    for (size_t i = 0; i < arr.size(); ++i) {\n        std::cout << arr[i] << (i + 1 == arr.size() ? '\\n' : ' ');\n    }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n1 99 2\n",
+      "expected_output": "10 99 30",
+      "assumptions": ["valid pos and del_pos"],
+      "edge_cases": [
+        {"label": "insert-at-end-delete-front", "sample_input": "2\n5 6\n2 7 0\n", "expected_output": "6 7"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "ArrayInsertDelete",
+      "source_code": "import java.util.Scanner;\n\npublic class ArrayInsertDelete {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] arr = new int[n + 2];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int pos = sc.nextInt();\n        int x = sc.nextInt();\n        int delPos = sc.nextInt();\n        for (int i = n - 1; i >= pos; i--) arr[i + 1] = arr[i];\n        arr[pos] = x;\n        n++;\n        for (int i = delPos; i < n - 1; i++) arr[i] = arr[i + 1];\n        n--;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(arr[i]);\n        }\n        System.out.println(sb.toString());\n    }\n}",
+      "sample_input": "3\n10 20 30\n1 99 2\n",
+      "expected_output": "10 99 30",
+      "assumptions": ["valid pos and delPos"],
+      "edge_cases": [
+        {"label": "insert-at-end-delete-front", "sample_input": "2\n5 6\n2 7 0\n", "expected_output": "6 7"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(v) for v in data[1:1 + n]]\n    pos, x, del_pos = int(data[1 + n]), int(data[2 + n]), int(data[3 + n])\n    arr.insert(pos, x)\n    arr.pop(del_pos)\n    print(\" \".join(str(v) for v in arr))\n",
+      "sample_input": "3\n10 20 30\n1 99 2\n",
+      "expected_output": "10 99 30",
+      "assumptions": ["valid pos and del_pos"],
+      "edge_cases": [
+        {"label": "insert-at-end-delete-front", "sample_input": "2\n5 6\n2 7 0\n", "expected_output": "6 7"}
+      ]
+    }
+  ],
+  "advantages": [
+    "In-place shifting uses O(1) extra memory."
+  ],
+  "limitations": [
+    "Frequent insertions or deletions near the front cost O(n) per operation."
+  ],
+  "common_mistakes": [
+    "Shifting left-to-right during insertion, which overwrites elements before moving them."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Remove All Occurrences",
+      "prompt": "Delete every occurrence of a target key from an array in O(n) time using a write pointer.",
+      "hint": "Copy non-matching elements forward instead of shifting on every match."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:array-insertion-deletion", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:array-insertion-deletion", "status": "planned", "target_milestone": 7, "notes": "Shift animation in Milestone 7"},
+  "code_mentor_ref": {"ref_id": "mentor:array-insertion-deletion", "status": "planned", "target_milestone": 7, "notes": "Code Mentor annotations in Milestone 7"},
+  "viva_ref": {"ref_id": "viva:array-insertion-deletion", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

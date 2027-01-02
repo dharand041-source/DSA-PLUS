@@ -1,0 +1,103 @@
+{
+  "id": "c-18",
+  "slug": "recursive-calls",
+  "title": "Recursive Calls",
+  "module_slug": "recursion",
+  "difficulty": "beginner",
+  "prerequisites": ["recursion-base-cases"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "recursion-base-cases",
+  "next_slug": "call-stack",
+  "learning_objectives": [
+    "Distinguish pre-call work (going down) from post-call work (unwinding).",
+    "Trace multiple recursive calls such as power(base, exp) or Fibonacci.",
+    "Combine subproblem results returned from recursive calls."
+  ],
+  "introduction": "A recursive call breaks a problem into one or more smaller subproblems, delegates them to itself, and combines their return values. Understanding the order of operations before and after the recursive call is essential to writing correct recursive algorithms.",
+  "real_world_examples": [
+    "Counting total files in a folder by summing the files in each subfolder recursively."
+  ],
+  "working_principle": "To compute base^exp by squaring: if exp == 0 return 1. Compute half = power(base, exp / 2). If exp is even return half * half; if odd return base * half * half.",
+  "algorithm_explanation": "Read base and non-negative exponent exp, compute base^exp using fast recursive exponentiation, and print the result.",
+  "pseudocode": "POWER(base, exp):\n  IF exp == 0 THEN RETURN 1\n  half = POWER(base, exp / 2)\n  IF exp is even THEN RETURN half * half\n  RETURN base * half * half",
+  "dry_run": [
+    {"step": 1, "state": "POWER(2, 5)", "explanation": "Calls POWER(2, 2)."},
+    {"step": 2, "state": "POWER(2, 2)", "explanation": "Calls POWER(2, 1) -> POWER(2, 0)=1 -> returns 2*1*1=2 -> returns 2*2=4."},
+    {"step": 3, "state": "unwind to POWER(2, 5)", "explanation": "5 is odd: 2 * 4 * 4 = 32."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(log exp)",
+    "worst_time": "O(log exp)",
+    "auxiliary_space": "O(log exp)",
+    "notes": "Exponentiation by squaring halves exp at each recursive call."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nlong long power(long long base, int exp) {\n    if (exp == 0) return 1;\n    long long half = power(base, exp / 2);\n    if (exp % 2 == 0) return half * half;\n    return base * half * half;\n}\n\nint main(void) {\n    long long base;\n    int exp;\n    if (scanf(\"%lld %d\", &base, &exp) != 2 || exp < 0) return 0;\n    printf(\"%lld\\n\", power(base, exp));\n    return 0;\n}",
+      "sample_input": "2 5\n",
+      "expected_output": "32",
+      "assumptions": ["exp >= 0", "Result fits in 64-bit signed integer"],
+      "edge_cases": [
+        {"label": "zero-exponent", "sample_input": "7 0\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nlong long power(long long base, int exp) {\n    if (exp == 0) return 1;\n    long long half = power(base, exp / 2);\n    if (exp % 2 == 0) return half * half;\n    return base * half * half;\n}\n\nint main() {\n    long long base;\n    int exp;\n    if (!(std::cin >> base >> exp) || exp < 0) return 0;\n    std::cout << power(base, exp) << '\\n';\n    return 0;\n}",
+      "sample_input": "2 5\n",
+      "expected_output": "32",
+      "assumptions": ["exp >= 0"],
+      "edge_cases": [
+        {"label": "zero-exponent", "sample_input": "7 0\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "RecursiveCalls",
+      "source_code": "import java.util.Scanner;\n\npublic class RecursiveCalls {\n    static long power(long base, int exp) {\n        if (exp == 0) return 1;\n        long half = power(base, exp / 2);\n        if (exp % 2 == 0) return half * half;\n        return base * half * half;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long base = sc.nextLong();\n        int exp = sc.nextInt();\n        if (exp < 0) return;\n        System.out.println(power(base, exp));\n    }\n}",
+      "sample_input": "2 5\n",
+      "expected_output": "32",
+      "assumptions": ["exp >= 0"],
+      "edge_cases": [
+        {"label": "zero-exponent", "sample_input": "7 0\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef power(base: int, exp: int) -> int:\n    if exp == 0:\n        return 1\n    half = power(base, exp // 2)\n    if exp % 2 == 0:\n        return half * half\n    return base * half * half\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    b, e = int(data[0]), int(data[1])\n    if e >= 0:\n        print(power(b, e))\n",
+      "sample_input": "2 5\n",
+      "expected_output": "32",
+      "assumptions": ["exp >= 0"],
+      "edge_cases": [
+        {"label": "zero-exponent", "sample_input": "7 0\n", "expected_output": "1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Reduces O(exp) repeated multiplication to O(log exp) recursive calls."
+  ],
+  "limitations": [
+    "Calling power(base, exp / 2) twice instead of storing half in a variable degrades time to O(exp)."
+  ],
+  "common_mistakes": [
+    "Recomputing recursive calls twice instead of saving half = power(base, exp / 2)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Store Half?",
+      "prompt": "How many recursive calls are made for exp = 16 if you write power(b, e//2) * power(b, e//2) vs storing half?",
+      "hint": "Draw the recursion tree: branching factor 2 gives 31 calls instead of 5."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:recursive-calls", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:recursive-calls", "status": "planned", "target_milestone": 7, "notes": "Recursive call tree visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:recursive-calls", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:recursive-calls", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

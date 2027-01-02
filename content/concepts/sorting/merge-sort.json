@@ -1,0 +1,105 @@
+{
+  "id": "c-21",
+  "slug": "merge-sort",
+  "title": "Merge Sort",
+  "module_slug": "sorting",
+  "difficulty": "intermediate",
+  "prerequisites": ["recursive-problem-solving", "insertion-sort"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "counting-sort",
+  "next_slug": "quick-sort",
+  "learning_objectives": [
+    "Explain the divide-and-conquer strategy of merge sort.",
+    "Merge two sorted halves in O(n) time while preserving stability.",
+    "Account for O(n) auxiliary buffer + O(log n) recursion stack space."
+  ],
+  "introduction": "Merge sort is a divide-and-conquer sorting algorithm. It recursively splits the array into two halves until subarrays have size 1, then merges sorted halves back together in linear time. It guarantees O(n log n) time in all cases and is stable.",
+  "real_world_examples": [
+    "Sorting two already-alphabetized stacks of exam booklets by repeatedly picking the smaller top name."
+  ],
+  "working_principle": "If left < right, compute mid = left + (right - left) / 2. Recursively sort [left..mid] and [mid + 1..right], then merge both sorted halves into a temporary buffer and copy back.",
+  "algorithm_explanation": "Read n integers, run recursive merge sort, and print the sorted sequence.",
+  "pseudocode": "MERGE_SORT(arr, l, r):\n  IF l >= r THEN RETURN\n  mid = l + (r - l) / 2\n  MERGE_SORT(arr, l, mid)\n  MERGE_SORT(arr, mid + 1, r)\n  MERGE(arr, l, mid, r)",
+  "dry_run": [
+    {"step": 1, "state": "[38, 27, 43, 3]", "explanation": "Split into [38, 27] and [43, 3]."},
+    {"step": 2, "state": "sort halves", "explanation": "[38,27] -> [27,38]; [43,3] -> [3,43]."},
+    {"step": 3, "state": "merge [27,38] and [3,43]", "explanation": "Compare fronts: 3, 27, 38, 43 -> [3, 27, 38, 43]."}
+  ],
+  "complexity": {
+    "best_time": "O(n log n)",
+    "average_time": "O(n log n)",
+    "worst_time": "O(n log n)",
+    "auxiliary_space": "O(n)",
+    "notes": "Uses O(n) temporary merge buffer plus O(log n) recursion stack space."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nvoid merge(int arr[], int l, int m, int r) {\n    int tmp[100];\n    int i = l, j = m + 1, k = 0;\n    while (i <= m && j <= r) {\n        if (arr[i] <= arr[j]) tmp[k++] = arr[i++];\n        else tmp[k++] = arr[j++];\n    }\n    while (i <= m) tmp[k++] = arr[i++];\n    while (j <= r) tmp[k++] = arr[j++];\n    for (int p = 0; p < k; p++) arr[l + p] = tmp[p];\n}\n\nvoid merge_sort(int arr[], int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    merge_sort(arr, l, m);\n    merge_sort(arr, m + 1, r);\n    merge(arr, l, m, r);\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    merge_sort(arr, 0, n - 1);\n    for (int i = 0; i < n; i++) printf(\"%d%c\", arr[i], i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n38 27 43 3\n",
+      "expected_output": "3 27 38 43",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "negative-and-dup", "sample_input": "4\n-5 2 -5 0\n", "expected_output": "-5 -5 0 2"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nvoid merge_vec(std::vector<int>& arr, int l, int m, int r) {\n    std::vector<int> tmp;\n    tmp.reserve(r - l + 1);\n    int i = l, j = m + 1;\n    while (i <= m && j <= r) tmp.push_back(arr[i] <= arr[j] ? arr[i++] : arr[j++]);\n    while (i <= m) tmp.push_back(arr[i++]);\n    while (j <= r) tmp.push_back(arr[j++]);\n    for (int p = 0; p < (int)tmp.size(); ++p) arr[l + p] = tmp[p];\n}\n\nvoid merge_sort(std::vector<int>& arr, int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    merge_sort(arr, l, m);\n    merge_sort(arr, m + 1, r);\n    merge_vec(arr, l, m, r);\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    merge_sort(arr, 0, n - 1);\n    for (int i = 0; i < n; ++i) std::cout << arr[i] << (i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n38 27 43 3\n",
+      "expected_output": "3 27 38 43",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-and-dup", "sample_input": "4\n-5 2 -5 0\n", "expected_output": "-5 -5 0 2"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "MergeSort",
+      "source_code": "import java.util.Scanner;\n\npublic class MergeSort {\n    static void merge(int[] arr, int l, int m, int r) {\n        int[] tmp = new int[r - l + 1];\n        int i = l, j = m + 1, k = 0;\n        while (i <= m && j <= r) {\n            if (arr[i] <= arr[j]) tmp[k++] = arr[i++];\n            else tmp[k++] = arr[j++];\n        }\n        while (i <= m) tmp[k++] = arr[i++];\n        while (j <= r) tmp[k++] = arr[j++];\n        System.arraycopy(tmp, 0, arr, l, tmp.length);\n    }\n\n    static void mergeSort(int[] arr, int l, int r) {\n        if (l >= r) return;\n        int m = l + (r - l) / 2;\n        mergeSort(arr, l, m);\n        mergeSort(arr, m + 1, r);\n        merge(arr, l, m, r);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        mergeSort(arr, 0, n - 1);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(arr[i]);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4\n38 27 43 3\n",
+      "expected_output": "3 27 38 43",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-and-dup", "sample_input": "4\n-5 2 -5 0\n", "expected_output": "-5 -5 0 2"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i]); i += 1\n        else:\n            merged.append(right[j]); j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    print(\" \".join(str(x) for x in merge_sort(arr)))\n",
+      "sample_input": "4\n38 27 43 3\n",
+      "expected_output": "3 27 38 43",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-and-dup", "sample_input": "4\n-5 2 -5 0\n", "expected_output": "-5 -5 0 2"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Guaranteed O(n log n) worst-case time complexity.",
+    "Stable sort and works well for linked lists and external sorting."
+  ],
+  "limitations": [
+    "Requires O(n) auxiliary space for arrays."
+  ],
+  "common_mistakes": [
+    "Using left[i] < right[j] instead of <=, which breaks stability.",
+    "Forgetting the base case l >= r, causing infinite recursion."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Inversions",
+      "prompt": "How can merge sort count the number of pairs (i < j) with arr[i] > arr[j]?",
+      "hint": "Whenever right[j] < left[i], all remaining elements in left[i..mid] form inversions with right[j]."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:merge-sort", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:merge-sort", "status": "planned", "target_milestone": 7, "notes": "Merge sort visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:merge-sort", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:merge-sort", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

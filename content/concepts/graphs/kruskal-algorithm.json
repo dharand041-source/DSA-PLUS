@@ -1,0 +1,102 @@
+{
+  "id": "c-46",
+  "slug": "kruskal-algorithm",
+  "title": "Kruskal's Algorithm",
+  "module_slug": "graphs",
+  "difficulty": "advanced",
+  "prerequisites": ["graph-representations", "disjoint-set-union", "greedy-algorithms", "merge-sort"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "prim-algorithm",
+  "next_slug": "greedy-algorithms",
+  "learning_objectives": [
+    "Sort all edges by weight and greedily add edges that do not form a cycle.",
+    "Use Disjoint Set Union (DSU) to detect cycles in O(alpha(V)) amortized time.",
+    "Verify connectivity when V - 1 edges have been added."
+  ],
+  "introduction": "Kruskal's algorithm finds a Minimum Spanning Tree (MST) by sorting all edges in ascending order of weight and adding each edge to the forest if its endpoints belong to different connected components (checked via Disjoint Set Union).",
+  "real_world_examples": [
+    "Connecting remote islands with bridges by picking the cheapest bridge first that connects two previously separate island groups."
+  ],
+  "working_principle": "Sort edges by weight w. Initialize DSU for 0..V-1. For each (u, v, w), if find(u) != find(v), union(u, v), add w to total, and increment edges_used. If edges_used == V - 1, print total; else DISCONNECTED.",
+  "algorithm_explanation": "Read V, E, and E undirected weighted edges, run Kruskal's algorithm with DSU, and print MST weight or DISCONNECTED.",
+  "pseudocode": "Sort edges by w ascending\nFOR (u, v, w) IN edges:\n  IF find(u) != find(v): union(u, v); total += w; used++\nIF used == V - 1 THEN PRINT total ELSE PRINT DISCONNECTED",
+  "dry_run": [
+    {"step": 1, "state": "sorted edges: (0,1,1), (1,2,2), (2,3,3), (0,2,4), (1,3,5)", "explanation": "Add (0,1,1), (1,2,2), (2,3,3) -> 3 edges used (V-1)."},
+    {"step": 2, "state": "total", "explanation": "1 + 2 + 3 = 6."}
+  ],
+  "complexity": {
+    "best_time": "O(E log E)",
+    "average_time": "O(E log E)",
+    "worst_time": "O(E log E)",
+    "auxiliary_space": "O(V + E)",
+    "notes": "Sorting edges dominates runtime; DSU operations are nearly O(1) amortized."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { int u, v, w; } Edge;\nstatic int cmp_e(const void *a, const void *b) { return ((const Edge*)a)->w - ((const Edge*)b)->w; }\nstatic int par[100];\nstatic int find_p(int x) { return par[x] == x ? x : (par[x] = find_p(par[x])); }\n\nint main(void) {\n    int V, E; Edge edges[500];\n    if (scanf(\"%d %d\", &V, &E) != 2 || V <= 0 || V > 100) return 0;\n    for (int i=0;i<V;i++) par[i]=i;\n    for (int i=0;i<E;i++) scanf(\"%d %d %d\", &edges[i].u, &edges[i].v, &edges[i].w);\n    qsort(edges, (size_t)E, sizeof(Edge), cmp_e);\n    long long total = 0; int used = 0;\n    for (int i=0;i<E;i++) {\n        int ru = find_p(edges[i].u), rv = find_p(edges[i].v);\n        if (ru != rv) { par[ru] = rv; total += edges[i].w; used++; }\n    }\n    if (used == V - 1) printf(\"%lld\\n\", total); else printf(\"DISCONNECTED\\n\");\n    return 0;\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["1 <= V <= 100", "E <= 500"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\n\nstruct Edge { int u, v, w; };\nint find_p(std::vector<int>& p, int x) { return p[x] == x ? x : (p[x] = find_p(p, p[x])); }\n\nint main() {\n    int V, E; if (!(std::cin >> V >> E) || V <= 0) return 0;\n    std::vector<Edge> edges(E);\n    for (int i=0;i<E;++i) std::cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    std::sort(edges.begin(), edges.end(), [](const Edge& a, const Edge& b){ return a.w < b.w; });\n    std::vector<int> p(V); std::iota(p.begin(), p.end(), 0);\n    long long total = 0; int used = 0;\n    for (const auto& e : edges) {\n        int ru = find_p(p, e.u), rv = find_p(p, e.v);\n        if (ru != rv) { p[ru] = rv; total += e.w; ++used; }\n    }\n    if (used == V - 1) std::cout << total << '\\n'; else std::cout << \"DISCONNECTED\\n\";\n    return 0;\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "KruskalDemo",
+      "source_code": "import java.util.*;\n\npublic class KruskalDemo {\n    static int find(int[] p, int x) { return p[x] == x ? x : (p[x] = find(p, p[x])); }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int V = sc.nextInt(), E = sc.nextInt();\n        int[][] edges = new int[E][3];\n        for (int i=0;i<E;i++) { edges[i][0]=sc.nextInt(); edges[i][1]=sc.nextInt(); edges[i][2]=sc.nextInt(); }\n        Arrays.sort(edges, Comparator.comparingInt(a -> a[2]));\n        int[] p = new int[V]; for (int i=0;i<V;i++) p[i]=i;\n        long total = 0; int used = 0;\n        for (int[] e : edges) {\n            int ru = find(p, e[0]), rv = find(p, e[1]);\n            if (ru != rv) { p[ru] = rv; total += e[2]; used++; }\n        }\n        System.out.println(used == V - 1 ? total : \"DISCONNECTED\");\n    }\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    V, E = int(data[0]), int(data[1])\n    edges = []\n    idx = 2\n    for _ in range(E):\n        edges.append((int(data[idx+2]), int(data[idx]), int(data[idx+1]))); idx += 3\n    edges.sort()\n    p = list(range(V))\n    def find(x: int) -> int:\n        while p[x] != x:\n            p[x] = p[p[x]]; x = p[x]\n        return x\n    total = 0; used = 0\n    for w, u, v in edges:\n        ru, rv = find(u), find(v)\n        if ru != rv: p[ru] = rv; total += w; used += 1\n    print(total if used == V - 1 else \"DISCONNECTED\")\n",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Simple edge-list implementation; ideal for sparse graphs."
+  ],
+  "limitations": [
+    "Requires sorting all E edges upfront."
+  ],
+  "common_mistakes": [
+    "Forgetting to check used == V - 1 when the input graph may be disconnected."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Kruskal vs Prim",
+      "prompt": "Which MST algorithm is usually preferred for a graph with V = 1000 and E = 400,000?",
+      "hint": "Prim's with adjacency list/matrix avoids sorting 400,000 edges."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:kruskal-algorithm", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:kruskal-algorithm", "status": "planned", "target_milestone": 7, "notes": "Kruskal MST visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:kruskal-algorithm", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:kruskal-algorithm", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

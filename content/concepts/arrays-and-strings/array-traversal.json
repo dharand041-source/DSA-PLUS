@@ -1,0 +1,104 @@
+{
+  "id": "c-07",
+  "slug": "array-traversal",
+  "title": "Array Traversal",
+  "module_slug": "arrays-and-strings",
+  "difficulty": "beginner",
+  "prerequisites": ["array-fundamentals"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "array-fundamentals",
+  "next_slug": "array-insertion-deletion",
+  "learning_objectives": [
+    "Visit every element of an array exactly once from index 0 to n - 1.",
+    "Compute aggregate values such as sum and maximum during a single linear pass.",
+    "Analyze why single-pass traversal runs in Theta(n) time and O(1) auxiliary space."
+  ],
+  "introduction": "Array traversal means visiting each element of an array in a systematic order—typically from index 0 up to n - 1—to read, print, or aggregate values. Almost every linear-time array algorithm builds on a clean traversal loop.",
+  "real_world_examples": [
+    "Scanning every item in a shopping cart to calculate the total bill.",
+    "Finding the highest mark in a class score sheet."
+  ],
+  "working_principle": "Starting an index variable i at 0 and incrementing by 1 until i == n visits each contiguous slot once. Because each step does constant work, total time is proportional to n.",
+  "algorithm_explanation": "Initialize total = 0 and max_val = arr[0]. Loop i from 0 to n - 1, adding arr[i] to total and updating max_val if arr[i] > max_val. Print total and max_val.",
+  "pseudocode": "total <- 0\nmax_val <- arr[0]\nFOR i <- 0 TO n - 1:\n  total <- total + arr[i]\n  IF arr[i] > max_val THEN max_val <- arr[i]\nPRINT total, max_val",
+  "dry_run": [
+    {"step": 1, "state": "arr=[3, 7, 2], total=0, max_val=3", "explanation": "Initialize accumulators."},
+    {"step": 2, "state": "i=0: total=3, max_val=3", "explanation": "Process arr[0]=3."},
+    {"step": 3, "state": "i=1: total=10, max_val=7", "explanation": "7 > 3 updates max_val."},
+    {"step": 4, "state": "i=2: total=12, max_val=7", "explanation": "Final result: sum=12, max=7."}
+  ],
+  "complexity": {
+    "best_time": "O(n)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)"
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 1000) return 0;\n    int arr[1000];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) return 0;\n    }\n    long long total = 0;\n    int max_val = arr[0];\n    for (int i = 0; i < n; i++) {\n        total += arr[i];\n        if (arr[i] > max_val) max_val = arr[i];\n    }\n    printf(\"%lld %d\\n\", total, max_val);\n    return 0;\n}",
+      "sample_input": "3\n3 7 2\n",
+      "expected_output": "12 7",
+      "assumptions": ["1 <= n <= 1000"],
+      "edge_cases": [
+        {"label": "negative-values", "sample_input": "3\n-5 -2 -9\n", "expected_output": "-16 -2"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    long long total = 0;\n    int max_val = arr[0];\n    for (int i = 0; i < n; ++i) {\n        total += arr[i];\n        if (arr[i] > max_val) max_val = arr[i];\n    }\n    std::cout << total << ' ' << max_val << '\\n';\n    return 0;\n}",
+      "sample_input": "3\n3 7 2\n",
+      "expected_output": "12 7",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-values", "sample_input": "3\n-5 -2 -9\n", "expected_output": "-16 -2"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "ArrayTraversal",
+      "source_code": "import java.util.Scanner;\n\npublic class ArrayTraversal {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        long total = 0;\n        int maxVal = arr[0];\n        for (int i = 0; i < n; i++) {\n            total += arr[i];\n            if (arr[i] > maxVal) maxVal = arr[i];\n        }\n        System.out.println(total + \" \" + maxVal);\n    }\n}",
+      "sample_input": "3\n3 7 2\n",
+      "expected_output": "12 7",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-values", "sample_input": "3\n-5 -2 -9\n", "expected_output": "-16 -2"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    total = 0\n    max_val = arr[0]\n    for val in arr:\n        total += val\n        if val > max_val:\n            max_val = val\n    print(f\"{total} {max_val}\")\n",
+      "sample_input": "3\n3 7 2\n",
+      "expected_output": "12 7",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "negative-values", "sample_input": "3\n-5 -2 -9\n", "expected_output": "-16 -2"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Simple, predictable linear time with minimal memory overhead."
+  ],
+  "limitations": [
+    "Must inspect every element even if the target answer could be known earlier unless an early-exit condition applies."
+  ],
+  "common_mistakes": [
+    "Initializing max_val = 0 instead of arr[0], which fails when all numbers are negative."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Even Numbers",
+      "prompt": "Traverse an array of n integers and count how many are even.",
+      "hint": "Check x % 2 == 0 inside a single loop."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:array-traversal", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:array-traversal", "status": "planned", "target_milestone": 7, "notes": "Index pointer traversal visualizer in Milestone 7"},
+  "code_mentor_ref": {"ref_id": "mentor:array-traversal", "status": "planned", "target_milestone": 7, "notes": "Code Mentor annotations in Milestone 7"},
+  "viva_ref": {"ref_id": "viva:array-traversal", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

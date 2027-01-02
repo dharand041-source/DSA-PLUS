@@ -1,0 +1,102 @@
+{
+  "id": "c-40",
+  "slug": "disjoint-set-union",
+  "title": "Disjoint Set Union",
+  "module_slug": "advanced-dsa",
+  "difficulty": "advanced",
+  "prerequisites": ["array-traversal", "tree-traversals"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "dynamic-programming",
+  "next_slug": "tries",
+  "learning_objectives": [
+    "Maintain dynamic connected components using Find and Union.",
+    "Optimize DSU with Path Compression and Union by Rank/Size to O(alpha(n)) amortized time.",
+    "Connect DSU to Kruskal's MST and cycle detection."
+  ],
+  "introduction": "Disjoint Set Union (DSU), or Union-Find, tracks a collection of non-overlapping sets. It supports two operations—Find (determine which set an element belongs to) and Union (merge two sets)—in nearly constant amortized time using Path Compression and Union by Size/Rank.",
+  "real_world_examples": [
+    "Checking whether two computers are in the same network cluster after adding cables."
+  ],
+  "working_principle": "Initialize parent[i] = i and size[i] = 1. find(x) flattens the tree by pointing visited nodes directly to the root. union(a, b) attaches the smaller root under the larger root.",
+  "algorithm_explanation": "Read n elements (0..n-1) and q queries (UNION a b, SAME a b), printing YES or NO for each SAME query.",
+  "pseudocode": "FIND(x): IF parent[x] != x THEN parent[x] = FIND(parent[x]); RETURN parent[x]\nUNION(a, b): ra=FIND(a), rb=FIND(b); IF ra!=rb attach smaller under larger",
+  "dry_run": [
+    {"step": 1, "state": "n=4, UNION 0 1, UNION 2 3, SAME 0 2", "explanation": "{0,1} and {2,3} are separate -> NO."},
+    {"step": 2, "state": "UNION 1 2, SAME 0 3", "explanation": "Components merge -> YES."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(alpha(n))",
+    "worst_time": "O(alpha(n))",
+    "auxiliary_space": "O(n)",
+    "notes": "alpha(n) is the inverse Ackermann function, <= 5 for all practical inputs."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nstatic int par[100], sz[100];\nstatic int find_p(int x) { return par[x] == x ? x : (par[x] = find_p(par[x])); }\nstatic void unite(int a, int b) {\n    a = find_p(a); b = find_p(b);\n    if (a == b) return;\n    if (sz[a] < sz[b]) { int t=a; a=b; b=t; }\n    par[b] = a; sz[a] += sz[b];\n}\n\nint main(void) {\n    int n, q; if (scanf(\"%d %d\", &n, &q) != 2 || n <= 0 || n > 100) return 0;\n    for (int i=0;i<n;i++){ par[i]=i; sz[i]=1; }\n    char op[16];\n    for (int i=0;i<q;i++) {\n        int a, b; scanf(\"%15s %d %d\", op, &a, &b);\n        if (strcmp(op, \"UNION\") == 0) unite(a, b);\n        else if (strcmp(op, \"SAME\") == 0) printf(\"%s\\n\", find_p(a) == find_p(b) ? \"YES\" : \"NO\");\n    }\n    return 0;\n}",
+      "sample_input": "4 5\nUNION 0 1\nUNION 2 3\nSAME 0 2\nUNION 1 2\nSAME 0 3\n",
+      "expected_output": "NO\nYES",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "self-query", "sample_input": "2 1\nSAME 1 1\n", "expected_output": "YES"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <numeric>\n#include <string>\n#include <utility>\n#include <vector>\n\nint find_p(std::vector<int>& p, int x) { return p[x] == x ? x : (p[x] = find_p(p, p[x])); }\n\nint main() {\n    int n, q; if (!(std::cin >> n >> q) || n <= 0) return 0;\n    std::vector<int> p(n), sz(n, 1); std::iota(p.begin(), p.end(), 0);\n    std::string op;\n    for (int i=0;i<q;++i) {\n        int a, b; std::cin >> op >> a >> b;\n        if (op == \"UNION\") {\n            a = find_p(p, a); b = find_p(p, b);\n            if (a != b) { if (sz[a] < sz[b]) std::swap(a, b); p[b] = a; sz[a] += sz[b]; }\n        } else if (op == \"SAME\") {\n            std::cout << (find_p(p, a) == find_p(p, b) ? \"YES\" : \"NO\") << '\\n';\n        }\n    }\n    return 0;\n}",
+      "sample_input": "4 5\nUNION 0 1\nUNION 2 3\nSAME 0 2\nUNION 1 2\nSAME 0 3\n",
+      "expected_output": "NO\nYES",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "self-query", "sample_input": "2 1\nSAME 1 1\n", "expected_output": "YES"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "DisjointSetUnionDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class DisjointSetUnionDemo {\n    static int find(int[] p, int x) { return p[x] == x ? x : (p[x] = find(p, p[x])); }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        int[] p = new int[n], sz = new int[n];\n        for (int i=0;i<n;i++) { p[i]=i; sz[i]=1; }\n        for (int i=0;i<q;i++) {\n            String op = sc.next(); int a = sc.nextInt(), b = sc.nextInt();\n            if (op.equals(\"UNION\")) {\n                a = find(p, a); b = find(p, b);\n                if (a != b) { if (sz[a] < sz[b]) { int t=a; a=b; b=t; } p[b] = a; sz[a] += sz[b]; }\n            } else if (op.equals(\"SAME\")) {\n                System.out.println(find(p, a) == find(p, b) ? \"YES\" : \"NO\");\n            }\n        }\n    }\n}",
+      "sample_input": "4 5\nUNION 0 1\nUNION 2 3\nSAME 0 2\nUNION 1 2\nSAME 0 3\n",
+      "expected_output": "NO\nYES",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "self-query", "sample_input": "2 1\nSAME 1 1\n", "expected_output": "YES"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    n, q = int(data[0]), int(data[1])\n    p = list(range(n)); sz = [1] * n\n    def find(x: int) -> int:\n        while p[x] != x: p[x] = p[p[x]]; x = p[x]\n        return x\n    idx = 2\n    for _ in range(q):\n        op, a, b = data[idx], int(data[idx+1]), int(data[idx+2]); idx += 3\n        if op == \"UNION\":\n            ra, rb = find(a), find(b)\n            if ra != rb:\n                if sz[ra] < sz[rb]: ra, rb = rb, ra\n                p[rb] = ra; sz[ra] += sz[rb]\n        elif op == \"SAME\":\n            print(\"YES\" if find(a) == find(b) else \"NO\")\n",
+      "sample_input": "4 5\nUNION 0 1\nUNION 2 3\nSAME 0 2\nUNION 1 2\nSAME 0 3\n",
+      "expected_output": "NO\nYES",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "self-query", "sample_input": "2 1\nSAME 1 1\n", "expected_output": "YES"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Nearly O(1) amortized connectivity queries and component merges."
+  ],
+  "limitations": [
+    "Standard DSU does not support splitting/deleting edges once merged."
+  ],
+  "common_mistakes": [
+    "Comparing parent[a] == parent[b] directly instead of find(a) == find(b)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Connected Components",
+      "prompt": "How do you track the number of distinct components in O(1) per UNION?",
+      "hint": "Start with components = n and decrement by 1 whenever find(a) != find(b) during UNION."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:disjoint-set-union", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:disjoint-set-union", "status": "planned", "target_milestone": 7, "notes": "DSU visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:disjoint-set-union", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:disjoint-set-union", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}
