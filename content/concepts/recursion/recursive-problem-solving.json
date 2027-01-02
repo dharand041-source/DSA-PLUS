@@ -1,0 +1,102 @@
+{
+  "id": "c-20",
+  "slug": "recursive-problem-solving",
+  "title": "Recursive Problem Solving",
+  "module_slug": "recursion",
+  "difficulty": "intermediate",
+  "prerequisites": ["call-stack", "array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "call-stack",
+  "next_slug": "merge-sort",
+  "learning_objectives": [
+    "Formulate recurrence relations by reducing array/index problems to smaller subranges.",
+    "Solve array sum recursively using an index parameter.",
+    "Bridge recursion fundamentals to divide-and-conquer sorting (Merge Sort, Quick Sort)."
+  ],
+  "introduction": "Recursive problem solving decomposes a problem on an array or range [0..n-1] into a smaller subproblem on [1..n-1] or two halves [0..mid] and [mid+1..n-1]. Choosing the right state parameters (such as the current index) keeps the recursion clean and efficient.",
+  "real_world_examples": [
+    "Evaluating a mathematical expression tree by evaluating left and right sub-expressions."
+  ],
+  "working_principle": "To sum arr[idx..n-1]: if idx == n return 0 (base case). Otherwise return arr[idx] + sum_arr(arr, idx + 1, n).",
+  "algorithm_explanation": "Read n integers and compute their total sum recursively using an index parameter.",
+  "pseudocode": "SUM_ARR(arr, idx, n):\n  IF idx == n THEN RETURN 0\n  RETURN arr[idx] + SUM_ARR(arr, idx + 1, n)",
+  "dry_run": [
+    {"step": 1, "state": "arr=[3, 5, 2], idx=0", "explanation": "Returns 3 + SUM_ARR(1)."},
+    {"step": 2, "state": "idx=1 -> idx=2 -> idx=3", "explanation": "idx=3 returns 0; unwinds 2 + 0 = 2 -> 5 + 2 = 7 -> 3 + 7 = 10."}
+  ],
+  "complexity": {
+    "best_time": "O(n)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(n)",
+    "notes": "Passing an index avoids slicing copies, keeping each call O(1) work, with O(n) stack depth."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nlong long sum_arr(const int arr[], int idx, int n) {\n    if (idx >= n) return 0;\n    return (long long)arr[idx] + sum_arr(arr, idx + 1, n);\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    printf(\"%lld\\n\", sum_arr(arr, 0, n));\n    return 0;\n}",
+      "sample_input": "3\n3 5 2\n",
+      "expected_output": "10",
+      "assumptions": ["0 <= n <= 100"],
+      "edge_cases": [
+        {"label": "empty-array", "sample_input": "0\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nlong long sum_arr(const std::vector<int>& arr, int idx) {\n    if (idx >= (int)arr.size()) return 0;\n    return static_cast<long long>(arr[idx]) + sum_arr(arr, idx + 1);\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    std::cout << sum_arr(arr, 0) << '\\n';\n    return 0;\n}",
+      "sample_input": "3\n3 5 2\n",
+      "expected_output": "10",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "empty-array", "sample_input": "0\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "RecursiveProblemSolving",
+      "source_code": "import java.util.Scanner;\n\npublic class RecursiveProblemSolving {\n    static long sumArr(int[] arr, int idx) {\n        if (idx >= arr.length) return 0;\n        return (long) arr[idx] + sumArr(arr, idx + 1);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n < 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        System.out.println(sumArr(arr, 0));\n    }\n}",
+      "sample_input": "3\n3 5 2\n",
+      "expected_output": "10",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "empty-array", "sample_input": "0\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef sum_arr(arr: list[int], idx: int) -> int:\n    if idx >= len(arr):\n        return 0\n    return arr[idx] + sum_arr(arr, idx + 1)\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    print(sum_arr(arr, 0))\n",
+      "sample_input": "3\n3 5 2\n",
+      "expected_output": "10",
+      "assumptions": ["0 <= n <= 900"],
+      "edge_cases": [
+        {"label": "empty-array", "sample_input": "0\n", "expected_output": "0"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Index-based recursion avoids expensive array slicing copies."
+  ],
+  "limitations": [
+    "For simple linear scans, an iterative loop uses O(1) space instead of O(n) stack space."
+  ],
+  "common_mistakes": [
+    "Slicing arr[1:] in Python on every recursive call, which increases time complexity to O(n^2)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Recursive Max",
+      "prompt": "Find the maximum element in a non-empty array using index-based recursion.",
+      "hint": "Base case: idx == n - 1 returns arr[idx]; otherwise return max(arr[idx], max_arr(idx + 1))."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:recursive-problem-solving", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:recursive-problem-solving", "status": "planned", "target_milestone": 7, "notes": "Recursion trace visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:recursive-problem-solving", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:recursive-problem-solving", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

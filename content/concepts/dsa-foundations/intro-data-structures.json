@@ -1,0 +1,54 @@
+{
+  "id": "c-01",
+  "slug": "intro-data-structures",
+  "title": "Introduction to Data Structures",
+  "module_slug": "dsa-foundations",
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "content_version": "1.0.0",
+  "is_theoretical": true,
+  "previous_slug": null,
+  "next_slug": "intro-algorithms",
+  "learning_objectives": [
+    "Explain what a data structure is and why organizing data matters for program speed and memory.",
+    "Distinguish between primitive data types, linear data structures, and non-linear data structures.",
+    "Identify appropriate data structures for common real-world storage and lookup tasks."
+  ],
+  "introduction": "A data structure is a systematic way of organizing, storing, and managing data in computer memory so that operations like reading, searching, inserting, and updating can be performed efficiently. Choosing the right data structure often makes the difference between a program that finishes in milliseconds and one that times out.",
+  "real_world_examples": [
+    "A college attendance register stores student names in order, similar to an array or list.",
+    "A stack of cafeteria trays lets you take only the top tray first, illustrating a stack.",
+    "A city metro map connects stations with routes, illustrating a graph."
+  ],
+  "working_principle": "Computers store data in memory cells identified by addresses. Data structures define the layout of those cells—either side by side in contiguous memory (like arrays) or connected using references/pointers (like linked lists and trees)—along with the rules for accessing and modifying them safely.",
+  "advantages": [
+    "Improves program speed by matching memory layout to frequent operations.",
+    "Reduces wasted memory and keeps code modular and reusable."
+  ],
+  "limitations": [
+    "Every data structure involves trade-offs: fast search may require extra memory or slower insertions."
+  ],
+  "common_mistakes": [
+    "Confusing a data type (such as int or float) with a data structure (such as an array or tree).",
+    "Picking a complex structure when a simple linear array already satisfies the problem."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Classify Everyday Systems",
+      "prompt": "Match a playlist queue, an undo history, and a family tree to the most suitable data structure category.",
+      "hint": "Think about whether items are processed first-in first-out, last-in first-out, or hierarchically."
+    }
+  ],
+  "quiz_ref": {
+    "ref_id": "quiz:intro-data-structures",
+    "status": "planned",
+    "target_milestone": 6,
+    "notes": "10-question assessment bank in Phase 6.7"
+  },
+  "viva_ref": {
+    "ref_id": "viva:intro-data-structures",
+    "status": "planned",
+    "target_milestone": 10,
+    "notes": "Viva questions in Milestone 10"
+  }
+}

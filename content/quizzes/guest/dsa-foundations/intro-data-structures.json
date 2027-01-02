@@ -1,0 +1,268 @@
+{
+  "concept_slug": "intro-data-structures",
+  "module_slug": "dsa-foundations",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Introduction to Data Structures is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Introduction to Data Structures is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "A data structure is a systematic way of organizing, storing, and managing data in computer memory so that operations like reading, searching, inserting, and updating can be performed efficiently."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Introduction to Data Structures is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: A data structure is a systematic way of organizing, storing, and managing data in computer memory so that operations like reading, searching, inserting, and updating can be performed efficiently.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Introduction to Data Structures, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Identify appropriate data structures for common real-world storage and lookup tasks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Identify appropriate data structures for common real-world storage and lookup tasks.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "A city metro map connects stations with routes, illustrating a graph."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: A city metro map connects stations with routes, illustrating a graph.",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the main purpose of studying Introduction to Data Structures in DSA Foundations?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "To avoid writing any modular functions."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "To ensure every program consumes maximum RAM."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "To bypass asymptotic complexity analysis."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Improves program speed by matching memory layout to frequent operations."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Purpose: Improves program speed by matching memory layout to frequent operations.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Which trade-off should you keep in mind regarding Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It works only on 64-bit ARM processors."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It cannot be explained with step-by-step examples."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Every data structure involves trade-offs: fast search may require extra memory or slower insertions."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It requires an active internet connection at runtime."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Trade-off: Every data structure involves trade-offs: fast search may require extra memory or slower insertions.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Picking a complex structure when a simple linear array already satisfies the problem."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Picking a complex structure when a simple linear array already satisfies the problem.",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Introduction to Data Structures when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Reduces wasted memory and keeps code modular and reusable."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Reduces wasted memory and keeps code modular and reusable.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Every data structure involves trade-offs: fast search may require extra memory or slower insertions."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: Every data structure involves trade-offs: fast search may require extra memory or slower insertions.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Classify Everyday Systems', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Think about whether items are processed first-in first-out, last-in first-out, or hierarchically."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: Think about whether items are processed first-in first-out, last-in first-out, or hierarchically.",
+      "difficulty": "beginner",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] Which module in the DSA curriculum introduces Introduction to Data Structures?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Linked Lists"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "DSA Foundations"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Graphs"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hashing"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Introduction to Data Structures belongs to the DSA Foundations module.",
+      "difficulty": "beginner",
+      "category": "concept"
+    }
+  ]
+}

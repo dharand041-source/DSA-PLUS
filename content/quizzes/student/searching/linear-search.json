@@ -1,0 +1,268 @@
+{
+  "concept_slug": "linear-search",
+  "module_slug": "searching",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Explain how linear search scans elements sequentially from index 0 to n - 1."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Linear Search regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Linear Search."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Searching."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Linear Search focuses on: Explain how linear search scans elements sequentially from index 0 to n - 1.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Looking through a stack of unalphabetized exam papers to find one student's paper."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Linear Search is: Looking through a stack of unalphabetized exam papers to find one student's paper.",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Start at index 0 and compare arr[i] with target."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Linear Search, this step is essential because it establishes the core invariant: If they match, return i immediately.",
+      "difficulty": "beginner",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Works on unsorted arrays and linked lists without preprocessing."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Linear Search: Works on unsorted arrays and linked lists without preprocessing.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Slow O(n) worst-case time on large datasets compared to binary search or hashing."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Slow O(n) worst-case time on large datasets compared to binary search or hashing.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Continuing the loop after finding the first match when the first index is required."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Linear Search: Continuing the loop after finding the first match when the first index is required.",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Linear Search is O(n). Best case occurs when the target is at index 0; worst case checks all n elements.",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Linear Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n + k)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Linear Search is O(1). Best case occurs when the target is at index 0; worst case checks all n elements.",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Linear Search at step 1 (arr=[14, 7, 23, 9], target=23, i=0), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Compare arr[0]=14 with 23 (no match)."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: Compare arr[0]=14 with 23 (no match).",
+      "difficulty": "beginner",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Linear Search (missing-target), given input '3 | 1 2 3 | 9', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "INVALID"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "-1"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'missing-target', the verified program outputs: -1.",
+      "difficulty": "beginner",
+      "category": "output"
+    }
+  ]
+}

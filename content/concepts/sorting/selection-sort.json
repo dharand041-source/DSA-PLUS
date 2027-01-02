@@ -1,0 +1,105 @@
+{
+  "id": "c-14",
+  "slug": "selection-sort",
+  "title": "Selection Sort",
+  "module_slug": "sorting",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal", "asymptotic-notation"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "bubble-sort",
+  "next_slug": "insertion-sort",
+  "learning_objectives": [
+    "Explain how selection sort repeatedly picks the minimum element from the unsorted suffix.",
+    "Understand why selection sort performs at most n - 1 swaps.",
+    "Explain why standard selection sort is not stable."
+  ],
+  "introduction": "Selection sort divides the array into a sorted prefix and an unsorted suffix. In each pass, it finds the smallest element in the unsorted suffix and swaps it into the next position of the sorted prefix.",
+  "real_world_examples": [
+    "Sorting playing cards by repeatedly picking the smallest card from the table and placing it next in your hand."
+  ],
+  "working_principle": "For i from 0 to n - 2, assume min_idx = i. Scan j from i + 1 to n - 1; if arr[j] < arr[min_idx], update min_idx = j. After the inner loop, swap arr[i] and arr[min_idx].",
+  "algorithm_explanation": "Read n integers, run selection sort for passes 0 to n - 2, and print the sorted array.",
+  "pseudocode": "FOR i = 0 TO n - 2:\n  min_idx = i\n  FOR j = i + 1 TO n - 1:\n    IF arr[j] < arr[min_idx] THEN min_idx = j\n  SWAP(arr[i], arr[min_idx])",
+  "dry_run": [
+    {"step": 1, "state": "arr=[29, 10, 14, 37], i=0", "explanation": "Minimum in [29,10,14,37] is 10 at index 1. Swap -> [10, 29, 14, 37]."},
+    {"step": 2, "state": "i=1", "explanation": "Minimum in [29,14,37] is 14 at index 2. Swap -> [10, 14, 29, 37]."},
+    {"step": 3, "state": "i=2", "explanation": "Minimum in [29,37] is 29. No change. Output: 10 14 29 37."}
+  ],
+  "complexity": {
+    "best_time": "O(n^2)",
+    "average_time": "O(n^2)",
+    "worst_time": "O(n^2)",
+    "auxiliary_space": "O(1)",
+    "notes": "Always performs n*(n-1)/2 comparisons regardless of input order, but at most n - 1 swaps."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    for (int i = 0; i < n - 1; i++) {\n        int min_idx = i;\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[min_idx]) min_idx = j;\n        }\n        int tmp = arr[i]; arr[i] = arr[min_idx]; arr[min_idx] = tmp;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d%c\", arr[i], i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n29 10 14 37\n",
+      "expected_output": "10 14 29 37",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "duplicates", "sample_input": "4\n4 2 4 1\n", "expected_output": "1 2 4 4"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <utility>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    for (int i = 0; i < n - 1; ++i) {\n        int min_idx = i;\n        for (int j = i + 1; j < n; ++j) {\n            if (arr[j] < arr[min_idx]) min_idx = j;\n        }\n        std::swap(arr[i], arr[min_idx]);\n    }\n    for (int i = 0; i < n; ++i) std::cout << arr[i] << (i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n29 10 14 37\n",
+      "expected_output": "10 14 29 37",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "duplicates", "sample_input": "4\n4 2 4 1\n", "expected_output": "1 2 4 4"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "SelectionSort",
+      "source_code": "import java.util.Scanner;\n\npublic class SelectionSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        for (int i = 0; i < n - 1; i++) {\n            int minIdx = i;\n            for (int j = i + 1; j < n; j++) {\n                if (arr[j] < arr[minIdx]) minIdx = j;\n            }\n            int tmp = arr[i]; arr[i] = arr[minIdx]; arr[minIdx] = tmp;\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(arr[i]);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4\n29 10 14 37\n",
+      "expected_output": "10 14 29 37",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "duplicates", "sample_input": "4\n4 2 4 1\n", "expected_output": "1 2 4 4"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    for i in range(n - 1):\n        min_idx = i\n        for j in range(i + 1, n):\n            if arr[j] < arr[min_idx]:\n                min_idx = j\n        arr[i], arr[min_idx] = arr[min_idx], arr[i]\n    print(\" \".join(str(x) for x in arr))\n",
+      "sample_input": "4\n29 10 14 37\n",
+      "expected_output": "10 14 29 37",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "duplicates", "sample_input": "4\n4 2 4 1\n", "expected_output": "1 2 4 4"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Minimizes memory writes (at most n - 1 swaps).",
+    "In-place with O(1) auxiliary space."
+  ],
+  "limitations": [
+    "Always takes O(n^2) comparisons even if the array is already sorted.",
+    "Standard swap-based implementation is not stable."
+  ],
+  "common_mistakes": [
+    "Swapping inside the inner loop instead of finding min_idx first and swapping once per pass."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Instability Happens",
+      "prompt": "Trace selection sort on [4a, 4b, 1] and show why 4a moves after 4b.",
+      "hint": "Swapping 4a with 1 jumps 4a past 4b."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:selection-sort", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:selection-sort", "status": "planned", "target_milestone": 7, "notes": "Selection sort visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:selection-sort", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:selection-sort", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

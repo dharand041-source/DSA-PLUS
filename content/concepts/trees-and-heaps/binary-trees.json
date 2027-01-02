@@ -1,0 +1,102 @@
+{
+  "id": "c-34",
+  "slug": "binary-trees",
+  "title": "Binary Trees",
+  "module_slug": "trees-and-heaps",
+  "difficulty": "intermediate",
+  "prerequisites": ["doubly-linked-list", "recursive-problem-solving"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "collision-handling",
+  "next_slug": "tree-traversals",
+  "learning_objectives": [
+    "Understand root, parent, child, leaf, and height in a binary tree.",
+    "Build a binary tree from level-order input (-1 for NULL).",
+    "Compute the height (maximum depth) of a binary tree recursively."
+  ],
+  "introduction": "A binary tree is a hierarchical data structure in which every node has at most two children, referred to as the left child and the right child. Trees naturally model hierarchies such as file systems and expression trees.",
+  "real_world_examples": [
+    "A single-elimination tournament bracket where each match has two feeder teams."
+  ],
+  "working_principle": "Build the tree from a level-order array using a queue (skipping -1 null markers). Compute height recursively: height(NULL) = 0; otherwise 1 + max(height(left), height(right)).",
+  "algorithm_explanation": "Read n level-order node values (-1 = NULL), construct the binary tree, and print its height (number of nodes on the longest root-to-leaf path).",
+  "pseudocode": "HEIGHT(node):\n  IF node == NULL THEN RETURN 0\n  RETURN 1 + MAX(HEIGHT(node.left), HEIGHT(node.right))",
+  "dry_run": [
+    {"step": 1, "state": "level-order: [1, 2, 3, 4, -1, -1, -1]", "explanation": "Root 1 -> left=2 (left=4), right=3."},
+    {"step": 2, "state": "HEIGHT(4)=1, HEIGHT(2)=2, HEIGHT(3)=1", "explanation": "HEIGHT(1) = 1 + max(2, 1) = 3."}
+  ],
+  "complexity": {
+    "best_time": "O(n)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(h)",
+    "notes": "h is tree height: O(log n) for balanced trees, O(n) for skewed trees."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node { int data; struct Node *left, *right; } Node;\nstatic Node* mk(int v) { Node *p = malloc(sizeof(Node)); p->data=v; p->left=p->right=NULL; return p; }\nstatic int height(Node *r) { if (!r) return 0; int lh = height(r->left), rh = height(r->right); return 1 + (lh > rh ? lh : rh); }\nstatic void free_t(Node *r) { if (!r) return; free_t(r->left); free_t(r->right); free(r); }\n\nint main(void) {\n    int n, vals[100];\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) { printf(\"0\\n\"); return 0; }\n    for (int i = 0; i < n; i++) scanf(\"%d\", &vals[i]);\n    if (vals[0] == -1) { printf(\"0\\n\"); return 0; }\n    Node *q[100]; int f = 0, b = 0, idx = 1;\n    Node *root = mk(vals[0]); q[b++] = root;\n    while (f < b && idx < n) {\n        Node *cur = q[f++];\n        if (idx < n && vals[idx] != -1) { cur->left = mk(vals[idx]); q[b++] = cur->left; } idx++;\n        if (idx < n && vals[idx] != -1) { cur->right = mk(vals[idx]); q[b++] = cur->right; } idx++;\n    }\n    printf(\"%d\\n\", height(root));\n    free_t(root);\n    return 0;\n}",
+      "sample_input": "7\n1 2 3 4 -1 -1 -1\n",
+      "expected_output": "3",
+      "assumptions": ["1 <= n <= 100", "-1 denotes NULL node"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n10\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <vector>\n\nstruct Node { int data; Node *left = nullptr, *right = nullptr; Node(int v) : data(v) {} };\nint height(Node *r) { return r ? 1 + std::max(height(r->left), height(r->right)) : 0; }\nvoid free_t(Node *r) { if (!r) return; free_t(r->left); free_t(r->right); delete r; }\n\nint main() {\n    int n; if (!(std::cin >> n) || n <= 0) { std::cout << \"0\\n\"; return 0; }\n    std::vector<int> v(n); for (int i = 0; i < n; ++i) std::cin >> v[i];\n    if (v[0] == -1) { std::cout << \"0\\n\"; return 0; }\n    Node *root = new Node(v[0]);\n    std::queue<Node*> q; q.push(root);\n    int idx = 1;\n    while (!q.empty() && idx < n) {\n        Node *cur = q.front(); q.pop();\n        if (idx < n && v[idx] != -1) { cur->left = new Node(v[idx]); q.push(cur->left); } ++idx;\n        if (idx < n && v[idx] != -1) { cur->right = new Node(v[idx]); q.push(cur->right); } ++idx;\n    }\n    std::cout << height(root) << '\\n';\n    free_t(root);\n    return 0;\n}",
+      "sample_input": "7\n1 2 3 4 -1 -1 -1\n",
+      "expected_output": "3",
+      "assumptions": ["-1 denotes NULL node"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n10\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BinaryTreesDemo",
+      "source_code": "import java.util.ArrayDeque;\nimport java.util.Queue;\nimport java.util.Scanner;\n\npublic class BinaryTreesDemo {\n    static class Node { int data; Node left, right; Node(int d) { data = d; } }\n    static int height(Node r) { return r == null ? 0 : 1 + Math.max(height(r.left), height(r.right)); }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) { System.out.println(0); return; }\n        int[] v = new int[n];\n        for (int i = 0; i < n; i++) v[i] = sc.nextInt();\n        if (v[0] == -1) { System.out.println(0); return; }\n        Node root = new Node(v[0]);\n        Queue<Node> q = new ArrayDeque<>(); q.offer(root);\n        int idx = 1;\n        while (!q.isEmpty() && idx < n) {\n            Node cur = q.poll();\n            if (idx < n && v[idx] != -1) { cur.left = new Node(v[idx]); q.offer(cur.left); } idx++;\n            if (idx < n && v[idx] != -1) { cur.right = new Node(v[idx]); q.offer(cur.right); } idx++;\n        }\n        System.out.println(height(root));\n    }\n}",
+      "sample_input": "7\n1 2 3 4 -1 -1 -1\n",
+      "expected_output": "3",
+      "assumptions": ["-1 denotes NULL node"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n10\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\nfrom collections import deque\n\nclass Node:\n    def __init__(self, data: int):\n        self.data = data\n        self.left: Node | None = None\n        self.right: Node | None = None\n\ndef height(r: Node | None) -> int:\n    return 0 if r is None else 1 + max(height(r.left), height(r.right))\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    vals = [int(x) for x in data[1:1 + n]]\n    if not vals or vals[0] == -1:\n        print(0)\n    else:\n        root = Node(vals[0])\n        q = deque([root])\n        idx = 1\n        while q and idx < n:\n            cur = q.popleft()\n            if idx < n and vals[idx] != -1:\n                cur.left = Node(vals[idx]); q.append(cur.left)\n            idx += 1\n            if idx < n and vals[idx] != -1:\n                cur.right = Node(vals[idx]); q.append(cur.right)\n            idx += 1\n        print(height(root))\n",
+      "sample_input": "7\n1 2 3 4 -1 -1 -1\n",
+      "expected_output": "3",
+      "assumptions": ["-1 denotes NULL node"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n10\n", "expected_output": "1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Models hierarchical relationships naturally and supports O(log n) height when balanced."
+  ],
+  "limitations": [
+    "Unbalanced binary trees can degenerate into a linked list of height O(n)."
+  ],
+  "common_mistakes": [
+    "Confusing node-count height (single node = 1) with edge-count height (single node = 0)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Leaf Nodes",
+      "prompt": "Write a recursive function to count how many nodes have both left == NULL and right == NULL.",
+      "hint": "Return 1 when left and right are both NULL; otherwise sum left + right leaf counts."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:binary-trees", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:binary-trees", "status": "planned", "target_milestone": 7, "notes": "Binary tree visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:binary-trees", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:binary-trees", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

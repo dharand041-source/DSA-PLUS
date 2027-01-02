@@ -1,0 +1,102 @@
+{
+  "id": "c-31",
+  "slug": "hash-functions",
+  "title": "Hash Functions",
+  "module_slug": "hashing",
+  "difficulty": "intermediate",
+  "prerequisites": ["array-fundamentals", "asymptotic-notation"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "stack-queue-applications",
+  "next_slug": "hash-tables",
+  "learning_objectives": [
+    "Explain how a hash function maps keys of arbitrary size into fixed-range bucket indices [0..M-1].",
+    "Understand determinism and uniform distribution as core hash properties.",
+    "Implement polynomial rolling hash modulo table size M for strings."
+  ],
+  "introduction": "A hash function converts a key (such as an integer or string) into a fixed-range array index in [0..M-1]. A good hash function is deterministic (same key always gives the same index), fast to compute, and spreads keys uniformly across buckets.",
+  "real_world_examples": [
+    "Assigning students to M lockers using a deterministic formula on their ID."
+  ],
+  "working_principle": "For a string s and table size M, compute h = (h * 31 + ord(ch)) % M for each character ch. Multiplying by a small prime like 31 avoids anagrams hashing to the same bucket.",
+  "algorithm_explanation": "Read table size M and a string key, compute its polynomial rolling hash modulo M, and print the bucket index.",
+  "pseudocode": "h = 0\nFOR ch IN s:\n  h = (h * 31 + ASCII(ch)) % M\nRETURN h",
+  "dry_run": [
+    {"step": 1, "state": "M=10, s=\"ab\"", "explanation": "'a'=97 -> h=(0*31+97)%10=7; 'b'=98 -> h=(7*31+98)%10=315%10=5."},
+    {"step": 2, "state": "output", "explanation": "Bucket index 5."}
+  ],
+  "complexity": {
+    "best_time": "O(L)",
+    "average_time": "O(L)",
+    "worst_time": "O(L)",
+    "auxiliary_space": "O(1)",
+    "notes": "L is the length of the string key; O(1) for fixed-size integer keys."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int m;\n    char s[256];\n    if (scanf(\"%d %255s\", &m, s) != 2 || m <= 0) return 0;\n    long long h = 0;\n    for (int i = 0; s[i]; i++) {\n        h = (h * 31 + (unsigned char)s[i]) % m;\n    }\n    printf(\"%lld\\n\", h);\n    return 0;\n}",
+      "sample_input": "10 ab\n",
+      "expected_output": "5",
+      "assumptions": ["m >= 1", "String length < 256"],
+      "edge_cases": [
+        {"label": "single-char", "sample_input": "7 A\n", "expected_output": "2"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <string>\n\nint main() {\n    int m;\n    std::string s;\n    if (!(std::cin >> m >> s) || m <= 0) return 0;\n    long long h = 0;\n    for (unsigned char c : s) h = (h * 31 + c) % m;\n    std::cout << h << '\\n';\n    return 0;\n}",
+      "sample_input": "10 ab\n",
+      "expected_output": "5",
+      "assumptions": ["m >= 1"],
+      "edge_cases": [
+        {"label": "single-char", "sample_input": "7 A\n", "expected_output": "2"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "HashFunctionsDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class HashFunctionsDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int m = sc.nextInt();\n        String s = sc.next();\n        if (m <= 0) return;\n        long h = 0;\n        for (int i = 0; i < s.length(); i++) {\n            h = (h * 31 + (int) s.charAt(i)) % m;\n        }\n        System.out.println(h);\n    }\n}",
+      "sample_input": "10 ab\n",
+      "expected_output": "5",
+      "assumptions": ["m >= 1"],
+      "edge_cases": [
+        {"label": "single-char", "sample_input": "7 A\n", "expected_output": "2"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    m = int(data[0])\n    s = data[1]\n    h = 0\n    for ch in s:\n        h = (h * 31 + ord(ch)) % m\n    print(h)\n",
+      "sample_input": "10 ab\n",
+      "expected_output": "5",
+      "assumptions": ["m >= 1"],
+      "edge_cases": [
+        {"label": "single-char", "sample_input": "7 A\n", "expected_output": "2"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Maps keys to array indices in O(L) time without sorting or tree traversal."
+  ],
+  "limitations": [
+    "Different keys can still map to the same bucket (collisions), requiring collision handling."
+  ],
+  "common_mistakes": [
+    "Taking % M only at the end in C/C++/Java, causing integer overflow on long strings."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Not Just Sum ASCII Codes?",
+      "prompt": "Why is summing ASCII codes a poor hash function for English words?",
+      "hint": "Anagrams like 'listen' and 'silent' produce the exact same sum."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:hash-functions", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:hash-functions", "status": "planned", "target_milestone": 7, "notes": "Hash function visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:hash-functions", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:hash-functions", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

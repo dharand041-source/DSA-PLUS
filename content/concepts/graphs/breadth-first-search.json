@@ -1,0 +1,102 @@
+{
+  "id": "c-42",
+  "slug": "breadth-first-search",
+  "title": "Breadth-First Search",
+  "module_slug": "graphs",
+  "difficulty": "intermediate",
+  "prerequisites": ["graph-representations", "queue-operations"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "graph-representations",
+  "next_slug": "depth-first-search",
+  "learning_objectives": [
+    "Trace BFS level-by-level traversal using a FIFO queue and visited array.",
+    "Mark nodes visited when enqueuing (not when dequeuing) to prevent duplicate queue entries.",
+    "Understand why BFS finds shortest paths in unweighted graphs."
+  ],
+  "introduction": "Breadth-First Search (BFS) explores a graph outward from a source vertex in waves of increasing distance. Using a FIFO queue, it visits all neighbors at distance 1 before distance 2, guaranteeing shortest paths in unweighted graphs.",
+  "real_world_examples": [
+    "Finding the fewest hops between two friends in a social network."
+  ],
+  "working_principle": "Mark visited[start] = true and push start to queue. While queue is non-empty, pop u, record u, and for each unvisited neighbor v of u, mark visited[v] = true and push v.",
+  "algorithm_explanation": "Read V, E, E undirected edges (sorted neighbors or insertion order), and source s, then print BFS traversal order from s.",
+  "pseudocode": "visited[s] = TRUE; ENQ(q, s)\nWHILE q not empty:\n  u = DEQ(q); PRINT u\n  FOR v IN adj[u]: IF NOT visited[v] THEN visited[v]=TRUE; ENQ(q, v)",
+  "dry_run": [
+    {"step": 1, "state": "V=4, edges=(0,1),(0,2),(1,3), s=0", "explanation": "Queue=[0], visited={0}."},
+    {"step": 2, "state": "pop 0 -> push 1, 2; pop 1 -> push 3", "explanation": "Output: 0 1 2 3."}
+  ],
+  "complexity": {
+    "best_time": "O(V + E)",
+    "average_time": "O(V + E)",
+    "worst_time": "O(V + E)",
+    "auxiliary_space": "O(V)",
+    "notes": "Visited array and queue each hold at most V vertices."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int V, E, adj[50][50] = {0}, vis[50] = {0}, q[50];\n    if (scanf(\"%d %d\", &V, &E) != 2 || V <= 0 || V > 50) return 0;\n    for (int i = 0; i < E; i++) {\n        int u, v; scanf(\"%d %d\", &u, &v);\n        if (u >= 0 && u < V && v >= 0 && v < V) { adj[u][v] = adj[v][u] = 1; }\n    }\n    int s; scanf(\"%d\", &s);\n    int f = 0, b = 0, first = 1;\n    vis[s] = 1; q[b++] = s;\n    while (f < b) {\n        int u = q[f++];\n        printf(\"%s%d\", first ? \"\" : \" \", u); first = 0;\n        for (int v = 0; v < V; v++) {\n            if (adj[u][v] && !vis[v]) { vis[v] = 1; q[b++] = v; }\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n0\n",
+      "expected_output": "0 1 2 3",
+      "assumptions": ["1 <= V <= 50", "Neighbors visited in ascending vertex ID"],
+      "edge_cases": [
+        {"label": "disconnected-graph", "sample_input": "4 1\n0 1\n0\n", "expected_output": "0 1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <vector>\n\nint main() {\n    int V, E; if (!(std::cin >> V >> E) || V <= 0) return 0;\n    std::vector<std::vector<int>> adj(V);\n    for (int i = 0; i < E; ++i) { int u, v; std::cin >> u >> v; adj[u].push_back(v); adj[v].push_back(u); }\n    for (auto& nb : adj) std::sort(nb.begin(), nb.end());\n    int s; std::cin >> s;\n    std::vector<bool> vis(V, false);\n    std::queue<int> q; vis[s] = true; q.push(s);\n    bool first = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        std::cout << (first ? \"\" : \" \") << u; first = false;\n        for (int v : adj[u]) if (!vis[v]) { vis[v] = true; q.push(v); }\n    }\n    std::cout << '\\n';\n    return 0;\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n0\n",
+      "expected_output": "0 1 2 3",
+      "assumptions": ["Neighbors visited in ascending vertex ID"],
+      "edge_cases": [
+        {"label": "disconnected-graph", "sample_input": "4 1\n0 1\n0\n", "expected_output": "0 1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BreadthFirstSearchDemo",
+      "source_code": "import java.util.*;\n\npublic class BreadthFirstSearchDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int V = sc.nextInt(), E = sc.nextInt();\n        List<List<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());\n        for (int i = 0; i < E; i++) { int u = sc.nextInt(), v = sc.nextInt(); adj.get(u).add(v); adj.get(v).add(u); }\n        for (List<Integer> nb : adj) Collections.sort(nb);\n        int s = sc.nextInt();\n        boolean[] vis = new boolean[V]; Queue<Integer> q = new ArrayDeque<>();\n        vis[s] = true; q.offer(s);\n        StringBuilder sb = new StringBuilder();\n        while (!q.isEmpty()) {\n            int u = q.poll();\n            if (sb.length() > 0) sb.append(' '); sb.append(u);\n            for (int v : adj.get(u)) if (!vis[v]) { vis[v] = true; q.offer(v); }\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n0\n",
+      "expected_output": "0 1 2 3",
+      "assumptions": ["Neighbors visited in ascending vertex ID"],
+      "edge_cases": [
+        {"label": "disconnected-graph", "sample_input": "4 1\n0 1\n0\n", "expected_output": "0 1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    V, E = int(data[0]), int(data[1])\n    adj = [[] for _ in range(V)]\n    idx = 2\n    for _ in range(E):\n        u, v = int(data[idx]), int(data[idx + 1]); idx += 2\n        adj[u].append(v); adj[v].append(u)\n    for nb in adj: nb.sort()\n    s = int(data[idx])\n    vis = [False] * V; vis[s] = True\n    q = deque([s]); out = []\n    while q:\n        u = q.popleft(); out.append(str(u))\n        for v in adj[u]:\n            if not vis[v]: vis[v] = True; q.append(v)\n    print(\" \".join(out))\n",
+      "sample_input": "4 3\n0 1\n0 2\n1 3\n0\n",
+      "expected_output": "0 1 2 3",
+      "assumptions": ["Neighbors visited in ascending vertex ID"],
+      "edge_cases": [
+        {"label": "disconnected-graph", "sample_input": "4 1\n0 1\n0\n", "expected_output": "0 1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Finds shortest paths (minimum edges) in unweighted graphs in O(V + E) time."
+  ],
+  "limitations": [
+    "Uses more memory than DFS on wide graphs; does not handle weighted edges (use Dijkstra)."
+  ],
+  "common_mistakes": [
+    "Marking visited[v] = true when popping instead of when pushing, causing duplicate queue entries."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Disconnected Components",
+      "prompt": "How do you count connected components in an undirected graph using BFS?",
+      "hint": "Loop over v = 0..V-1; whenever !visited[v], run BFS(v) and increment component count."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:breadth-first-search", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:breadth-first-search", "status": "planned", "target_milestone": 7, "notes": "BFS visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:breadth-first-search", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:breadth-first-search", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -1,0 +1,102 @@
+{
+  "id": "c-29",
+  "slug": "deque",
+  "title": "Deques",
+  "module_slug": "stacks-and-queues",
+  "difficulty": "intermediate",
+  "prerequisites": ["circular-queue"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "circular-queue",
+  "next_slug": "stack-queue-applications",
+  "learning_objectives": [
+    "Explain how a double-ended queue (deque) supports O(1) insertion and removal at both front and rear.",
+    "Use a deque to implement either a stack or a queue.",
+    "Understand circular wrap-around decrement (front - 1 + cap) % cap."
+  ],
+  "introduction": "A deque (double-ended queue) generalizes both stacks and queues by allowing O(1) insertion and deletion at both the front and the rear.",
+  "real_world_examples": [
+    "Sliding-window maximum tracking and work-stealing thread schedulers."
+  ],
+  "working_principle": "Using a circular buffer of capacity cap, push_back advances rear = (rear + 1) % cap while push_front steps front backward as front = (front - 1 + cap) % cap before writing.",
+  "algorithm_explanation": "Read n deque operations (PF x, PB x, POPF, POPB) and print popped values or EMPTY when empty.",
+  "pseudocode": "PF(x): front = (front - 1 + cap) % cap; buf[front] = x\nPB(x): buf[rear] = x; rear = (rear + 1) % cap",
+  "dry_run": [
+    {"step": 1, "state": "PB 10, PF 5, PB 20", "explanation": "Deque order: [5, 10, 20]."},
+    {"step": 2, "state": "POPF, POPB, POPB, POPF", "explanation": "Prints 5, 20, 10, EMPTY."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "notes": "All four endpoint operations run in O(1) time."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\n#define CAP 100\n\nint main(void) {\n    int n, buf[CAP], front = 0, rear = 0, size = 0;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    char op[16];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%15s\", op) != 1) break;\n        if (strcmp(op, \"PF\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (size < CAP) { front = (front - 1 + CAP) % CAP; buf[front] = x; size++; }\n        } else if (strcmp(op, \"PB\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (size < CAP) { buf[rear] = x; rear = (rear + 1) % CAP; size++; }\n        } else if (strcmp(op, \"POPF\") == 0) {\n            if (size == 0) printf(\"EMPTY\\n\");\n            else { printf(\"%d\\n\", buf[front]); front = (front + 1) % CAP; size--; }\n        } else if (strcmp(op, \"POPB\") == 0) {\n            if (size == 0) printf(\"EMPTY\\n\");\n            else { rear = (rear - 1 + CAP) % CAP; printf(\"%d\\n\", buf[rear]); size--; }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "7\nPB 10\nPF 5\nPB 20\nPOPF\nPOPB\nPOPB\nPOPF\n",
+      "expected_output": "5\n20\n10\nEMPTY",
+      "assumptions": ["At most 100 items"],
+      "edge_cases": [
+        {"label": "empty-pop-back", "sample_input": "1\nPOPB\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <deque>\n#include <iostream>\n#include <string>\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::deque<int> dq;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"PF\") { int x; std::cin >> x; dq.push_front(x); }\n        else if (op == \"PB\") { int x; std::cin >> x; dq.push_back(x); }\n        else if (op == \"POPF\") {\n            if (dq.empty()) std::cout << \"EMPTY\\n\";\n            else { std::cout << dq.front() << '\\n'; dq.pop_front(); }\n        } else if (op == \"POPB\") {\n            if (dq.empty()) std::cout << \"EMPTY\\n\";\n            else { std::cout << dq.back() << '\\n'; dq.pop_back(); }\n        }\n    }\n    return 0;\n}",
+      "sample_input": "7\nPB 10\nPF 5\nPB 20\nPOPF\nPOPB\nPOPB\nPOPF\n",
+      "expected_output": "5\n20\n10\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-pop-back", "sample_input": "1\nPOPB\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "DequeDemo",
+      "source_code": "import java.util.ArrayDeque;\nimport java.util.Deque;\nimport java.util.Scanner;\n\npublic class DequeDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Deque<Integer> dq = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"PF\")) dq.addFirst(sc.nextInt());\n            else if (op.equals(\"PB\")) dq.addLast(sc.nextInt());\n            else if (op.equals(\"POPF\")) System.out.println(dq.isEmpty() ? \"EMPTY\" : dq.removeFirst());\n            else if (op.equals(\"POPB\")) System.out.println(dq.isEmpty() ? \"EMPTY\" : dq.removeLast());\n        }\n    }\n}",
+      "sample_input": "7\nPB 10\nPF 5\nPB 20\nPOPF\nPOPB\nPOPB\nPOPF\n",
+      "expected_output": "5\n20\n10\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-pop-back", "sample_input": "1\nPOPB\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\nfrom collections import deque\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    idx = 1\n    dq = deque()\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"PF\":\n            dq.appendleft(int(data[idx])); idx += 1\n        elif op == \"PB\":\n            dq.append(int(data[idx])); idx += 1\n        elif op == \"POPF\":\n            print(dq.popleft() if dq else \"EMPTY\")\n        elif op == \"POPB\":\n            print(dq.pop() if dq else \"EMPTY\")\n",
+      "sample_input": "7\nPB 10\nPF 5\nPB 20\nPOPF\nPOPB\nPOPB\nPOPF\n",
+      "expected_output": "5\n20\n10\nEMPTY",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "empty-pop-back", "sample_input": "1\nPOPB\n", "expected_output": "EMPTY"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Unifies stack and queue capabilities with O(1) operations at both ends."
+  ],
+  "limitations": [
+    "Middle insertions/deletions still take O(n)."
+  ],
+  "common_mistakes": [
+    "Computing (front - 1) % CAP in C/C++/Java without adding CAP, which yields negative indices."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Palindrome Check with Deque",
+      "prompt": "How can a deque check whether a string is a palindrome?",
+      "hint": "Push all characters, then repeatedly popFront and popBack and compare them."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:deque", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:deque", "status": "planned", "target_milestone": 7, "notes": "Deque visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:deque", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:deque", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -1,0 +1,105 @@
+{
+  "id": "c-16",
+  "slug": "counting-sort",
+  "title": "Counting Sort",
+  "module_slug": "sorting",
+  "difficulty": "intermediate",
+  "prerequisites": ["array-traversal", "asymptotic-notation"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "insertion-sort",
+  "next_slug": "merge-sort",
+  "learning_objectives": [
+    "Explain how counting sort avoids element-to-element comparisons.",
+    "Use prefix sums of frequencies to place elements stably in O(n + k) time.",
+    "Identify when counting sort is unsuitable (huge key range k)."
+  ],
+  "introduction": "Counting sort is a non-comparison sorting algorithm for integers within a known small range [0..k]. It counts how many times each value appears, computes cumulative counts (prefix sums), and places each element directly into its sorted output position.",
+  "real_world_examples": [
+    "Sorting exam scores (0 to 100) by tallying how many students earned each score."
+  ],
+  "working_principle": "Find max value k (for non-negative integers). Build count[0..k] storing frequencies, convert count[i] += count[i - 1] to prefix sums, then iterate the input backward to place each element at output[count[val] - 1] and decrement count[val] to preserve stability.",
+  "algorithm_explanation": "Read n non-negative integers, find maximum value k, run stable counting sort, and print the sorted sequence.",
+  "pseudocode": "k = MAX(arr)\nAllocate count[0..k] = 0\nFOR x IN arr: count[x]++\nFOR i = 1 TO k: count[i] += count[i - 1]\nFOR i = n - 1 DOWNTO 0: out[count[arr[i]] - 1] = arr[i]; count[arr[i]]--",
+  "dry_run": [
+    {"step": 1, "state": "arr=[4, 2, 2, 8, 3, 3, 1], k=8", "explanation": "Counts: 1:1, 2:2, 3:2, 4:1, 8:1."},
+    {"step": 2, "state": "prefix sums", "explanation": "count=[0, 1, 3, 5, 6, 6, 6, 6, 7]."},
+    {"step": 3, "state": "backward placement", "explanation": "Output = [1, 2, 2, 3, 3, 4, 8]."}
+  ],
+  "complexity": {
+    "best_time": "O(n + k)",
+    "average_time": "O(n + k)",
+    "worst_time": "O(n + k)",
+    "auxiliary_space": "O(n + k)",
+    "notes": "Linear time when k = O(n), but impractical when k is much larger than n."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    int arr[100], out[100], max_v = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1 || arr[i] < 0) return 0;\n        if (arr[i] > max_v) max_v = arr[i];\n    }\n    if (max_v > 10000) return 0;\n    int *cnt = (int *)calloc((size_t)(max_v + 1), sizeof(int));\n    if (!cnt) return 0;\n    for (int i = 0; i < n; i++) cnt[arr[i]]++;\n    for (int i = 1; i <= max_v; i++) cnt[i] += cnt[i - 1];\n    for (int i = n - 1; i >= 0; i--) {\n        out[cnt[arr[i]] - 1] = arr[i];\n        cnt[arr[i]]--;\n    }\n    free(cnt);\n    for (int i = 0; i < n; i++) printf(\"%d%c\", out[i], i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "7\n4 2 2 8 3 3 1\n",
+      "expected_output": "1 2 2 3 3 4 8",
+      "assumptions": ["1 <= n <= 100", "0 <= arr[i] <= 10000"],
+      "edge_cases": [
+        {"label": "all-zeros", "sample_input": "3\n0 0 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    int max_v = 0;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> arr[i];\n        if (arr[i] < 0) return 0;\n        max_v = std::max(max_v, arr[i]);\n    }\n    std::vector<int> cnt(max_v + 1, 0), out(n);\n    for (int x : arr) cnt[x]++;\n    for (int i = 1; i <= max_v; ++i) cnt[i] += cnt[i - 1];\n    for (int i = n - 1; i >= 0; --i) { out[cnt[arr[i]] - 1] = arr[i]; cnt[arr[i]]--; }\n    for (int i = 0; i < n; ++i) std::cout << out[i] << (i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "7\n4 2 2 8 3 3 1\n",
+      "expected_output": "1 2 2 3 3 4 8",
+      "assumptions": ["Non-negative integers"],
+      "edge_cases": [
+        {"label": "all-zeros", "sample_input": "3\n0 0 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "CountingSort",
+      "source_code": "import java.util.Scanner;\n\npublic class CountingSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        int maxV = 0;\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextInt();\n            if (arr[i] < 0) return;\n            if (arr[i] > maxV) maxV = arr[i];\n        }\n        int[] cnt = new int[maxV + 1];\n        int[] out = new int[n];\n        for (int x : arr) cnt[x]++;\n        for (int i = 1; i <= maxV; i++) cnt[i] += cnt[i - 1];\n        for (int i = n - 1; i >= 0; i--) {\n            out[cnt[arr[i]] - 1] = arr[i];\n            cnt[arr[i]]--;\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(out[i]);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "7\n4 2 2 8 3 3 1\n",
+      "expected_output": "1 2 2 3 3 4 8",
+      "assumptions": ["Non-negative integers"],
+      "edge_cases": [
+        {"label": "all-zeros", "sample_input": "3\n0 0 0\n", "expected_output": "0 0 0"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    max_v = max(arr)\n    cnt = [0] * (max_v + 1)\n    for x in arr:\n        cnt[x] += 1\n    for i in range(1, max_v + 1):\n        cnt[i] += cnt[i - 1]\n    out = [0] * n\n    for i in range(n - 1, -1, -1):\n        val = arr[i]\n        out[cnt[val] - 1] = val\n        cnt[val] -= 1\n    print(\" \".join(str(x) for x in out))\n",
+      "sample_input": "7\n4 2 2 8 3 3 1\n",
+      "expected_output": "1 2 2 3 3 4 8",
+      "assumptions": ["Non-negative integers"],
+      "edge_cases": [
+        {"label": "all-zeros", "sample_input": "3\n0 0 0\n", "expected_output": "0 0 0"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Beats the O(n log n) comparison-sorting lower bound when k = O(n).",
+    "Stable when iterating backward during output placement."
+  ],
+  "limitations": [
+    "Requires extra O(n + k) memory and is limited to discrete integer keys (or offset-mapped integers)."
+  ],
+  "common_mistakes": [
+    "Iterating forward instead of backward when building output, which breaks stability.",
+    "Not offsetting negative values if negative integers are allowed."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Handling Negative Numbers",
+      "prompt": "How can you adapt counting sort to handle values in [-50, 50]?",
+      "hint": "Shift every value by -min_val when indexing count[], and shift back on output."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:counting-sort", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:counting-sort", "status": "planned", "target_milestone": 7, "notes": "Counting sort visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:counting-sort", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:counting-sort", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

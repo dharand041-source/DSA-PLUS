@@ -1,0 +1,102 @@
+{
+  "id": "c-33",
+  "slug": "collision-handling",
+  "title": "Collision Handling",
+  "module_slug": "hashing",
+  "difficulty": "intermediate",
+  "prerequisites": ["hash-tables", "singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "hash-tables",
+  "next_slug": "binary-trees",
+  "learning_objectives": [
+    "Contrast Separate Chaining with Open Addressing (Linear Probing).",
+    "Trace linear probing: index = (h + i) % M until an empty slot is found.",
+    "Explain primary clustering in linear probing and why deletions need tombstones."
+  ],
+  "introduction": "A collision occurs when two distinct keys hash to the same bucket index. Two major strategies resolve collisions: Separate Chaining (storing a linked list per bucket) and Open Addressing (probing for another empty slot inside the table array itself, such as Linear Probing).",
+  "real_world_examples": [
+    "Parking a car in the next open spot down the row if your assigned spot is taken (linear probing)."
+  ],
+  "working_principle": "In linear probing with table size M, start at idx = ((k % M) + M) % M. While table[idx] is occupied and table[idx] != k, advance idx = (idx + 1) % M. Place k in the first empty slot found (assuming load factor < 1).",
+  "algorithm_explanation": "Insert n keys into a hash table of size M using linear probing and print the final slot contents (-1 for empty).",
+  "pseudocode": "FOR k IN keys:\n  idx = k % M\n  WHILE table[idx] != EMPTY AND table[idx] != k:\n    idx = (idx + 1) % M\n  table[idx] = k",
+  "dry_run": [
+    {"step": 1, "state": "M=5, keys=[7, 12, 2]", "explanation": "7%5=2 -> slot 2; 12%5=2 collides -> slot 3; 2%5=2 collides -> slot 4."},
+    {"step": 2, "state": "table", "explanation": "[-1, -1, 7, 12, 2]."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Open addressing uses O(1) extra space per slot (no node pointers), but degrades sharply if load factor approaches 1."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int m, n, tbl[100];\n    if (scanf(\"%d %d\", &m, &n) != 2 || m <= 0 || m > 100) return 0;\n    for (int i = 0; i < m; i++) tbl[i] = -1;\n    for (int i = 0; i < n; i++) {\n        int k; scanf(\"%d\", &k);\n        int idx = ((k % m) + m) % m;\n        for (int step = 0; step < m; step++) {\n            int p = (idx + step) % m;\n            if (tbl[p] == -1 || tbl[p] == k) { tbl[p] = k; break; }\n        }\n    }\n    for (int i = 0; i < m; i++) printf(\"%d%c\", tbl[i], i + 1 == m ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "5 3\n7 12 2\n",
+      "expected_output": "-1 -1 7 12 2",
+      "assumptions": ["1 <= m <= 100", "Non-negative keys (-1 denotes EMPTY)"],
+      "edge_cases": [
+        {"label": "wrap-around-probe", "sample_input": "4 2\n3 7\n", "expected_output": "7 -1 -1 3"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int m, n;\n    if (!(std::cin >> m >> n) || m <= 0) return 0;\n    std::vector<int> tbl(m, -1);\n    for (int i = 0; i < n; ++i) {\n        int k; std::cin >> k;\n        int idx = ((k % m) + m) % m;\n        for (int step = 0; step < m; ++step) {\n            int p = (idx + step) % m;\n            if (tbl[p] == -1 || tbl[p] == k) { tbl[p] = k; break; }\n        }\n    }\n    for (int i = 0; i < m; ++i) std::cout << tbl[i] << (i + 1 == m ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "5 3\n7 12 2\n",
+      "expected_output": "-1 -1 7 12 2",
+      "assumptions": ["Non-negative keys"],
+      "edge_cases": [
+        {"label": "wrap-around-probe", "sample_input": "4 2\n3 7\n", "expected_output": "7 -1 -1 3"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "CollisionHandlingDemo",
+      "source_code": "import java.util.Arrays;\nimport java.util.Scanner;\n\npublic class CollisionHandlingDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int m = sc.nextInt(), n = sc.nextInt();\n        int[] tbl = new int[m];\n        Arrays.fill(tbl, -1);\n        for (int i = 0; i < n; i++) {\n            int k = sc.nextInt();\n            int idx = ((k % m) + m) % m;\n            for (int step = 0; step < m; step++) {\n                int p = (idx + step) % m;\n                if (tbl[p] == -1 || tbl[p] == k) { tbl[p] = k; break; }\n            }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < m; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(tbl[i]);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "5 3\n7 12 2\n",
+      "expected_output": "-1 -1 7 12 2",
+      "assumptions": ["Non-negative keys"],
+      "edge_cases": [
+        {"label": "wrap-around-probe", "sample_input": "4 2\n3 7\n", "expected_output": "7 -1 -1 3"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    m, n = int(data[0]), int(data[1])\n    tbl = [-1] * m\n    for k_str in data[2:2 + n]:\n        k = int(k_str)\n        idx = k % m\n        for step in range(m):\n            p = (idx + step) % m\n            if tbl[p] == -1 or tbl[p] == k:\n                tbl[p] = k\n                break\n    print(\" \".join(str(x) for x in tbl))\n",
+      "sample_input": "5 3\n7 12 2\n",
+      "expected_output": "-1 -1 7 12 2",
+      "assumptions": ["Non-negative keys"],
+      "edge_cases": [
+        {"label": "wrap-around-probe", "sample_input": "4 2\n3 7\n", "expected_output": "7 -1 -1 3"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Open addressing has high cache locality and no pointer allocations."
+  ],
+  "limitations": [
+    "Linear probing suffers from primary clustering; deletion requires tombstone markers."
+  ],
+  "common_mistakes": [
+    "Deleting an element in linear probing by setting it back to EMPTY (-1), breaking later probe chains."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Tombstones Are Needed",
+      "prompt": "If 7 and 12 both hash to index 2 and 12 lands at index 3, what happens to GET(12) if you delete 7 by marking slot 2 EMPTY?",
+      "hint": "GET(12) stops at slot 2 seeing EMPTY and wrongly reports NOT_FOUND."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:collision-handling", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:collision-handling", "status": "planned", "target_milestone": 7, "notes": "Collision probing visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:collision-handling", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:collision-handling", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

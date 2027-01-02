@@ -1,0 +1,53 @@
+{
+  "id": "c-02",
+  "slug": "intro-algorithms",
+  "title": "Introduction to Algorithms",
+  "module_slug": "dsa-foundations",
+  "difficulty": "beginner",
+  "prerequisites": ["intro-data-structures"],
+  "content_version": "1.0.0",
+  "is_theoretical": true,
+  "previous_slug": "intro-data-structures",
+  "next_slug": "time-complexity",
+  "learning_objectives": [
+    "Define an algorithm and list its five essential properties: input, output, definiteness, finiteness, and effectiveness.",
+    "Distinguish between an algorithm (logic) and a program (language-specific implementation).",
+    "Trace simple step-by-step instructions to verify correctness on boundary inputs."
+  ],
+  "introduction": "An algorithm is a finite, unambiguous sequence of well-defined steps that transforms valid input into the desired output. Before writing code in C, C++, Java, or Python, engineers design an algorithm so the solution is clear, provably correct, and independent of any single programming language.",
+  "real_world_examples": [
+    "A cooking recipe lists exact ingredients (input), clear instructions (steps), and a finished dish (output).",
+    "A campus bus route finder computes the shortest path between stops."
+  ],
+  "working_principle": "An algorithm breaks a problem into elementary operations that execute in a predictable order. Every step must be unambiguous (definiteness) and the process must eventually halt (finiteness) for all valid inputs.",
+  "advantages": [
+    "Enables reasoning about correctness and performance before coding.",
+    "Can be translated into any programming language."
+  ],
+  "limitations": [
+    "An algorithm that ignores edge cases such as empty input or negative values can fail when implemented."
+  ],
+  "common_mistakes": [
+    "Writing steps that never terminate (violating finiteness), such as a loop whose counter never advances.",
+    "Leaving steps vague, such as 'sort the rest somehow', which violates definiteness."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Spot the Missing Base Case",
+      "prompt": "Write the steps to find the maximum of N numbers and identify what happens if N = 0.",
+      "hint": "Always validate that at least one element exists before initializing the maximum."
+    }
+  ],
+  "quiz_ref": {
+    "ref_id": "quiz:intro-algorithms",
+    "status": "planned",
+    "target_milestone": 6,
+    "notes": "10-question assessment bank in Phase 6.7"
+  },
+  "viva_ref": {
+    "ref_id": "viva:intro-algorithms",
+    "status": "planned",
+    "target_milestone": 10,
+    "notes": "Viva questions in Milestone 10"
+  }
+}

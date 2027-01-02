@@ -1,0 +1,268 @@
+{
+  "concept_slug": "binary-search-trees",
+  "module_slug": "trees-and-heaps",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "State the BST invariant: left subtree keys < node.key < right subtree keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Binary Search Trees regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Binary Search Trees."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Trees and Heaps."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Binary Search Trees focuses on: State the BST invariant: left subtree keys < node.key < right subtree keys.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Maintaining a dynamic sorted index of student IDs supporting fast lookup and range queries."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Binary Search Trees is: Maintaining a dynamic sorted index of student IDs supporting fast lookup and range queries.",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "To insert key x: if root is NULL return new Node(x)."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Binary Search Trees, this step is essential because it establishes the core invariant: If x < root.key recurse left; if x > root.key recurse right.",
+      "difficulty": "intermediate",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Supports O(log n) average search, insert, and ordered traversal."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Binary Search Trees: Supports O(log n) average search, insert, and ordered traversal.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Unbalanced BSTs degrade to O(n) worst-case height on sorted insertions."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Unbalanced BSTs degrade to O(n) worst-case height on sorted insertions.",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking only immediate children (left.key < node.key < right.key) instead of the entire left/right subtree range."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Binary Search Trees: Checking only immediate children (left.key < node.key < right.key) instead of the entire left/right subtree range.",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Binary Search Trees is O(n). Balanced BSTs achieve O(log n); inserting sorted data into an unbalanced BST degrades to O(n).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Binary Search Trees?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(h)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(log n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Binary Search Trees is O(h). Balanced BSTs achieve O(log n); inserting sorted data into an unbalanced BST degrades to O(n).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Binary Search Trees at step 1 (insert 8, 3, 10, 1, 6), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "8 is root; 3 goes left of 8; 10 goes right; 1 left of 3; 6 right of 3."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: 8 is root; 3 goes left of 8; 10 goes right; 1 left of 3; 6 right of 3.",
+      "difficulty": "intermediate",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Binary Search Trees (missing-key), given input '3 | 5 2 8 | 4', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "NOT_FOUND\n2 5 8"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'missing-key', the verified program outputs: NOT_FOUND\n2 5 8.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

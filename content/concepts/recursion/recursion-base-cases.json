@@ -1,0 +1,108 @@
+{
+  "id": "c-17",
+  "slug": "recursion-base-cases",
+  "title": "Recursion Base Cases",
+  "module_slug": "recursion",
+  "difficulty": "beginner",
+  "prerequisites": ["intro-algorithms", "space-complexity"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "counting-sort",
+  "next_slug": "recursive-calls",
+  "learning_objectives": [
+    "Explain what a base case is and why every recursive function needs one to terminate.",
+    "Identify missing or unreachable base cases that lead to stack overflow.",
+    "Implement factorial(n) with an explicit base case for n <= 1."
+  ],
+  "introduction": "Recursion occurs when a function calls itself to solve a smaller instance of the same problem. A base case is the stopping condition where the answer is returned directly without making another recursive call. Without a reachable base case, recursion runs forever until the call stack overflows.",
+  "real_world_examples": [
+    "Opening nested Russian dolls until you reach the smallest solid doll that cannot be opened."
+  ],
+  "working_principle": "For factorial(n), if n <= 1 return 1 (the base case). Otherwise return n * factorial(n - 1), moving strictly closer to the base case on every call.",
+  "algorithm_explanation": "Read non-negative integer n, compute n! using a recursive function with base case n <= 1, and print the result.",
+  "pseudocode": "FACTORIAL(n):\n  IF n <= 1 THEN RETURN 1\n  RETURN n * FACTORIAL(n - 1)",
+  "dry_run": [
+    {"step": 1, "state": "FACTORIAL(4)", "explanation": "4 > 1, waits for 4 * FACTORIAL(3)."},
+    {"step": 2, "state": "FACTORIAL(1)", "explanation": "Base case n <= 1 reached, returns 1."},
+    {"step": 3, "state": "unwind", "explanation": "2*1=2 -> 3*2=6 -> 4*6=24."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(n)",
+    "notes": "Each recursive call adds one frame to the call stack until the base case is reached."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return (long long)n * factorial(n - 1);\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 20) return 0;\n    printf(\"%lld\\n\", factorial(n));\n    return 0;\n}",
+      "sample_input": "5\n",
+      "expected_output": "120",
+      "assumptions": ["0 <= n <= 20"],
+      "edge_cases": [
+        {"label": "base-case-zero", "sample_input": "0\n", "expected_output": "1"},
+        {"label": "base-case-one", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return static_cast<long long>(n) * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0 || n > 20) return 0;\n    std::cout << factorial(n) << '\\n';\n    return 0;\n}",
+      "sample_input": "5\n",
+      "expected_output": "120",
+      "assumptions": ["0 <= n <= 20"],
+      "edge_cases": [
+        {"label": "base-case-zero", "sample_input": "0\n", "expected_output": "1"},
+        {"label": "base-case-one", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "RecursionBaseCases",
+      "source_code": "import java.util.Scanner;\n\npublic class RecursionBaseCases {\n    static long factorial(int n) {\n        if (n <= 1) return 1;\n        return (long) n * factorial(n - 1);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n < 0 || n > 20) return;\n        System.out.println(factorial(n));\n    }\n}",
+      "sample_input": "5\n",
+      "expected_output": "120",
+      "assumptions": ["0 <= n <= 20"],
+      "edge_cases": [
+        {"label": "base-case-zero", "sample_input": "0\n", "expected_output": "1"},
+        {"label": "base-case-one", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef factorial(n: int) -> int:\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    if 0 <= n <= 20:\n        print(factorial(n))\n",
+      "sample_input": "5\n",
+      "expected_output": "120",
+      "assumptions": ["0 <= n <= 20"],
+      "edge_cases": [
+        {"label": "base-case-zero", "sample_input": "0\n", "expected_output": "1"},
+        {"label": "base-case-one", "sample_input": "1\n", "expected_output": "1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Turns naturally inductive mathematical definitions into concise, readable code."
+  ],
+  "limitations": [
+    "Missing or wrong base cases cause infinite recursion and stack overflow."
+  ],
+  "common_mistakes": [
+    "Checking n == 0 only, which misses negative inputs if not guarded.",
+    "Making a recursive call with the same argument (e.g., factorial(n)) instead of n - 1."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Sum of First N Numbers",
+      "prompt": "Write a recursive function sum_n(n) that returns 1 + 2 + ... + n.",
+      "hint": "Use base case n <= 0 returning 0."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:recursion-base-cases", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:recursion-base-cases", "status": "planned", "target_milestone": 7, "notes": "Recursion visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:recursion-base-cases", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:recursion-base-cases", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -1,0 +1,986 @@
+{
+  "curriculum_version": "1.0.0",
+  "reference_source": "SWE180 (https://swe180.com/) - high-level topic and visualization coverage only",
+  "modules": [
+    {
+      "id": "mod-01",
+      "slug": "dsa-foundations",
+      "title": "DSA Foundations",
+      "description": "Core concepts of data structures, algorithms, complexity analysis, and asymptotic notation.",
+      "order_index": 1
+    },
+    {
+      "id": "mod-02",
+      "slug": "arrays-and-strings",
+      "title": "Arrays and Strings",
+      "description": "Contiguous linear storage, traversal, insertion, deletion, matrices, and string operations.",
+      "order_index": 2
+    },
+    {
+      "id": "mod-03",
+      "slug": "searching",
+      "title": "Searching",
+      "description": "Sequential and divide-and-conquer searching algorithms on linear collections.",
+      "order_index": 3
+    },
+    {
+      "id": "mod-04",
+      "slug": "sorting",
+      "title": "Sorting",
+      "description": "Comparison-based and non-comparison sorting algorithms with complexity trade-offs.",
+      "order_index": 4
+    },
+    {
+      "id": "mod-05",
+      "slug": "recursion",
+      "title": "Recursion",
+      "description": "Self-referential problem solving, base cases, call stack frames, and recurrence thinking.",
+      "order_index": 5
+    },
+    {
+      "id": "mod-06",
+      "slug": "linked-lists",
+      "title": "Linked Lists",
+      "description": "Dynamic pointer-linked sequences including singly, doubly, and circular linked lists.",
+      "order_index": 6
+    },
+    {
+      "id": "mod-07",
+      "slug": "stacks-and-queues",
+      "title": "Stacks and Queues",
+      "description": "LIFO and FIFO abstract data types, circular queues, deques, and practical applications.",
+      "order_index": 7
+    },
+    {
+      "id": "mod-08",
+      "slug": "hashing",
+      "title": "Hashing",
+      "description": "Hash functions, hash tables, and collision resolution strategies.",
+      "order_index": 8
+    },
+    {
+      "id": "mod-09",
+      "slug": "trees-and-heaps",
+      "title": "Trees and Heaps",
+      "description": "Hierarchical trees, binary search trees, traversals, heaps, and priority queues.",
+      "order_index": 9
+    },
+    {
+      "id": "mod-10",
+      "slug": "graphs",
+      "title": "Graphs",
+      "description": "Graph representations, BFS, DFS, shortest paths, and minimum spanning tree algorithms.",
+      "order_index": 10
+    },
+    {
+      "id": "mod-11",
+      "slug": "algorithmic-techniques",
+      "title": "Algorithmic Techniques",
+      "description": "Greedy reasoning, backtracking search, and dynamic programming optimization.",
+      "order_index": 11
+    },
+    {
+      "id": "mod-12",
+      "slug": "advanced-dsa",
+      "title": "Advanced DSA",
+      "description": "Tries, disjoint set union, and bit manipulation techniques.",
+      "order_index": 12
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c-01",
+      "slug": "intro-data-structures",
+      "title": "Introduction to Data Structures",
+      "module_slug": "dsa-foundations",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 1,
+      "prerequisites": [],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": true,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": false,
+        "requires_coding_practice": false,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-02",
+      "slug": "intro-algorithms",
+      "title": "Introduction to Algorithms",
+      "module_slug": "dsa-foundations",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 2,
+      "prerequisites": [
+        "intro-data-structures"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": true,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": false,
+        "requires_coding_practice": false,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-03",
+      "slug": "time-complexity",
+      "title": "Time Complexity",
+      "module_slug": "dsa-foundations",
+      "difficulty": "beginner",
+      "module_order": 3,
+      "topological_order": 3,
+      "prerequisites": [
+        "intro-algorithms"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": true,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": false,
+        "requires_coding_practice": false,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-04",
+      "slug": "space-complexity",
+      "title": "Space Complexity",
+      "module_slug": "dsa-foundations",
+      "difficulty": "beginner",
+      "module_order": 4,
+      "topological_order": 4,
+      "prerequisites": [
+        "intro-algorithms"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": true,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": false,
+        "requires_coding_practice": false,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-05",
+      "slug": "asymptotic-notation",
+      "title": "Asymptotic Notation",
+      "module_slug": "dsa-foundations",
+      "difficulty": "beginner",
+      "module_order": 5,
+      "topological_order": 5,
+      "prerequisites": [
+        "time-complexity",
+        "space-complexity"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": true,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": false,
+        "requires_coding_practice": false,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-06",
+      "slug": "array-fundamentals",
+      "title": "Array Fundamentals",
+      "module_slug": "arrays-and-strings",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 6,
+      "prerequisites": [
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": true,
+        "requires_coding_practice": true,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-07",
+      "slug": "array-traversal",
+      "title": "Array Traversal",
+      "module_slug": "arrays-and-strings",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 7,
+      "prerequisites": [
+        "array-fundamentals"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": true,
+        "requires_coding_practice": true,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-08",
+      "slug": "array-insertion-deletion",
+      "title": "Array Insertion and Deletion",
+      "module_slug": "arrays-and-strings",
+      "difficulty": "beginner",
+      "module_order": 3,
+      "topological_order": 8,
+      "prerequisites": [
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": true,
+        "requires_coding_practice": true,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-09",
+      "slug": "multidimensional-arrays",
+      "title": "Multidimensional Arrays",
+      "module_slug": "arrays-and-strings",
+      "difficulty": "beginner",
+      "module_order": 4,
+      "topological_order": 9,
+      "prerequisites": [
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": true,
+        "requires_coding_practice": true,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-10",
+      "slug": "string-operations",
+      "title": "String Operations",
+      "module_slug": "arrays-and-strings",
+      "difficulty": "beginner",
+      "module_order": 5,
+      "topological_order": 10,
+      "prerequisites": [
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {
+        "requires_theory": true,
+        "requires_visualization": true,
+        "requires_coding_practice": true,
+        "requires_quiz": true,
+        "requires_viva": true
+      }
+    },
+    {
+      "id": "c-11",
+      "slug": "linear-search",
+      "title": "Linear Search",
+      "module_slug": "searching",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 11,
+      "prerequisites": [
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-12",
+      "slug": "binary-search",
+      "title": "Binary Search",
+      "module_slug": "searching",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 12,
+      "prerequisites": [
+        "linear-search"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-13",
+      "slug": "bubble-sort",
+      "title": "Bubble Sort",
+      "module_slug": "sorting",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 13,
+      "prerequisites": [
+        "array-traversal",
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-14",
+      "slug": "selection-sort",
+      "title": "Selection Sort",
+      "module_slug": "sorting",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 14,
+      "prerequisites": [
+        "array-traversal",
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-15",
+      "slug": "insertion-sort",
+      "title": "Insertion Sort",
+      "module_slug": "sorting",
+      "difficulty": "beginner",
+      "module_order": 3,
+      "topological_order": 15,
+      "prerequisites": [
+        "array-traversal",
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-16",
+      "slug": "counting-sort",
+      "title": "Counting Sort",
+      "module_slug": "sorting",
+      "difficulty": "intermediate",
+      "module_order": 6,
+      "topological_order": 16,
+      "prerequisites": [
+        "array-traversal",
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-17",
+      "slug": "recursion-base-cases",
+      "title": "Recursion Base Cases",
+      "module_slug": "recursion",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 17,
+      "prerequisites": [
+        "intro-algorithms",
+        "space-complexity"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-18",
+      "slug": "recursive-calls",
+      "title": "Recursive Calls",
+      "module_slug": "recursion",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 18,
+      "prerequisites": [
+        "recursion-base-cases"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-19",
+      "slug": "call-stack",
+      "title": "Call Stack",
+      "module_slug": "recursion",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 19,
+      "prerequisites": [
+        "recursive-calls"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-20",
+      "slug": "recursive-problem-solving",
+      "title": "Recursive Problem Solving",
+      "module_slug": "recursion",
+      "difficulty": "intermediate",
+      "module_order": 4,
+      "topological_order": 20,
+      "prerequisites": [
+        "call-stack",
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-21",
+      "slug": "merge-sort",
+      "title": "Merge Sort",
+      "module_slug": "sorting",
+      "difficulty": "intermediate",
+      "module_order": 4,
+      "topological_order": 21,
+      "prerequisites": [
+        "recursive-problem-solving",
+        "insertion-sort"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-22",
+      "slug": "quick-sort",
+      "title": "Quick Sort",
+      "module_slug": "sorting",
+      "difficulty": "intermediate",
+      "module_order": 5,
+      "topological_order": 22,
+      "prerequisites": [
+        "recursive-problem-solving",
+        "insertion-sort"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-23",
+      "slug": "singly-linked-list",
+      "title": "Singly Linked Lists",
+      "module_slug": "linked-lists",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 23,
+      "prerequisites": [
+        "array-fundamentals"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-24",
+      "slug": "doubly-linked-list",
+      "title": "Doubly Linked Lists",
+      "module_slug": "linked-lists",
+      "difficulty": "intermediate",
+      "module_order": 2,
+      "topological_order": 24,
+      "prerequisites": [
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-25",
+      "slug": "circular-linked-list",
+      "title": "Circular Linked Lists",
+      "module_slug": "linked-lists",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 25,
+      "prerequisites": [
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-26",
+      "slug": "stack-operations",
+      "title": "Stack Operations",
+      "module_slug": "stacks-and-queues",
+      "difficulty": "beginner",
+      "module_order": 1,
+      "topological_order": 26,
+      "prerequisites": [
+        "array-fundamentals",
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-27",
+      "slug": "queue-operations",
+      "title": "Queue Operations",
+      "module_slug": "stacks-and-queues",
+      "difficulty": "beginner",
+      "module_order": 2,
+      "topological_order": 27,
+      "prerequisites": [
+        "array-fundamentals",
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-28",
+      "slug": "circular-queue",
+      "title": "Circular Queues",
+      "module_slug": "stacks-and-queues",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 28,
+      "prerequisites": [
+        "queue-operations"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-29",
+      "slug": "deque",
+      "title": "Deques",
+      "module_slug": "stacks-and-queues",
+      "difficulty": "intermediate",
+      "module_order": 4,
+      "topological_order": 29,
+      "prerequisites": [
+        "circular-queue"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-30",
+      "slug": "stack-queue-applications",
+      "title": "Stack and Queue Applications",
+      "module_slug": "stacks-and-queues",
+      "difficulty": "intermediate",
+      "module_order": 5,
+      "topological_order": 30,
+      "prerequisites": [
+        "stack-operations",
+        "queue-operations"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-31",
+      "slug": "hash-functions",
+      "title": "Hash Functions",
+      "module_slug": "hashing",
+      "difficulty": "intermediate",
+      "module_order": 1,
+      "topological_order": 31,
+      "prerequisites": [
+        "array-fundamentals",
+        "asymptotic-notation"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-32",
+      "slug": "hash-tables",
+      "title": "Hash Tables",
+      "module_slug": "hashing",
+      "difficulty": "intermediate",
+      "module_order": 2,
+      "topological_order": 32,
+      "prerequisites": [
+        "hash-functions"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-33",
+      "slug": "collision-handling",
+      "title": "Collision Handling",
+      "module_slug": "hashing",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 33,
+      "prerequisites": [
+        "hash-tables",
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-34",
+      "slug": "binary-trees",
+      "title": "Binary Trees",
+      "module_slug": "trees-and-heaps",
+      "difficulty": "intermediate",
+      "module_order": 1,
+      "topological_order": 34,
+      "prerequisites": [
+        "doubly-linked-list",
+        "recursive-problem-solving"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-35",
+      "slug": "tree-traversals",
+      "title": "Tree Traversals",
+      "module_slug": "trees-and-heaps",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 35,
+      "prerequisites": [
+        "binary-trees",
+        "stack-operations",
+        "queue-operations"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-36",
+      "slug": "binary-search-trees",
+      "title": "Binary Search Trees",
+      "module_slug": "trees-and-heaps",
+      "difficulty": "intermediate",
+      "module_order": 2,
+      "topological_order": 36,
+      "prerequisites": [
+        "tree-traversals",
+        "binary-search"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-37",
+      "slug": "heaps",
+      "title": "Heaps",
+      "module_slug": "trees-and-heaps",
+      "difficulty": "intermediate",
+      "module_order": 4,
+      "topological_order": 37,
+      "prerequisites": [
+        "binary-trees",
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-38",
+      "slug": "priority-queues",
+      "title": "Priority Queues",
+      "module_slug": "trees-and-heaps",
+      "difficulty": "intermediate",
+      "module_order": 5,
+      "topological_order": 38,
+      "prerequisites": [
+        "heaps"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-39",
+      "slug": "greedy-algorithms",
+      "title": "Greedy Algorithms",
+      "module_slug": "algorithmic-techniques",
+      "difficulty": "intermediate",
+      "module_order": 1,
+      "topological_order": 39,
+      "prerequisites": [
+        "asymptotic-notation",
+        "quick-sort"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-40",
+      "slug": "disjoint-set-union",
+      "title": "Disjoint Set Union",
+      "module_slug": "advanced-dsa",
+      "difficulty": "advanced",
+      "module_order": 2,
+      "topological_order": 40,
+      "prerequisites": [
+        "array-traversal",
+        "tree-traversals"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-41",
+      "slug": "graph-representations",
+      "title": "Graph Representations",
+      "module_slug": "graphs",
+      "difficulty": "intermediate",
+      "module_order": 1,
+      "topological_order": 41,
+      "prerequisites": [
+        "array-traversal",
+        "singly-linked-list"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-42",
+      "slug": "breadth-first-search",
+      "title": "Breadth-First Search",
+      "module_slug": "graphs",
+      "difficulty": "intermediate",
+      "module_order": 2,
+      "topological_order": 42,
+      "prerequisites": [
+        "graph-representations",
+        "queue-operations"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-43",
+      "slug": "depth-first-search",
+      "title": "Depth-First Search",
+      "module_slug": "graphs",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 43,
+      "prerequisites": [
+        "graph-representations",
+        "stack-operations",
+        "recursive-problem-solving"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-44",
+      "slug": "dijkstra-algorithm",
+      "title": "Dijkstra's Algorithm",
+      "module_slug": "graphs",
+      "difficulty": "advanced",
+      "module_order": 4,
+      "topological_order": 44,
+      "prerequisites": [
+        "breadth-first-search",
+        "priority-queues",
+        "greedy-algorithms"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-45",
+      "slug": "prim-algorithm",
+      "title": "Prim's Algorithm",
+      "module_slug": "graphs",
+      "difficulty": "advanced",
+      "module_order": 5,
+      "topological_order": 45,
+      "prerequisites": [
+        "graph-representations",
+        "priority-queues",
+        "greedy-algorithms"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-46",
+      "slug": "kruskal-algorithm",
+      "title": "Kruskal's Algorithm",
+      "module_slug": "graphs",
+      "difficulty": "advanced",
+      "module_order": 6,
+      "topological_order": 46,
+      "prerequisites": [
+        "graph-representations",
+        "disjoint-set-union",
+        "greedy-algorithms",
+        "merge-sort"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-47",
+      "slug": "backtracking",
+      "title": "Backtracking",
+      "module_slug": "algorithmic-techniques",
+      "difficulty": "advanced",
+      "module_order": 2,
+      "topological_order": 47,
+      "prerequisites": [
+        "recursive-problem-solving",
+        "depth-first-search"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-48",
+      "slug": "dynamic-programming",
+      "title": "Dynamic Programming",
+      "module_slug": "algorithmic-techniques",
+      "difficulty": "advanced",
+      "module_order": 3,
+      "topological_order": 48,
+      "prerequisites": [
+        "recursive-problem-solving",
+        "greedy-algorithms"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-49",
+      "slug": "tries",
+      "title": "Tries",
+      "module_slug": "advanced-dsa",
+      "difficulty": "advanced",
+      "module_order": 1,
+      "topological_order": 49,
+      "prerequisites": [
+        "string-operations",
+        "tree-traversals"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    },
+    {
+      "id": "c-50",
+      "slug": "bit-manipulation",
+      "title": "Bit Manipulation",
+      "module_slug": "advanced-dsa",
+      "difficulty": "intermediate",
+      "module_order": 3,
+      "topological_order": 50,
+      "prerequisites": [
+        "asymptotic-notation",
+        "array-traversal"
+      ],
+      "content_version": "1.0.0",
+      "availability": "authored",
+      "is_theoretical": false,
+      "applicability": {}
+    }
+  ]
+}

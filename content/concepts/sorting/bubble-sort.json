@@ -1,0 +1,110 @@
+{
+  "id": "c-13",
+  "slug": "bubble-sort",
+  "title": "Bubble Sort",
+  "module_slug": "sorting",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal", "asymptotic-notation"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "binary-search",
+  "next_slug": "selection-sort",
+  "learning_objectives": [
+    "Trace adjacent element comparisons and swaps in each pass of bubble sort.",
+    "Explain why bubble sort is stable and in-place.",
+    "Use an early-exit swapped flag to achieve O(n) best-case time on already sorted input."
+  ],
+  "introduction": "Bubble sort repeatedly steps through an array, compares adjacent elements, and swaps them if they are in the wrong order. Larger elements gradually 'bubble' to the end of the array after each pass.",
+  "real_world_examples": [
+    "Air bubbles rising to the top of a water column by size.",
+    "Sorting a short row of numbered cards by swapping neighbors."
+  ],
+  "working_principle": "In pass i (from 0 to n - 2), compare arr[j] and arr[j + 1] for j from 0 to n - 2 - i. Swap if arr[j] > arr[j + 1]. If a full pass makes zero swaps, the array is already sorted and the loop terminates early.",
+  "algorithm_explanation": "Read n integers, sort them in ascending order using optimized bubble sort with a swapped flag, and print the sorted sequence.",
+  "pseudocode": "FOR i = 0 TO n - 2:\n  swapped = FALSE\n  FOR j = 0 TO n - 2 - i:\n    IF arr[j] > arr[j + 1] THEN SWAP(arr[j], arr[j + 1]); swapped = TRUE\n  IF NOT swapped THEN BREAK",
+  "dry_run": [
+    {"step": 1, "state": "arr=[5, 1, 4, 2], pass i=0", "explanation": "5>1 swap -> [1,5,4,2]; 5>4 swap -> [1,4,5,2]; 5>2 swap -> [1,4,2,5]."},
+    {"step": 2, "state": "pass i=1", "explanation": "1<4 ok; 4>2 swap -> [1,2,4,5]."},
+    {"step": 3, "state": "pass i=2", "explanation": "1<2 ok, swapped=false -> early stop. Output: 1 2 4 5."}
+  ],
+  "complexity": {
+    "best_time": "O(n)",
+    "average_time": "O(n^2)",
+    "worst_time": "O(n^2)",
+    "auxiliary_space": "O(1)",
+    "notes": "O(n) best case requires the early-exit swapped flag on already sorted input."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    for (int i = 0; i < n - 1; i++) {\n        int swapped = 0;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = tmp;\n                swapped = 1;\n            }\n        }\n        if (!swapped) break;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d%c\", arr[i], i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n5 1 4 2\n",
+      "expected_output": "1 2 4 5",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "already-sorted", "sample_input": "3\n1 2 3\n", "expected_output": "1 2 3"},
+        {"label": "reverse-sorted", "sample_input": "3\n9 5 1\n", "expected_output": "1 5 9"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <utility>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    for (int i = 0; i < n - 1; ++i) {\n        bool swapped = false;\n        for (int j = 0; j < n - 1 - i; ++j) {\n            if (arr[j] > arr[j + 1]) { std::swap(arr[j], arr[j + 1]); swapped = true; }\n        }\n        if (!swapped) break;\n    }\n    for (int i = 0; i < n; ++i) std::cout << arr[i] << (i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4\n5 1 4 2\n",
+      "expected_output": "1 2 4 5",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "already-sorted", "sample_input": "3\n1 2 3\n", "expected_output": "1 2 3"},
+        {"label": "reverse-sorted", "sample_input": "3\n9 5 1\n", "expected_output": "1 5 9"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BubbleSort",
+      "source_code": "import java.util.Scanner;\n\npublic class BubbleSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        for (int i = 0; i < n - 1; i++) {\n            boolean swapped = false;\n            for (int j = 0; j < n - 1 - i; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int tmp = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = tmp;\n                    swapped = true;\n                }\n            }\n            if (!swapped) break;\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(arr[i]);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4\n5 1 4 2\n",
+      "expected_output": "1 2 4 5",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "already-sorted", "sample_input": "3\n1 2 3\n", "expected_output": "1 2 3"},
+        {"label": "reverse-sorted", "sample_input": "3\n9 5 1\n", "expected_output": "1 5 9"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    print(\" \".join(str(x) for x in arr))\n",
+      "sample_input": "4\n5 1 4 2\n",
+      "expected_output": "1 2 4 5",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "already-sorted", "sample_input": "3\n1 2 3\n", "expected_output": "1 2 3"},
+        {"label": "reverse-sorted", "sample_input": "3\n9 5 1\n", "expected_output": "1 5 9"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Simple to understand, stable, and in-place (O(1) auxiliary space).",
+    "Detects already-sorted arrays in O(n) time when using a swapped flag."
+  ],
+  "limitations": [
+    "O(n^2) average and worst-case time makes it impractical for large inputs."
+  ],
+  "common_mistakes": [
+    "Using arr[j] >= arr[j + 1], which breaks stability and causes unnecessary swaps.",
+    "Not reducing the inner loop bound by i, repeating comparisons on already-placed tail elements."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Total Swaps",
+      "prompt": "Count how many swaps bubble sort performs on [4, 3, 2, 1].",
+      "hint": "Every inversion pair (a[i] > a[j] with i < j) causes one swap."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:bubble-sort", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:bubble-sort", "status": "planned", "target_milestone": 7, "notes": "Bubble sort visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:bubble-sort", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:bubble-sort", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

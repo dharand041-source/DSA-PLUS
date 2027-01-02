@@ -1,0 +1,106 @@
+{
+  "id": "c-47",
+  "slug": "backtracking",
+  "title": "Backtracking",
+  "module_slug": "algorithmic-techniques",
+  "difficulty": "advanced",
+  "prerequisites": ["recursive-problem-solving", "depth-first-search"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "greedy-algorithms",
+  "next_slug": "dynamic-programming",
+  "learning_objectives": [
+    "Explore a decision tree using choose -> explore -> unchoose (backtrack).",
+    "Prune invalid branches early instead of generating all brute-force states.",
+    "Count valid N-Queens placements on an N x N chessboard."
+  ],
+  "introduction": "Backtracking systematically searches for valid solutions by building candidates incrementally and abandoning (pruning) a partial candidate as soon as it violates a constraint. It follows a DFS pattern: choose, recurse, and undo the choice.",
+  "real_world_examples": [
+    "Solving Sudoku puzzles or placing N queens on a chessboard without attacks."
+  ],
+  "working_principle": "In N-Queens, place one queen per row. Track occupied columns and two diagonals (row - col + N and row + col). If a placement is safe, mark it, recurse to row + 1, then unmark it (backtrack).",
+  "algorithm_explanation": "Read board size N and print the total number of valid N-Queens solutions.",
+  "pseudocode": "SOLVE(row):\n  IF row == N THEN count++; RETURN\n  FOR col = 0 TO N - 1:\n    IF safe(row, col): mark(row, col); SOLVE(row + 1); unmark(row, col)",
+  "dry_run": [
+    {"step": 1, "state": "N=4, row=0, col=0", "explanation": "Cannot complete valid 4-queens; backtracks to row=0, col=1."},
+    {"step": 2, "state": "N=4 complete", "explanation": "Finds 2 valid solutions total."}
+  ],
+  "complexity": {
+    "best_time": "O(N!)",
+    "average_time": "O(N!)",
+    "worst_time": "O(N!)",
+    "auxiliary_space": "O(N)",
+    "notes": "Pruning eliminates most invalid permutations far earlier than N^N brute force."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint N, ans = 0, col[15] = {0}, d1[30] = {0}, d2[30] = {0};\nvoid solve(int r) {\n    if (r == N) { ans++; return; }\n    for (int c = 0; c < N; c++) {\n        if (!col[c] && !d1[r - c + N] && !d2[r + c]) {\n            col[c] = d1[r - c + N] = d2[r + c] = 1;\n            solve(r + 1);\n            col[c] = d1[r - c + N] = d2[r + c] = 0;\n        }\n    }\n}\n\nint main(void) {\n    if (scanf(\"%d\", &N) != 1 || N <= 0 || N > 12) return 0;\n    solve(0); printf(\"%d\\n\", ans);\n    return 0;\n}",
+      "sample_input": "4\n",
+      "expected_output": "2",
+      "assumptions": ["1 <= N <= 12"],
+      "edge_cases": [
+        {"label": "n-equals-1", "sample_input": "1\n", "expected_output": "1"},
+        {"label": "no-solution-n3", "sample_input": "3\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nvoid solve(int r, int N, std::vector<bool>& col, std::vector<bool>& d1, std::vector<bool>& d2, int& ans) {\n    if (r == N) { ++ans; return; }\n    for (int c = 0; c < N; ++c) {\n        if (!col[c] && !d1[r - c + N] && !d2[r + c]) {\n            col[c] = d1[r - c + N] = d2[r + c] = true;\n            solve(r + 1, N, col, d1, d2, ans);\n            col[c] = d1[r - c + N] = d2[r + c] = false;\n        }\n    }\n}\n\nint main() {\n    int N; if (!(std::cin >> N) || N <= 0 || N > 12) return 0;\n    std::vector<bool> col(N, false), d1(2 * N + 1, false), d2(2 * N + 1, false);\n    int ans = 0; solve(0, N, col, d1, d2, ans);\n    std::cout << ans << '\\n';\n    return 0;\n}",
+      "sample_input": "4\n",
+      "expected_output": "2",
+      "assumptions": ["1 <= N <= 12"],
+      "edge_cases": [
+        {"label": "n-equals-1", "sample_input": "1\n", "expected_output": "1"},
+        {"label": "no-solution-n3", "sample_input": "3\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "BacktrackingDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class BacktrackingDemo {\n    static int N, ans = 0;\n    static boolean[] col, d1, d2;\n    static void solve(int r) {\n        if (r == N) { ans++; return; }\n        for (int c = 0; c < N; c++) {\n            if (!col[c] && !d1[r - c + N] && !d2[r + c]) {\n                col[c] = d1[r - c + N] = d2[r + c] = true;\n                solve(r + 1);\n                col[c] = d1[r - c + N] = d2[r + c] = false;\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        N = sc.nextInt(); if (N <= 0 || N > 12) return;\n        col = new boolean[N]; d1 = new boolean[2 * N + 1]; d2 = new boolean[2 * N + 1];\n        solve(0); System.out.println(ans);\n    }\n}",
+      "sample_input": "4\n",
+      "expected_output": "2",
+      "assumptions": ["1 <= N <= 12"],
+      "edge_cases": [
+        {"label": "n-equals-1", "sample_input": "1\n", "expected_output": "1"},
+        {"label": "no-solution-n3", "sample_input": "3\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    N = int(data[0])\n    col = [False] * N; d1 = [False] * (2 * N + 1); d2 = [False] * (2 * N + 1)\n    ans = 0\n    def solve(r: int):\n        global ans\n        if r == N: ans += 1; return\n        for c in range(N):\n            if not col[c] and not d1[r - c + N] and not d2[r + c]:\n                col[c] = d1[r - c + N] = d2[r + c] = True\n                solve(r + 1)\n                col[c] = d1[r - c + N] = d2[r + c] = False\n    if 1 <= N <= 12:\n        solve(0)\n        print(ans)\n",
+      "sample_input": "4\n",
+      "expected_output": "2",
+      "assumptions": ["1 <= N <= 12"],
+      "edge_cases": [
+        {"label": "n-equals-1", "sample_input": "1\n", "expected_output": "1"},
+        {"label": "no-solution-n3", "sample_input": "3\n", "expected_output": "0"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Finds all or any valid constraint-satisfying solutions while pruning dead branches early."
+  ],
+  "limitations": [
+    "Worst-case exponential time when constraints rarely prune the search tree."
+  ],
+  "common_mistakes": [
+    "Forgetting to undo state changes (unmarking col/diagonals) after returning from the recursive call."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Subsets Generation",
+      "prompt": "How does backtracking generate all 2^n subsets of an array?",
+      "hint": "At index i, make two recursive choices: include arr[i] (then pop) or skip arr[i]."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:backtracking", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:backtracking", "status": "planned", "target_milestone": 7, "notes": "Backtracking N-Queens visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:backtracking", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:backtracking", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

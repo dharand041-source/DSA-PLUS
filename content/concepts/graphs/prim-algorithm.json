@@ -1,0 +1,102 @@
+{
+  "id": "c-45",
+  "slug": "prim-algorithm",
+  "title": "Prim's Algorithm",
+  "module_slug": "graphs",
+  "difficulty": "advanced",
+  "prerequisites": ["graph-representations", "priority-queues", "greedy-algorithms"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "dijkstra-algorithm",
+  "next_slug": "kruskal-algorithm",
+  "learning_objectives": [
+    "Grow a Minimum Spanning Tree (MST) greedily from a starting vertex.",
+    "Use a Min-Priority Queue to pick the lightest edge crossing the cut into unvisited vertices.",
+    "Recognize that an MST spans all V vertices iff the graph is connected."
+  ],
+  "introduction": "Prim's algorithm constructs a Minimum Spanning Tree (MST) of a connected, undirected, weighted graph by starting at vertex 0 and repeatedly adding the minimum-weight edge connecting a visited vertex to an unvisited vertex.",
+  "real_world_examples": [
+    "Laying fiber-optic cable to connect all campus buildings with minimum total cable length."
+  ],
+  "working_principle": "Push (0, 0) into a Min-Priority Queue. Pop (w, u); if u is already in the MST, skip. Otherwise mark u visited, add w to total_weight, and push (edge_w, v) for every unvisited neighbor v.",
+  "algorithm_explanation": "Read V, E, and E undirected weighted edges, compute the MST total weight via Prim's algorithm, and print it (or DISCONNECTED if fewer than V vertices are reached).",
+  "pseudocode": "PQ.push((0, 0)); total = 0; count = 0\nWHILE PQ not empty:\n  (w, u) = PQ.pop()\n  IF in_mst[u] THEN CONTINUE\n  in_mst[u] = TRUE; total += w; count++\n  FOR (v, ew) IN adj[u]: IF NOT in_mst[v] THEN PQ.push((ew, v))",
+  "dry_run": [
+    {"step": 1, "state": "V=4, (0,1,1),(0,2,4),(1,2,2),(1,3,5),(2,3,3)", "explanation": "Start at 0 (w=0)."},
+    {"step": 2, "state": "pick (1,0,1) -> (2,1,2) -> (3,2,3)", "explanation": "Total MST weight = 1 + 2 + 3 = 6."}
+  ],
+  "complexity": {
+    "best_time": "O((V + E) log V)",
+    "average_time": "O((V + E) log V)",
+    "worst_time": "O((V + E) log V)",
+    "auxiliary_space": "O(V + E)",
+    "notes": "Assumes a connected undirected graph; disconnected graphs cannot form a single spanning tree."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#define INF 1000000000\n\nint main(void) {\n    int V, E, wmat[50][50], key[50], vis[50] = {0};\n    if (scanf(\"%d %d\", &V, &E) != 2 || V <= 0 || V > 50) return 0;\n    for (int i=0;i<V;i++){ key[i]=INF; for(int j=0;j<V;j++) wmat[i][j]=INF; }\n    for (int i=0;i<E;i++){ int u,v,w; scanf(\"%d %d %d\",&u,&v,&w); if(w<wmat[u][v]) wmat[u][v]=wmat[v][u]=w; }\n    key[0] = 0; long long total = 0; int cnt = 0;\n    for (int it=0; it<V; it++) {\n        int u = -1;\n        for (int i=0; i<V; i++) if (!vis[i] && (u == -1 || key[i] < key[u])) u = i;\n        if (u == -1 || key[u] == INF) break;\n        vis[u] = 1; total += key[u]; cnt++;\n        for (int v=0; v<V; v++) if (!vis[v] && wmat[u][v] < key[v]) key[v] = wmat[u][v];\n    }\n    if (cnt == V) printf(\"%lld\\n\", total); else printf(\"DISCONNECTED\\n\");\n    return 0;\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["1 <= V <= 50"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <functional>\n#include <iostream>\n#include <queue>\n#include <utility>\n#include <vector>\n\nint main() {\n    int V, E; if (!(std::cin >> V >> E) || V <= 0) return 0;\n    std::vector<std::vector<std::pair<int, int>>> adj(V);\n    for (int i=0;i<E;++i){ int u,v,w; std::cin>>u>>v>>w; adj[u].push_back({v,w}); adj[v].push_back({u,w}); }\n    std::vector<bool> vis(V, false);\n    using P = std::pair<int, int>;\n    std::priority_queue<P, std::vector<P>, std::greater<P>> pq;\n    pq.push({0, 0}); long long total = 0; int cnt = 0;\n    while (!pq.empty()) {\n        auto [w, u] = pq.top(); pq.pop();\n        if (vis[u]) continue;\n        vis[u] = true; total += w; ++cnt;\n        for (auto [v, ew] : adj[u]) if (!vis[v]) pq.push({ew, v});\n    }\n    if (cnt == V) std::cout << total << '\\n'; else std::cout << \"DISCONNECTED\\n\";\n    return 0;\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "PrimDemo",
+      "source_code": "import java.util.*;\n\npublic class PrimDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int V = sc.nextInt(), E = sc.nextInt();\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i=0;i<V;i++) adj.add(new ArrayList<>());\n        for (int i=0;i<E;i++) { int u=sc.nextInt(), v=sc.nextInt(), w=sc.nextInt(); adj.get(u).add(new int[]{v,w}); adj.get(v).add(new int[]{u,w}); }\n        boolean[] vis = new boolean[V];\n        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));\n        pq.offer(new int[]{0, 0}); long total = 0; int cnt = 0;\n        while (!pq.isEmpty()) {\n            int[] cur = pq.poll(); int w = cur[0], u = cur[1];\n            if (vis[u]) continue;\n            vis[u] = true; total += w; cnt++;\n            for (int[] e : adj.get(u)) if (!vis[e[0]]) pq.offer(new int[]{e[1], e[0]});\n        }\n        System.out.println(cnt == V ? total : \"DISCONNECTED\");\n    }\n}",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import heapq\nimport sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    V, E = int(data[0]), int(data[1])\n    adj = [[] for _ in range(V)]\n    idx = 2\n    for _ in range(E):\n        u, v, w = int(data[idx]), int(data[idx+1]), int(data[idx+2]); idx += 3\n        adj[u].append((v, w)); adj[v].append((u, w))\n    vis = [False] * V; pq = [(0, 0)]; total = 0; cnt = 0\n    while pq:\n        w, u = heapq.heappop(pq)\n        if vis[u]: continue\n        vis[u] = True; total += w; cnt += 1\n        for v, ew in adj[u]:\n            if not vis[v]: heapq.heappush(pq, (ew, v))\n    print(total if cnt == V else \"DISCONNECTED\")\n",
+      "sample_input": "4 5\n0 1 1\n0 2 4\n1 2 2\n1 3 5\n2 3 3\n",
+      "expected_output": "6",
+      "assumptions": ["Undirected weighted graph"],
+      "edge_cases": [
+        {"label": "disconnected", "sample_input": "3 1\n0 1 5\n", "expected_output": "DISCONNECTED"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Efficient on dense graphs; works well with adjacency lists + min-heap."
+  ],
+  "limitations": [
+    "Requires the graph to be connected to span all V vertices."
+  ],
+  "common_mistakes": [
+    "Using edge weight vs total path distance (Prim pushes edge weight ew, whereas Dijkstra pushes dist[u] + w)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Prim vs Dijkstra",
+      "prompt": "What single line differs between Prim's priority-queue relaxation and Dijkstra's?",
+      "hint": "Prim compares/stores edge weight ew; Dijkstra compares/stores cumulative dist[u] + w."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:prim-algorithm", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:prim-algorithm", "status": "planned", "target_milestone": 7, "notes": "Prim MST visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:prim-algorithm", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:prim-algorithm", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

@@ -1,0 +1,103 @@
+{
+  "id": "c-24",
+  "slug": "doubly-linked-list",
+  "title": "Doubly Linked Lists",
+  "module_slug": "linked-lists",
+  "difficulty": "intermediate",
+  "prerequisites": ["singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "singly-linked-list",
+  "next_slug": "circular-linked-list",
+  "learning_objectives": [
+    "Understand nodes with both prev and next pointers.",
+    "Traverse forward from head and backward from tail.",
+    "Update both neighbor pointers when inserting or deleting a node."
+  ],
+  "introduction": "A doubly linked list extends a singly linked list by giving every node two pointers: next (to the following node) and prev (to the preceding node). This enables bidirectional traversal and O(1) deletion when a direct reference to the node is known.",
+  "real_world_examples": [
+    "Browser Back and Forward navigation history.",
+    "Music playlist supporting both Next Track and Previous Track."
+  ],
+  "working_principle": "Maintain head and tail pointers. When appending node, set node.prev = tail and tail.next = node, then tail = node. Traverse forward via head->next and backward via tail->prev.",
+  "algorithm_explanation": "Read n integers into a doubly linked list and print the sequence forward, then backward.",
+  "pseudocode": "FOR EACH x:\n  node = NEW Node(x)\n  IF head == NULL THEN head = tail = node\n  ELSE tail.next = node; node.prev = tail; tail = node\nPRINT forward from head; PRINT backward from tail",
+  "dry_run": [
+    {"step": 1, "state": "insert 10, 20, 30", "explanation": "NULL <- 10 <-> 20 <-> 30 -> NULL (head=10, tail=30)."},
+    {"step": 2, "state": "traverse", "explanation": "Forward: 10 20 30; Backward: 30 20 10."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Each node stores one extra pointer compared to a singly linked list."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct DNode {\n    int data;\n    struct DNode *prev, *next;\n} DNode;\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    DNode *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        int x; scanf(\"%d\", &x);\n        DNode *node = (DNode *)malloc(sizeof(DNode));\n        if (!node) return 0;\n        node->data = x; node->prev = tail; node->next = NULL;\n        if (!head) head = tail = node;\n        else { tail->next = node; tail = node; }\n    }\n    for (DNode *c = head; c; c = c->next) printf(\"%d%c\", c->data, c->next ? ' ' : '\\n');\n    for (DNode *c = tail; c; c = c->prev) printf(\"%d%c\", c->data, c->prev ? ' ' : '\\n');\n    for (DNode *c = head; c; ) { DNode *nxt = c->next; free(c); c = nxt; }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n",
+      "expected_output": "10 20 30\n30 20 10",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n42\n", "expected_output": "42\n42"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nstruct DNode {\n    int data;\n    DNode *prev, *next;\n    DNode(int v) : data(v), prev(nullptr), next(nullptr) {}\n};\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n <= 0) return 0;\n    DNode *head = nullptr, *tail = nullptr;\n    for (int i = 0; i < n; ++i) {\n        int x; std::cin >> x;\n        DNode *node = new DNode(x);\n        node->prev = tail;\n        if (!head) head = tail = node;\n        else { tail->next = node; tail = node; }\n    }\n    for (DNode *c = head; c; c = c->next) std::cout << c->data << (c->next ? ' ' : '\\n');\n    for (DNode *c = tail; c; c = c->prev) std::cout << c->data << (c->prev ? ' ' : '\\n');\n    for (DNode *c = head; c; ) { DNode *nxt = c->next; delete c; c = nxt; }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n",
+      "expected_output": "10 20 30\n30 20 10",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n42\n", "expected_output": "42\n42"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "DoublyLinkedListDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class DoublyLinkedListDemo {\n    static class DNode {\n        int data;\n        DNode prev, next;\n        DNode(int d) { data = d; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n <= 0) return;\n        DNode head = null, tail = null;\n        for (int i = 0; i < n; i++) {\n            DNode node = new DNode(sc.nextInt());\n            node.prev = tail;\n            if (head == null) head = tail = node;\n            else { tail.next = node; tail = node; }\n        }\n        StringBuilder fwd = new StringBuilder();\n        for (DNode c = head; c != null; c = c.next) {\n            if (fwd.length() > 0) fwd.append(' ');\n            fwd.append(c.data);\n        }\n        StringBuilder bwd = new StringBuilder();\n        for (DNode c = tail; c != null; c = c.prev) {\n            if (bwd.length() > 0) bwd.append(' ');\n            bwd.append(c.data);\n        }\n        System.out.println(fwd);\n        System.out.println(bwd);\n    }\n}",
+      "sample_input": "3\n10 20 30\n",
+      "expected_output": "10 20 30\n30 20 10",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n42\n", "expected_output": "42\n42"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\nclass DNode:\n    def __init__(self, data: int):\n        self.data = data\n        self.prev: DNode | None = None\n        self.next: DNode | None = None\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    if n > 0:\n        head = tail = None\n        for x in data[1:1 + n]:\n            node = DNode(int(x))\n            node.prev = tail\n            if head is None:\n                head = tail = node\n            else:\n                tail.next = node\n                tail = node\n        fwd, bwd = [], []\n        c = head\n        while c:\n            fwd.append(str(c.data)); c = c.next\n        c = tail\n        while c:\n            bwd.append(str(c.data)); c = c.prev\n        print(\" \".join(fwd))\n        print(\" \".join(bwd))\n",
+      "sample_input": "3\n10 20 30\n",
+      "expected_output": "10 20 30\n30 20 10",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-node", "sample_input": "1\n42\n", "expected_output": "42\n42"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Supports bidirectional traversal and O(1) deletion given a node pointer."
+  ],
+  "limitations": [
+    "Higher memory overhead per node (two pointers instead of one) and more pointer updates on edits."
+  ],
+  "common_mistakes": [
+    "Updating next without updating prev when deleting or inserting a middle node."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Delete Given Node in O(1)",
+      "prompt": "Given a pointer to node X in a doubly linked list, write the pointer updates to remove X.",
+      "hint": "Update X.prev.next = X.next (or head = X.next) and X.next.prev = X.prev (or tail = X.prev)."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:doubly-linked-list", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:doubly-linked-list", "status": "planned", "target_milestone": 7, "notes": "Doubly linked list visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:doubly-linked-list", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:doubly-linked-list", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

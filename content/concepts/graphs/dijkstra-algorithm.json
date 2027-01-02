@@ -1,0 +1,103 @@
+{
+  "id": "c-44",
+  "slug": "dijkstra-algorithm",
+  "title": "Dijkstra's Algorithm",
+  "module_slug": "graphs",
+  "difficulty": "advanced",
+  "prerequisites": ["breadth-first-search", "priority-queues", "greedy-algorithms"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "depth-first-search",
+  "next_slug": "prim-algorithm",
+  "learning_objectives": [
+    "Compute single-source shortest paths on graphs with non-negative edge weights.",
+    "Use a Min-Priority Queue to greedily settle the closest unvisited vertex in O((V + E) log V).",
+    "Explain why negative edge weights break Dijkstra's greedy assumption."
+  ],
+  "introduction": "Dijkstra's algorithm finds the shortest path from a source vertex to all other vertices in a weighted graph with non-negative edge weights. It greedily extracts the closest unsettled vertex from a Min-Priority Queue and relaxes its outgoing edges.",
+  "real_world_examples": [
+    "GPS navigation finding the fastest driving route where road travel times are non-negative."
+  ],
+  "working_principle": "Set dist[src] = 0 and all others = INF. Push (0, src) into a Min-Priority Queue. Pop (d, u); if d > dist[u] skip (stale entry). For each edge (u, v, w), if dist[u] + w < dist[v], update dist[v] = dist[u] + w and push (dist[v], v).",
+  "algorithm_explanation": "Read V, E, E undirected weighted edges (u, v, w >= 0), and source s. Print shortest distances from s to 0..V-1 (-1 if unreachable).",
+  "pseudocode": "dist[s]=0; PQ.push((0, s))\nWHILE PQ not empty:\n  (d, u) = PQ.pop()\n  IF d > dist[u] THEN CONTINUE\n  FOR (v, w) IN adj[u]:\n    IF dist[u] + w < dist[v] THEN dist[v]=dist[u]+w; PQ.push((dist[v], v))",
+  "dry_run": [
+    {"step": 1, "state": "V=4, (0,1,4),(0,2,1),(2,1,2),(1,3,1), s=0", "explanation": "dist=[0, INF, INF, INF]. Pop (0,0) -> dist[1]=4, dist[2]=1."},
+    {"step": 2, "state": "pop (1,2)", "explanation": "Relax (2,1,2): 1+2=3 < 4 -> dist[1]=3. Pop (3,1) -> dist[3]=4."},
+    {"step": 3, "state": "output", "explanation": "0 3 1 4."}
+  ],
+  "complexity": {
+    "best_time": "O((V + E) log V)",
+    "average_time": "O((V + E) log V)",
+    "worst_time": "O((V + E) log V)",
+    "auxiliary_space": "O(V + E)",
+    "notes": "Requires non-negative edge weights (w >= 0)."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#define INF 1000000000\n\nint main(void) {\n    int V, E, wmat[50][50], dist[50], vis[50] = {0};\n    if (scanf(\"%d %d\", &V, &E) != 2 || V <= 0 || V > 50) return 0;\n    for (int i=0;i<V;i++){ dist[i]=INF; for(int j=0;j<V;j++) wmat[i][j]=INF; }\n    for (int i=0;i<E;i++){ int u,v,w; scanf(\"%d %d %d\",&u,&v,&w); if(w<wmat[u][v]) wmat[u][v]=wmat[v][u]=w; }\n    int s; scanf(\"%d\", &s); dist[s] = 0;\n    for (int it=0; it<V; it++) {\n        int u = -1;\n        for (int i=0; i<V; i++) if (!vis[i] && (u == -1 || dist[i] < dist[u])) u = i;\n        if (u == -1 || dist[u] == INF) break;\n        vis[u] = 1;\n        for (int v=0; v<V; v++) if (wmat[u][v] < INF && dist[u] + wmat[u][v] < dist[v]) dist[v] = dist[u] + wmat[u][v];\n    }\n    for (int i=0; i<V; i++) printf(\"%d%c\", dist[i] == INF ? -1 : dist[i], i+1==V ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n0\n",
+      "expected_output": "0 3 1 4",
+      "assumptions": ["Non-negative edge weights", "1 <= V <= 50"],
+      "edge_cases": [
+        {"label": "unreachable-vertex", "sample_input": "3 1\n0 1 5\n0\n", "expected_output": "0 5 -1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <functional>\n#include <iostream>\n#include <queue>\n#include <utility>\n#include <vector>\n\nint main() {\n    const int INF = 1e9;\n    int V, E; if (!(std::cin >> V >> E) || V <= 0) return 0;\n    std::vector<std::vector<std::pair<int, int>>> adj(V);\n    for (int i=0;i<E;++i){ int u,v,w; std::cin>>u>>v>>w; adj[u].push_back({v,w}); adj[v].push_back({u,w}); }\n    int s; std::cin >> s;\n    std::vector<int> dist(V, INF); dist[s] = 0;\n    using P = std::pair<int, int>;\n    std::priority_queue<P, std::vector<P>, std::greater<P>> pq;\n    pq.push({0, s});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        if (d > dist[u]) continue;\n        for (auto [v, w] : adj[u]) if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; pq.push({dist[v], v}); }\n    }\n    for (int i=0;i<V;++i) std::cout << (dist[i]==INF ? -1 : dist[i]) << (i+1==V ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n0\n",
+      "expected_output": "0 3 1 4",
+      "assumptions": ["Non-negative edge weights"],
+      "edge_cases": [
+        {"label": "unreachable-vertex", "sample_input": "3 1\n0 1 5\n0\n", "expected_output": "0 5 -1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "DijkstraDemo",
+      "source_code": "import java.util.*;\n\npublic class DijkstraDemo {\n    public static void main(String[] args) {\n        final int INF = 1_000_000_000;\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int V = sc.nextInt(), E = sc.nextInt();\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i=0;i<V;i++) adj.add(new ArrayList<>());\n        for (int i=0;i<E;i++) { int u=sc.nextInt(), v=sc.nextInt(), w=sc.nextInt(); adj.get(u).add(new int[]{v,w}); adj.get(v).add(new int[]{u,w}); }\n        int s = sc.nextInt();\n        int[] dist = new int[V]; Arrays.fill(dist, INF); dist[s] = 0;\n        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));\n        pq.offer(new int[]{0, s});\n        while (!pq.isEmpty()) {\n            int[] cur = pq.poll();\n            int d = cur[0], u = cur[1];\n            if (d > dist[u]) continue;\n            for (int[] e : adj.get(u)) if (dist[u] + e[1] < dist[e[0]]) { dist[e[0]] = dist[u] + e[1]; pq.offer(new int[]{dist[e[0]], e[0]}); }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i=0;i<V;i++) { if(i>0) sb.append(' '); sb.append(dist[i]==INF ? -1 : dist[i]); }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n0\n",
+      "expected_output": "0 3 1 4",
+      "assumptions": ["Non-negative edge weights"],
+      "edge_cases": [
+        {"label": "unreachable-vertex", "sample_input": "3 1\n0 1 5\n0\n", "expected_output": "0 5 -1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import heapq\nimport sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    INF = 10**9\n    V, E = int(data[0]), int(data[1])\n    adj = [[] for _ in range(V)]\n    idx = 2\n    for _ in range(E):\n        u, v, w = int(data[idx]), int(data[idx+1]), int(data[idx+2]); idx += 3\n        adj[u].append((v, w)); adj[v].append((u, w))\n    s = int(data[idx])\n    dist = [INF] * V; dist[s] = 0\n    pq = [(0, s)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]: continue\n        for v, w in adj[u]:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                heapq.heappush(pq, (dist[v], v))\n    print(\" \".join(str(-1 if x == INF else x) for x in dist))\n",
+      "sample_input": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n0\n",
+      "expected_output": "0 3 1 4",
+      "assumptions": ["Non-negative edge weights"],
+      "edge_cases": [
+        {"label": "unreachable-vertex", "sample_input": "3 1\n0 1 5\n0\n", "expected_output": "0 5 -1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Optimal O((V + E) log V) single-source shortest paths for non-negative weights."
+  ],
+  "limitations": [
+    "Fails when negative edge weights exist (use Bellman-Ford instead)."
+  ],
+  "common_mistakes": [
+    "Forgetting the stale-entry check if (d > dist[u]) continue when using a heap without decrease-key."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Why Negative Edges Fail",
+      "prompt": "Construct a 3-vertex graph with one negative edge where Dijkstra's greedy finalization produces a suboptimal distance.",
+      "hint": "0->1 (weight 5), 0->2 (weight 2), 1->2 (weight -4)."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:dijkstra-algorithm", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:dijkstra-algorithm", "status": "planned", "target_milestone": 7, "notes": "Dijkstra visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:dijkstra-algorithm", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:dijkstra-algorithm", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

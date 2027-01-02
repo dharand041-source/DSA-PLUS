@@ -1,0 +1,103 @@
+{
+  "id": "c-26",
+  "slug": "stack-operations",
+  "title": "Stack Operations",
+  "module_slug": "stacks-and-queues",
+  "difficulty": "beginner",
+  "prerequisites": ["array-fundamentals", "singly-linked-list"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "circular-linked-list",
+  "next_slug": "queue-operations",
+  "learning_objectives": [
+    "Explain the Last-In, First-Out (LIFO) principle of a stack.",
+    "Implement push, pop, and peek operations in O(1) time.",
+    "Handle stack underflow and overflow conditions safely."
+  ],
+  "introduction": "A stack is a linear data structure that follows the Last-In, First-Out (LIFO) order. Elements are added (pushed) and removed (popped) from only one end, called the top.",
+  "real_world_examples": [
+    "A stack of plates in a cafeteria: you place a clean plate on top and take the top plate first.",
+    "Undo history in a text editor."
+  ],
+  "working_principle": "Maintain an array stack[0..CAP-1] and integer top = -1. push(x) checks top + 1 < CAP and sets stack[++top] = x. pop() checks top >= 0 and returns stack[top--]; otherwise reports UNDERFLOW.",
+  "algorithm_explanation": "Read n operations (PUSH x, POP, PEEK) and execute them on an integer stack, printing popped/peeked values or UNDERFLOW when empty.",
+  "pseudocode": "PUSH(x): IF top + 1 == CAP THEN OVERFLOW ELSE stack[++top] = x\nPOP(): IF top < 0 THEN UNDERFLOW ELSE RETURN stack[top--]",
+  "dry_run": [
+    {"step": 1, "state": "PUSH 10, PUSH 20", "explanation": "stack=[10, 20], top=1."},
+    {"step": 2, "state": "PEEK, POP, POP, POP", "explanation": "Prints 20, 20, 10, UNDERFLOW."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(1)",
+    "worst_time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "notes": "Each push, pop, and peek operation runs in O(1) time; stack storage is O(n)."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int n, st[100], top = -1;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    char op[16];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%15s\", op) != 1) break;\n        if (strcmp(op, \"PUSH\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (top + 1 < 100) st[++top] = x;\n        } else if (strcmp(op, \"POP\") == 0) {\n            if (top < 0) printf(\"UNDERFLOW\\n\");\n            else printf(\"%d\\n\", st[top--]);\n        } else if (strcmp(op, \"PEEK\") == 0) {\n            if (top < 0) printf(\"EMPTY\\n\");\n            else printf(\"%d\\n\", st[top]);\n        }\n    }\n    return 0;\n}",
+      "sample_input": "6\nPUSH 10\nPUSH 20\nPEEK\nPOP\nPOP\nPOP\n",
+      "expected_output": "20\n20\n10\nUNDERFLOW",
+      "assumptions": ["At most 100 items on stack"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n)) return 0;\n    std::vector<int> st;\n    std::string op;\n    for (int i = 0; i < n; ++i) {\n        std::cin >> op;\n        if (op == \"PUSH\") { int x; std::cin >> x; st.push_back(x); }\n        else if (op == \"POP\") {\n            if (st.empty()) std::cout << \"UNDERFLOW\\n\";\n            else { std::cout << st.back() << '\\n'; st.pop_back(); }\n        } else if (op == \"PEEK\") {\n            if (st.empty()) std::cout << \"EMPTY\\n\";\n            else std::cout << st.back() << '\\n';\n        }\n    }\n    return 0;\n}",
+      "sample_input": "6\nPUSH 10\nPUSH 20\nPEEK\nPOP\nPOP\nPOP\n",
+      "expected_output": "20\n20\n10\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "StackOperationsDemo",
+      "source_code": "import java.util.ArrayDeque;\nimport java.util.Deque;\nimport java.util.Scanner;\n\npublic class StackOperationsDemo {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Deque<Integer> st = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            String op = sc.next();\n            if (op.equals(\"PUSH\")) st.push(sc.nextInt());\n            else if (op.equals(\"POP\")) System.out.println(st.isEmpty() ? \"UNDERFLOW\" : st.pop());\n            else if (op.equals(\"PEEK\")) System.out.println(st.isEmpty() ? \"EMPTY\" : st.peek());\n        }\n    }\n}",
+      "sample_input": "6\nPUSH 10\nPUSH 20\nPEEK\nPOP\nPOP\nPOP\n",
+      "expected_output": "20\n20\n10\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "UNDERFLOW"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    idx = 1\n    st = []\n    for _ in range(n):\n        op = data[idx]; idx += 1\n        if op == \"PUSH\":\n            st.append(int(data[idx])); idx += 1\n        elif op == \"POP\":\n            print(st.pop() if st else \"UNDERFLOW\")\n        elif op == \"PEEK\":\n            print(st[-1] if st else \"EMPTY\")\n",
+      "sample_input": "6\nPUSH 10\nPUSH 20\nPEEK\nPOP\nPOP\nPOP\n",
+      "expected_output": "20\n20\n10\nUNDERFLOW",
+      "assumptions": ["Valid operations"],
+      "edge_cases": [
+        {"label": "pop-empty", "sample_input": "1\nPOP\n", "expected_output": "UNDERFLOW"}
+      ]
+    }
+  ],
+  "advantages": [
+    "All core operations (push, pop, peek, isEmpty) take O(1) time."
+  ],
+  "limitations": [
+    "Only the top element is directly accessible; searching takes O(n)."
+  ],
+  "common_mistakes": [
+    "Popping or peeking without checking whether the stack is empty (underflow)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Min Stack Idea",
+      "prompt": "How can you support getMin() in O(1) time alongside push and pop?",
+      "hint": "Maintain an auxiliary stack that tracks the running minimum at each height."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:stack-operations", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:stack-operations", "status": "planned", "target_milestone": 7, "notes": "Stack visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:stack-operations", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:stack-operations", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

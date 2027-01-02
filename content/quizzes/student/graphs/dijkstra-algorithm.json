@@ -1,0 +1,268 @@
+{
+  "concept_slug": "dijkstra-algorithm",
+  "module_slug": "graphs",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Compute single-source shortest paths on graphs with non-negative edge weights."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Dijkstra's Algorithm regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Dijkstra's Algorithm."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Graphs."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dijkstra's Algorithm focuses on: Compute single-source shortest paths on graphs with non-negative edge weights.",
+      "difficulty": "advanced",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "GPS navigation finding the fastest driving route where road travel times are non-negative."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Dijkstra's Algorithm is: GPS navigation finding the fastest driving route where road travel times are non-negative.",
+      "difficulty": "advanced",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Set dist[src] = 0 and all others = INF."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Dijkstra's Algorithm, this step is essential because it establishes the core invariant: Push (0, src) into a Min-Priority Queue.",
+      "difficulty": "advanced",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Optimal O((V + E) log V) single-source shortest paths for non-negative weights."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Dijkstra's Algorithm: Optimal O((V + E) log V) single-source shortest paths for non-negative weights.",
+      "difficulty": "advanced",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Fails when negative edge weights exist (use Bellman-Ford instead)."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Fails when negative edge weights exist (use Bellman-Ford instead).",
+      "difficulty": "advanced",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Forgetting the stale-entry check if (d > dist[u]) continue when using a heap without decrease-key."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Dijkstra's Algorithm: Forgetting the stale-entry check if (d > dist[u]) continue when using a heap without decrease-key.",
+      "difficulty": "advanced",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O((V + E) log V)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Dijkstra's Algorithm is O((V + E) log V). Requires non-negative edge weights (w >= 0).",
+      "difficulty": "advanced",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Dijkstra's Algorithm?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(V + E)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(log n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Dijkstra's Algorithm is O(V + E). Requires non-negative edge weights (w >= 0).",
+      "difficulty": "advanced",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Dijkstra's Algorithm at step 1 (V=4, (0,1,4),(0,2,1),(2,1,2),(1,3,1), s=0), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "dist=[0, INF, INF, INF]. Pop (0,0) -> dist[1]=4, dist[2]=1."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: dist=[0, INF, INF, INF]. Pop (0,0) -> dist[1]=4, dist[2]=1.",
+      "difficulty": "advanced",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Dijkstra's Algorithm (unreachable-vertex), given input '3 1 | 0 1 5 | 0', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0 5 -1"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'unreachable-vertex', the verified program outputs: 0 5 -1.",
+      "difficulty": "advanced",
+      "category": "output"
+    }
+  ]
+}

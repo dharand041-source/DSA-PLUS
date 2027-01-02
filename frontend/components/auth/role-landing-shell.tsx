@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, LogOut, ShieldCheck } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -154,6 +155,17 @@ export function RoleLandingShell({ expectedRole, title, description }: RoleLandi
                   {r.role.toUpperCase()}
                 </Button>
               ))}
+            </div>
+          )}
+          {expectedRole === "student" && (
+            <div className="mt-4">
+              <Button asChild size="sm">
+                <Link href="/student/concepts">
+                  <BookOpen className="size-4" aria-hidden="true" />
+                  Open DSA Learning Roadmap
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
           )}
         </CardContent>

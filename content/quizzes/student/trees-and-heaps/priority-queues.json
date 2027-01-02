@@ -1,0 +1,268 @@
+{
+  "concept_slug": "priority-queues",
+  "module_slug": "trees-and-heaps",
+  "version_number": 3,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "sq-01",
+      "prompt": "Which statement best describes a primary learning objective of Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Distinguish a Priority Queue (highest/lowest priority first) from a FIFO Queue."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Replace all linear data structures with Priority Queues regardless of memory constraints."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Eliminate the need for algorithm correctness proofs when using Priority Queues."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Guarantee O(1) worst-case execution for every possible input size in Trees and Heaps."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Priority Queues focuses on: Distinguish a Priority Queue (highest/lowest priority first) from a FIFO Queue.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-02",
+      "prompt": "Which real-world scenario directly illustrates Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Storing static read-only BIOS firmware with zero runtime lookups."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Broadcasting raw analog radio waves without any indexing or state."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Formatting a hard drive sector-by-sector without data organization."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hospital emergency room triage where critical patients are treated before minor injuries."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "A classic real-world analogy for Priority Queues is: Hospital emergency room triage where critical patients are treated before minor injuries.",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "sq-03",
+      "prompt": "What is the core working principle behind Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It requires sorting the entire disk storage before reading a single byte."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It forbids any conditional branching or loop termination checks."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "PUSH appends x at the end of the heap array and sifts up while x < parent."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It always randomizes all memory addresses on every read operation."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "In Priority Queues, this step is essential because it establishes the core invariant: POP removes index 0, moves the last element to index 0, and sifts down to restore the heap invariant.",
+      "difficulty": "intermediate",
+      "category": "algorithm"
+    },
+    {
+      "stable_key": "sq-04",
+      "prompt": "What is a key advantage of Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It removes all memory allocation limits on embedded hardware."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Always retrieves the highest-priority item in O(log n) time."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires zero CPU instructions to process arbitrarily large inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It automatically parallelizes across distributed clusters without synchronization."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Key strength of Priority Queues: Always retrieves the highest-priority item in O(log n) time.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "sq-05",
+      "prompt": "Which limitation applies to Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Updating an arbitrary item's priority requires an index map or lazy-deletion entries."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It can only be written in assembly language and not in C, C++, Java, or Python."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It cannot be traced step by step on small inputs."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "It is strictly prohibited in standard computer science curricula."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Important trade-off: Updating an arbitrary item's priority requires an index map or lazy-deletion entries.",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "sq-06",
+      "prompt": "Which common mistake should you avoid when implementing or analyzing Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Using clear, descriptive variable names for indices and counters."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Testing edge cases such as single-element or boundary inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Validating input bounds before accessing elements."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Forgetting that C++ std::priority_queue defaults to a Max-Heap unless std::greater<> is passed."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Common pitfall in Priority Queues: Forgetting that C++ std::priority_queue defaults to a Max-Heap unless std::greater<> is passed.",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "sq-07",
+      "prompt": "What is the documented worst-case time complexity of Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Worst-case time complexity for Priority Queues is O(log n). Peek is O(1); push and pop take O(log n) time.",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-08",
+      "prompt": "What is the auxiliary space complexity of Priority Queues?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(n + k)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Auxiliary space for Priority Queues is O(1). Peek is O(1); push and pop take O(log n) time.",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "sq-09",
+      "prompt": "In the dry run for Priority Queues at step 1 (PUSH 15, PUSH 4, PUSH 9), what happens?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Min-heap root becomes 4."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "The algorithm immediately aborts with an unhandled exception."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "All previously processed elements are discarded without output."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "The input size doubles before the next comparison."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Dry-run step 1: Min-heap root becomes 4.",
+      "difficulty": "intermediate",
+      "category": "dry_run"
+    },
+    {
+      "stable_key": "sq-10",
+      "prompt": "For Priority Queues (pop-empty), given input '1 | POP', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "INVALID"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "EMPTY"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "For edge case 'pop-empty', the verified program outputs: EMPTY.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

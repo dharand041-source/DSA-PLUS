@@ -1,0 +1,51 @@
+{
+  "id": "c-05",
+  "slug": "asymptotic-notation",
+  "title": "Asymptotic Notation",
+  "module_slug": "dsa-foundations",
+  "difficulty": "beginner",
+  "prerequisites": ["time-complexity", "space-complexity"],
+  "content_version": "1.0.0",
+  "is_theoretical": true,
+  "previous_slug": "space-complexity",
+  "next_slug": "array-fundamentals",
+  "learning_objectives": [
+    "Interpret Big-O (upper bound), Omega (lower bound), and Theta (tight bound) notations.",
+    "Simplify polynomial operation counts by dropping lower-order terms and constant multipliers.",
+    "Rank common complexity classes from fastest growth to slowest: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n)."
+  ],
+  "introduction": "Asymptotic notation provides a concise mathematical language to describe how an algorithm's time or space grows as input size n becomes very large. Dropping constants and smaller terms lets us focus on the dominant growth rate.",
+  "real_world_examples": [
+    "When comparing a bicycle and an airplane across continents, minor traffic delays (constant factors) matter far less than their overall speed class."
+  ],
+  "working_principle": "Big-O (O) gives an upper bound (worst-case growth will not exceed this rate), Big-Omega (Omega) gives a lower bound (best-case growth is at least this rate), and Big-Theta (Theta) applies when upper and lower bounds match tightly. For example, 3n^2 + 5n + 10 simplifies to Theta(n^2).",
+  "advantages": [
+    "Standardized notation used across all computer science textbooks, interviews, and documentation."
+  ],
+  "limitations": [
+    "Can mislead when n is small and hidden constant factors are huge."
+  ],
+  "common_mistakes": [
+    "Equating Big-O with 'worst case'—Big-O is an upper bound that can describe best, average, or worst case.",
+    "Keeping constants inside Big-O, such as writing O(2n) instead of O(n)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Simplify Expressions",
+      "prompt": "Simplify f(n) = 7n log n + 40n + 500 into Big-O notation.",
+      "hint": "Keep only the fastest-growing term and drop its constant coefficient."
+    }
+  ],
+  "quiz_ref": {
+    "ref_id": "quiz:asymptotic-notation",
+    "status": "planned",
+    "target_milestone": 6,
+    "notes": "10-question assessment bank in Phase 6.7"
+  },
+  "viva_ref": {
+    "ref_id": "viva:asymptotic-notation",
+    "status": "planned",
+    "target_milestone": 10,
+    "notes": "Viva questions in Milestone 10"
+  }
+}

@@ -47,10 +47,12 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://dsa_dev:dev_only_local_password@postgres:5432/dsa_virtual_lab}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       READINESS_TIMEOUT_SECONDS: ${READINESS_TIMEOUT_SECONDS:-2.0}
+      CONTENT_ROOT: ${CONTENT_ROOT:-/content}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - ./backend:/app
+      - ./content:/content:ro
     depends_on:
       postgres:
         condition: service_healthy

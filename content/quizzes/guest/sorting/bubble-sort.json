@@ -1,0 +1,268 @@
+{
+  "concept_slug": "bubble-sort",
+  "module_slug": "sorting",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Bubble Sort is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Bubble Sort is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Bubble sort repeatedly steps through an array, compares adjacent elements, and swaps them if they are in the wrong order."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Bubble Sort is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: Bubble sort repeatedly steps through an array, compares adjacent elements, and swaps them if they are in the wrong order.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Bubble Sort, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use an early-exit swapped flag to achieve O(n) best-case time on already sorted input."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Use an early-exit swapped flag to achieve O(n) best-case time on already sorted input.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Sorting a short row of numbered cards by swapping neighbors."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: Sorting a short row of numbered cards by swapping neighbors.",
+      "difficulty": "beginner",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the best-case time complexity of Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n log n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n)"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Best-case time complexity is O(n).",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Under typical inputs, what is the average time complexity of Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n^2)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Average time complexity is O(n^2).",
+      "difficulty": "beginner",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Not reducing the inner loop bound by i, repeating comparisons on already-placed tail elements."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Not reducing the inner loop bound by i, repeating comparisons on already-placed tail elements.",
+      "difficulty": "beginner",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Bubble Sort when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Detects already-sorted arrays in O(n) time when using a swapped flag."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Detects already-sorted arrays in O(n) time when using a swapped flag.",
+      "difficulty": "beginner",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Bubble Sort?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(n^2) average and worst-case time makes it impractical for large inputs."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: O(n^2) average and worst-case time makes it impractical for large inputs.",
+      "difficulty": "beginner",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Count Total Swaps', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Every inversion pair (a[i] > a[j] with i < j) causes one swap."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: Every inversion pair (a[i] > a[j] with i < j) causes one swap.",
+      "difficulty": "beginner",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] For Bubble Sort, given sample input '4 | 5 1 4 2', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "1 2 4 5"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Sample execution produces: 1 2 4 5.",
+      "difficulty": "beginner",
+      "category": "output"
+    }
+  ]
+}

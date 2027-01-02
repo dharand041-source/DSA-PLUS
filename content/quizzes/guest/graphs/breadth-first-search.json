@@ -1,0 +1,268 @@
+{
+  "concept_slug": "breadth-first-search",
+  "module_slug": "graphs",
+  "version_number": 1,
+  "passing_score_percent": 70,
+  "questions": [
+    {
+      "stable_key": "gq-01",
+      "prompt": "[Practice] Which definition accurately introduces Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Breadth-First Search is a database SQL join syntax unavailable in C or Python."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Breadth-First Search is an operating-system file permissions command."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Breadth-First Search (BFS) explores a graph outward from a source vertex in waves of increasing distance."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Breadth-First Search is a hardware-only CPU cache replacement circuit."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Definition: Breadth-First Search (BFS) explores a graph outward from a source vertex in waves of increasing distance.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-02",
+      "prompt": "[Practice] After studying Breadth-First Search, which skill should a learner demonstrate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Replace every loop with hardcoded print statements."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Understand why BFS finds shortest paths in unweighted graphs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Memorize hexadecimal memory addresses of compiler binaries."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Disable all input validation to maximize speed."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Learning outcome: Understand why BFS finds shortest paths in unweighted graphs.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-03",
+      "prompt": "[Practice] In everyday life, which example models Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Finding the fewest hops between two friends in a social network."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Painting a wall with a single solid color without patterns."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Measuring room temperature with an analog mercury thermometer."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Powering off a monitor when idle."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Real-world connection: Finding the fewest hops between two friends in a social network.",
+      "difficulty": "intermediate",
+      "category": "real_world"
+    },
+    {
+      "stable_key": "gq-04",
+      "prompt": "[Practice] What is the best-case time complexity of Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(1)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(V + E)"
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Best-case time complexity is O(V + E).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-05",
+      "prompt": "[Practice] Under typical inputs, what is the average time complexity of Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "O(log n)"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "O(n)"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "O(V + E)"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "O(1)"
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Average time complexity is O(V + E).",
+      "difficulty": "intermediate",
+      "category": "complexity"
+    },
+    {
+      "stable_key": "gq-06",
+      "prompt": "[Practice] Which pitfall frequently causes bugs in Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Documenting assumptions clearly before coding."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Marking visited[v] = true when popping instead of when pushing, causing duplicate queue entries."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Using consistent indentation in source code."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Checking return values from input scanners."
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Pitfall to avoid: Marking visited[v] = true when popping instead of when pushing, causing duplicate queue entries.",
+      "difficulty": "intermediate",
+      "category": "mistakes"
+    },
+    {
+      "stable_key": "gq-07",
+      "prompt": "[Practice] Why do engineers choose Breadth-First Search when appropriate?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Finds shortest paths (minimum edges) in unweighted graphs in O(V + E) time."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Because it guarantees zero CPU cycles for all inputs."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Because it eliminates the need for test cases."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Because it converts O(n^2) into O(1) without memory."
+        }
+      ],
+      "correct_option_id": "opt-1",
+      "explanation": "Benefit: Finds shortest paths (minimum edges) in unweighted graphs in O(V + E) time.",
+      "difficulty": "intermediate",
+      "category": "concept"
+    },
+    {
+      "stable_key": "gq-08",
+      "prompt": "[Practice] What constraint or limitation must be considered before using Breadth-First Search?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "It only supports negative floating-point keys."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "It is incompatible with standard recursion or iteration."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "It requires disabling compiler warnings."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Uses more memory than DFS on wide graphs; does not handle weighted edges (use Dijkstra)."
+        }
+      ],
+      "correct_option_id": "opt-4",
+      "explanation": "Constraint: Uses more memory than DFS on wide graphs; does not handle weighted edges (use Dijkstra).",
+      "difficulty": "intermediate",
+      "category": "edge_case"
+    },
+    {
+      "stable_key": "gq-09",
+      "prompt": "[Practice] In the exercise 'Disconnected Components', what is the recommended approach?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "Skip boundary checks to shorten the code."
+        },
+        {
+          "option_id": "opt-2",
+          "text": "Use random guesses instead of deterministic steps."
+        },
+        {
+          "option_id": "opt-3",
+          "text": "Loop over v = 0..V-1; whenever !visited[v], run BFS(v) and increment component count."
+        },
+        {
+          "option_id": "opt-4",
+          "text": "Hardcode the answer for one sample input only."
+        }
+      ],
+      "correct_option_id": "opt-3",
+      "explanation": "Exercise hint: Loop over v = 0..V-1; whenever !visited[v], run BFS(v) and increment component count.",
+      "difficulty": "intermediate",
+      "category": "operations"
+    },
+    {
+      "stable_key": "gq-10",
+      "prompt": "[Practice] For Breadth-First Search, given sample input '4 3 | 0 1 | 0 2 | 1 3 | 0', what is the expected output?",
+      "options": [
+        {
+          "option_id": "opt-1",
+          "text": "EMPTY"
+        },
+        {
+          "option_id": "opt-2",
+          "text": "0 1 2 3"
+        },
+        {
+          "option_id": "opt-3",
+          "text": "-1"
+        },
+        {
+          "option_id": "opt-4",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "opt-2",
+      "explanation": "Sample execution produces: 0 1 2 3.",
+      "difficulty": "intermediate",
+      "category": "output"
+    }
+  ]
+}

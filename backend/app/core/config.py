@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -47,6 +48,17 @@ class Settings(BaseSettings):
 
     trusted_proxy_ips: list[str] = Field(default_factory=lambda: ["127.0.0.1", "::1"])
     dev_token_delivery_enabled: bool = False
+    content_root: str | None = None
+
+    @property
+    def resolved_content_root(self) -> Path:
+        """Resolve the curriculum content directory across Docker, local dev, and CI."""
+        if self.content_root:
+            return Path(self.content_root).resolve()
+        docker_content = Path("/content")
+        if docker_content.exists():
+            return docker_content
+        return (Path(__file__).resolve().parents[3] / "content").resolve()
 
     @property
     def is_production(self) -> bool:

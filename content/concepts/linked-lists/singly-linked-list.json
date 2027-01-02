@@ -1,0 +1,103 @@
+{
+  "id": "c-23",
+  "slug": "singly-linked-list",
+  "title": "Singly Linked Lists",
+  "module_slug": "linked-lists",
+  "difficulty": "beginner",
+  "prerequisites": ["array-fundamentals"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "quick-sort",
+  "next_slug": "doubly-linked-list",
+  "learning_objectives": [
+    "Understand node structure (data + next pointer) and non-contiguous memory allocation.",
+    "Insert at head/tail and delete a target value by updating next pointers safely.",
+    "Contrast O(1) head insertion with O(n) index lookup compared to arrays."
+  ],
+  "introduction": "A singly linked list is a linear data structure made of nodes. Each node stores a value and a pointer (reference) to the next node in the sequence, ending at NULL. Unlike arrays, nodes do not need contiguous memory, allowing O(1) insertion and deletion at the head.",
+  "real_world_examples": [
+    "A treasure hunt where each clue tells you only the location of the next clue."
+  ],
+  "working_principle": "Maintain a head pointer. To append at the tail, walk until cur.next is NULL and link the new node. To delete the first node matching target, update head if it matches, or link prev.next = cur.next and free the removed node.",
+  "algorithm_explanation": "Read n integers, build a singly linked list in order, read target to delete (first occurrence), and print the remaining list.",
+  "pseudocode": "IF head.data == target THEN head = head.next\nELSE:\n  cur = head\n  WHILE cur.next != NULL AND cur.next.data != target: cur = cur.next\n  IF cur.next != NULL THEN cur.next = cur.next.next",
+  "dry_run": [
+    {"step": 1, "state": "list: 10 -> 20 -> 30 -> NULL, delete=20", "explanation": "head=10 != 20; cur=10, cur.next=20 matches."},
+    {"step": 2, "state": "10.next = 30", "explanation": "Bypass node 20. Output: 10 30."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "O(1) extra space for traversal/deletion; O(n) total space to store n nodes."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\nint main(void) {\n    int n, target;\n    if (scanf(\"%d\", &n) != 1 || n < 0) return 0;\n    Node *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        int x;\n        if (scanf(\"%d\", &x) != 1) break;\n        Node *node = (Node *)malloc(sizeof(Node));\n        if (!node) return 0;\n        node->data = x; node->next = NULL;\n        if (!head) head = tail = node;\n        else { tail->next = node; tail = node; }\n    }\n    if (scanf(\"%d\", &target) == 1 && head) {\n        if (head->data == target) {\n            Node *tmp = head; head = head->next; free(tmp);\n        } else {\n            Node *cur = head;\n            while (cur->next && cur->next->data != target) cur = cur->next;\n            if (cur->next) { Node *tmp = cur->next; cur->next = tmp->next; free(tmp); }\n        }\n    }\n    if (!head) printf(\"EMPTY\\n\");\n    for (Node *cur = head; cur; ) {\n        printf(\"%d%c\", cur->data, cur->next ? ' ' : '\\n');\n        Node *nxt = cur->next; free(cur); cur = nxt;\n    }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n20\n",
+      "expected_output": "10 30",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "delete-only-element", "sample_input": "1\n10\n10\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n\nstruct Node {\n    int data;\n    Node *next;\n    Node(int v) : data(v), next(nullptr) {}\n};\n\nint main() {\n    int n, target;\n    if (!(std::cin >> n) || n < 0) return 0;\n    Node *head = nullptr, *tail = nullptr;\n    for (int i = 0; i < n; ++i) {\n        int x; std::cin >> x;\n        Node *node = new Node(x);\n        if (!head) head = tail = node;\n        else { tail->next = node; tail = node; }\n    }\n    if ((std::cin >> target) && head) {\n        if (head->data == target) { Node *t = head; head = head->next; delete t; }\n        else {\n            Node *cur = head;\n            while (cur->next && cur->next->data != target) cur = cur->next;\n            if (cur->next) { Node *t = cur->next; cur->next = t->next; delete t; }\n        }\n    }\n    if (!head) std::cout << \"EMPTY\\n\";\n    for (Node *cur = head; cur; ) {\n        std::cout << cur->data << (cur->next ? ' ' : '\\n');\n        Node *nxt = cur->next; delete cur; cur = nxt;\n    }\n    return 0;\n}",
+      "sample_input": "3\n10 20 30\n20\n",
+      "expected_output": "10 30",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "delete-only-element", "sample_input": "1\n10\n10\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "SinglyLinkedListDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class SinglyLinkedListDemo {\n    static class Node {\n        int data;\n        Node next;\n        Node(int d) { data = d; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Node head = null, tail = null;\n        for (int i = 0; i < n; i++) {\n            Node node = new Node(sc.nextInt());\n            if (head == null) head = tail = node;\n            else { tail.next = node; tail = node; }\n        }\n        if (sc.hasNextInt() && head != null) {\n            int target = sc.nextInt();\n            if (head.data == target) head = head.next;\n            else {\n                Node cur = head;\n                while (cur.next != null && cur.next.data != target) cur = cur.next;\n                if (cur.next != null) cur.next = cur.next.next;\n            }\n        }\n        if (head == null) { System.out.println(\"EMPTY\"); return; }\n        StringBuilder sb = new StringBuilder();\n        for (Node cur = head; cur != null; cur = cur.next) {\n            if (sb.length() > 0) sb.append(' ');\n            sb.append(cur.data);\n        }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "3\n10 20 30\n20\n",
+      "expected_output": "10 30",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "delete-only-element", "sample_input": "1\n10\n10\n", "expected_output": "EMPTY"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\nclass Node:\n    def __init__(self, data: int):\n        self.data = data\n        self.next: Node | None = None\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    head = tail = None\n    for x in data[1:1 + n]:\n        node = Node(int(x))\n        if head is None:\n            head = tail = node\n        else:\n            tail.next = node\n            tail = node\n    if len(data) > 1 + n and head is not None:\n        target = int(data[1 + n])\n        if head.data == target:\n            head = head.next\n        else:\n            cur = head\n            while cur.next is not None and cur.next.data != target:\n                cur = cur.next\n            if cur.next is not None:\n                cur.next = cur.next.next\n    out = []\n    cur = head\n    while cur is not None:\n        out.append(str(cur.data))\n        cur = cur.next\n    print(\" \".join(out) if out else \"EMPTY\")\n",
+      "sample_input": "3\n10 20 30\n20\n",
+      "expected_output": "10 30",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "delete-only-element", "sample_input": "1\n10\n10\n", "expected_output": "EMPTY"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Dynamic size with O(1) insertion and deletion at the head."
+  ],
+  "limitations": [
+    "O(n) sequential access (no O(1) random indexing) and extra pointer memory per node."
+  ],
+  "common_mistakes": [
+    "Losing the head reference or leaking memory in C/C++ when unlinking a node.",
+    "Dereferencing cur->next without checking cur != NULL."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Reverse Singly Linked List",
+      "prompt": "Reverse a singly linked list in-place using three pointers (prev, cur, next).",
+      "hint": "Save cur.next before setting cur.next = prev."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:singly-linked-list", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:singly-linked-list", "status": "planned", "target_milestone": 7, "notes": "Singly linked list visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:singly-linked-list", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:singly-linked-list", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

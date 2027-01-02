@@ -1,0 +1,110 @@
+{
+  "id": "c-11",
+  "slug": "linear-search",
+  "title": "Linear Search",
+  "module_slug": "searching",
+  "difficulty": "beginner",
+  "prerequisites": ["array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "string-operations",
+  "next_slug": "binary-search",
+  "learning_objectives": [
+    "Explain how linear search scans elements sequentially from index 0 to n - 1.",
+    "Identify when linear search is preferred over binary search (unsorted or small arrays).",
+    "Implement linear search returning the first matching index or -1 when absent."
+  ],
+  "introduction": "Linear search (sequential search) is the simplest searching algorithm. It checks each element of a list one by one from the start until it finds the target value or reaches the end of the list. It works on both sorted and unsorted data.",
+  "real_world_examples": [
+    "Looking through a stack of unalphabetized exam papers to find one student's paper.",
+    "Checking every item on a handwritten grocery list from top to bottom."
+  ],
+  "working_principle": "Start at index 0 and compare arr[i] with target. If they match, return i immediately. Otherwise increment i and continue until i == n. If the loop finishes without a match, return -1.",
+  "algorithm_explanation": "Read n, read n integers into arr, read target, iterate i from 0 to n - 1, and print the first index i where arr[i] == target, or -1 if not found.",
+  "pseudocode": "FOR i = 0 TO n - 1:\n  IF arr[i] == target THEN RETURN i\nRETURN -1",
+  "dry_run": [
+    {"step": 1, "state": "arr=[14, 7, 23, 9], target=23, i=0", "explanation": "Compare arr[0]=14 with 23 (no match)."},
+    {"step": 2, "state": "i=1", "explanation": "Compare arr[1]=7 with 23 (no match)."},
+    {"step": 3, "state": "i=2", "explanation": "Compare arr[2]=23 with 23 (match!). Return index 2."}
+  ],
+  "complexity": {
+    "best_time": "O(1)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Best case occurs when the target is at index 0; worst case checks all n elements."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nint main(void) {\n    int n, target;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 0;\n    int arr[100];\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) return 0;\n    }\n    if (scanf(\"%d\", &target) != 1) return 0;\n    int found = -1;\n    for (int i = 0; i < n; i++) {\n        if (arr[i] == target) {\n            found = i;\n            break;\n        }\n    }\n    printf(\"%d\\n\", found);\n    return 0;\n}",
+      "sample_input": "4\n14 7 23 9\n23\n",
+      "expected_output": "2",
+      "assumptions": ["0 <= n <= 100"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "3\n1 2 3\n9\n", "expected_output": "-1"},
+        {"label": "empty-array", "sample_input": "0\n5\n", "expected_output": "-1"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    if (!(std::cin >> n) || n < 0) return 0;\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) std::cin >> arr[i];\n    int target;\n    if (!(std::cin >> target)) return 0;\n    int found = -1;\n    for (int i = 0; i < n; ++i) {\n        if (arr[i] == target) { found = i; break; }\n    }\n    std::cout << found << '\\n';\n    return 0;\n}",
+      "sample_input": "4\n14 7 23 9\n23\n",
+      "expected_output": "2",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "3\n1 2 3\n9\n", "expected_output": "-1"},
+        {"label": "empty-array", "sample_input": "0\n5\n", "expected_output": "-1"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "LinearSearch",
+      "source_code": "import java.util.Scanner;\n\npublic class LinearSearch {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        if (n < 0) return;\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int target = sc.nextInt();\n        int found = -1;\n        for (int i = 0; i < n; i++) {\n            if (arr[i] == target) { found = i; break; }\n        }\n        System.out.println(found);\n    }\n}",
+      "sample_input": "4\n14 7 23 9\n23\n",
+      "expected_output": "2",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "3\n1 2 3\n9\n", "expected_output": "-1"},
+        {"label": "empty-array", "sample_input": "0\n5\n", "expected_output": "-1"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    found = -1\n    for i, val in enumerate(arr):\n        if val == target:\n            found = i\n            break\n    print(found)\n",
+      "sample_input": "4\n14 7 23 9\n23\n",
+      "expected_output": "2",
+      "assumptions": ["n >= 0"],
+      "edge_cases": [
+        {"label": "missing-target", "sample_input": "3\n1 2 3\n9\n", "expected_output": "-1"},
+        {"label": "empty-array", "sample_input": "0\n5\n", "expected_output": "-1"}
+      ]
+    }
+  ],
+  "advantages": [
+    "Works on unsorted arrays and linked lists without preprocessing.",
+    "Simple to implement with O(1) auxiliary space."
+  ],
+  "limitations": [
+    "Slow O(n) worst-case time on large datasets compared to binary search or hashing."
+  ],
+  "common_mistakes": [
+    "Continuing the loop after finding the first match when the first index is required.",
+    "Forgetting to return -1 when the array is empty."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Find Last Occurrence",
+      "prompt": "Modify linear search to return the last index where target appears instead of the first.",
+      "hint": "Either scan from right to left or update an index variable without breaking early."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:linear-search", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:linear-search", "status": "planned", "target_milestone": 7, "notes": "Linear scan visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:linear-search", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:linear-search", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

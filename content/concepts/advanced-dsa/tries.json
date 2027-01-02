@@ -1,0 +1,102 @@
+{
+  "id": "c-49",
+  "slug": "tries",
+  "title": "Tries",
+  "module_slug": "advanced-dsa",
+  "difficulty": "advanced",
+  "prerequisites": ["string-operations", "tree-traversals"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "disjoint-set-union",
+  "next_slug": "bit-manipulation",
+  "learning_objectives": [
+    "Store a dictionary of strings in a prefix tree where each edge represents a character.",
+    "Support O(L) insert, exact word search, and prefix search (startsWith).",
+    "Distinguish is_end_of_word from a mere prefix path."
+  ],
+  "introduction": "A Trie (prefix tree) is a tree-like data structure for storing lowercase strings so that words sharing a common prefix share the same ancestor path. Inserting and searching a word of length L takes O(L) time, independent of how many words are stored.",
+  "real_world_examples": [
+    "Search-bar autocomplete and spell-checker prefix suggestions."
+  ],
+  "working_principle": "Each Trie node has 26 child slots (for 'a'..'z') and an is_end boolean. Insert walks character by character, creating missing child nodes, and sets is_end = true at the final node. Search returns true only if the path exists AND is_end is true; startsWith returns true if the path exists.",
+  "algorithm_explanation": "Read n lowercase words to insert, then q queries (SEARCH word, PREFIX word), printing YES or NO.",
+  "pseudocode": "INSERT(w): cur=root; FOR ch IN w: create child[ch] if null; cur=child[ch]; cur.is_end=TRUE",
+  "dry_run": [
+    {"step": 1, "state": "insert 'cat', 'car'", "explanation": "Share 'c' -> 'a', then branch to 't' (end) and 'r' (end)."},
+    {"step": 2, "state": "SEARCH ca, PREFIX ca, SEARCH car", "explanation": "NO, YES, YES."}
+  ],
+  "complexity": {
+    "best_time": "O(L)",
+    "average_time": "O(L)",
+    "worst_time": "O(L)",
+    "auxiliary_space": "O(L * ALPHABET)",
+    "notes": "L is word length; lookup time does not depend on the number of stored words."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct TNode { int end; struct TNode *ch[26]; } TNode;\nstatic TNode* mk(void) { return (TNode*)calloc(1, sizeof(TNode)); }\nstatic void insert(TNode *r, const char *s) {\n    for (int i=0; s[i]; i++) { int c=s[i]-'a'; if (!r->ch[c]) r->ch[c]=mk(); r=r->ch[c]; }\n    r->end = 1;\n}\nstatic int query(TNode *r, const char *s, int exact) {\n    for (int i=0; s[i]; i++) { int c=s[i]-'a'; if (!r->ch[c]) return 0; r=r->ch[c]; }\n    return exact ? r->end : 1;\n}\nstatic void free_t(TNode *r) { if(!r) return; for(int i=0;i<26;i++) free_t(r->ch[i]); free(r); }\n\nint main(void) {\n    int n, q; if (scanf(\"%d %d\", &n, &q) != 2) return 0;\n    TNode *root = mk(); char w[64], op[16];\n    for (int i=0;i<n;i++) { scanf(\"%63s\", w); insert(root, w); }\n    for (int i=0;i<q;i++) {\n        scanf(\"%15s %63s\", op, w);\n        printf(\"%s\\n\", query(root, w, strcmp(op, \"SEARCH\") == 0) ? \"YES\" : \"NO\");\n    }\n    free_t(root);\n    return 0;\n}",
+      "sample_input": "2 3\ncat car\nSEARCH ca\nPREFIX ca\nSEARCH car\n",
+      "expected_output": "NO\nYES\nYES",
+      "assumptions": ["Lowercase 'a'-'z' words of length < 64"],
+      "edge_cases": [
+        {"label": "missing-prefix", "sample_input": "1 1\napple\nPREFIX bat\n", "expected_output": "NO"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <array>\n#include <iostream>\n#include <string>\n\nstruct TNode { bool end = false; std::array<TNode*, 26> ch{}; };\nvoid free_t(TNode *r) { if(!r) return; for(auto *p : r->ch) free_t(p); delete r; }\n\nint main() {\n    int n, q; if (!(std::cin >> n >> q)) return 0;\n    TNode *root = new TNode();\n    std::string op, w;\n    for (int i=0;i<n;++i) {\n        std::cin >> w; TNode *cur = root;\n        for (char c : w) { int idx = c - 'a'; if (!cur->ch[idx]) cur->ch[idx] = new TNode(); cur = cur->ch[idx]; }\n        cur->end = true;\n    }\n    for (int i=0;i<q;++i) {\n        std::cin >> op >> w; TNode *cur = root; bool ok = true;\n        for (char c : w) { int idx = c - 'a'; if (!cur->ch[idx]) { ok = false; break; } cur = cur->ch[idx]; }\n        if (ok && op == \"SEARCH\") ok = cur->end;\n        std::cout << (ok ? \"YES\" : \"NO\") << '\\n';\n    }\n    free_t(root);\n    return 0;\n}",
+      "sample_input": "2 3\ncat car\nSEARCH ca\nPREFIX ca\nSEARCH car\n",
+      "expected_output": "NO\nYES\nYES",
+      "assumptions": ["Lowercase 'a'-'z' words"],
+      "edge_cases": [
+        {"label": "missing-prefix", "sample_input": "1 1\napple\nPREFIX bat\n", "expected_output": "NO"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "TriesDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class TriesDemo {\n    static class TNode { boolean end; TNode[] ch = new TNode[26]; }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        TNode root = new TNode();\n        for (int i=0;i<n;i++) {\n            String w = sc.next(); TNode cur = root;\n            for (int j=0;j<w.length();j++) { int idx = w.charAt(j)-'a'; if(cur.ch[idx]==null) cur.ch[idx]=new TNode(); cur=cur.ch[idx]; }\n            cur.end = true;\n        }\n        for (int i=0;i<q;i++) {\n            String op = sc.next(), w = sc.next(); TNode cur = root; boolean ok = true;\n            for (int j=0;j<w.length();j++) { int idx = w.charAt(j)-'a'; if(cur.ch[idx]==null){ok=false;break;} cur=cur.ch[idx]; }\n            if (ok && op.equals(\"SEARCH\")) ok = cur.end;\n            System.out.println(ok ? \"YES\" : \"NO\");\n        }\n    }\n}",
+      "sample_input": "2 3\ncat car\nSEARCH ca\nPREFIX ca\nSEARCH car\n",
+      "expected_output": "NO\nYES\nYES",
+      "assumptions": ["Lowercase 'a'-'z' words"],
+      "edge_cases": [
+        {"label": "missing-prefix", "sample_input": "1 1\napple\nPREFIX bat\n", "expected_output": "NO"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndata = sys.stdin.read().split()\nif len(data) >= 2:\n    n, q = int(data[0]), int(data[1])\n    root: dict = {}\n    idx = 2\n    for _ in range(n):\n        cur = root\n        for ch in data[idx]:\n            cur = cur.setdefault(ch, {})\n        cur[\"$\"] = True\n        idx += 1\n    for _ in range(q):\n        op, w = data[idx], data[idx + 1]; idx += 2\n        cur = root; ok = True\n        for ch in w:\n            if ch not in cur: ok = False; break\n            cur = cur[ch]\n        if ok and op == \"SEARCH\": ok = \"$\" in cur\n        print(\"YES\" if ok else \"NO\")\n",
+      "sample_input": "2 3\ncat car\nSEARCH ca\nPREFIX ca\nSEARCH car\n",
+      "expected_output": "NO\nYES\nYES",
+      "assumptions": ["Lowercase 'a'-'z' words"],
+      "edge_cases": [
+        {"label": "missing-prefix", "sample_input": "1 1\napple\nPREFIX bat\n", "expected_output": "NO"}
+      ]
+    }
+  ],
+  "advantages": [
+    "O(L) prefix and exact lookup; supports fast autocomplete."
+  ],
+  "limitations": [
+    "High memory usage when many nodes have sparse children (fixed 26-pointer arrays)."
+  ],
+  "common_mistakes": [
+    "Returning true for exact word search without checking the end-of-word marker."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Count Words with Prefix",
+      "prompt": "How can a Trie answer how many stored words start with prefix P in O(|P|) time?",
+      "hint": "Store a prefix_count integer on each node and increment it during insert."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:tries", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:tries", "status": "planned", "target_milestone": 7, "notes": "Trie visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:tries", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:tries", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}

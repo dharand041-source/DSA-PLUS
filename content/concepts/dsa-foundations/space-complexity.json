@@ -1,0 +1,53 @@
+{
+  "id": "c-04",
+  "slug": "space-complexity",
+  "title": "Space Complexity",
+  "module_slug": "dsa-foundations",
+  "difficulty": "beginner",
+  "prerequisites": ["intro-algorithms"],
+  "content_version": "1.0.0",
+  "is_theoretical": true,
+  "previous_slug": "time-complexity",
+  "next_slug": "asymptotic-notation",
+  "learning_objectives": [
+    "Distinguish between total space complexity (input + auxiliary) and auxiliary space.",
+    "Identify how extra arrays and recursion call-stack frames consume memory.",
+    "Recognize in-place algorithms that use O(1) auxiliary space."
+  ],
+  "introduction": "Space complexity measures the total memory an algorithm needs as a function of input size n. In practice, engineers pay close attention to auxiliary space—the extra temporary memory allocated beyond the input itself.",
+  "real_world_examples": [
+    "Rearranging chairs inside a single classroom without renting a second room is like an in-place O(1) auxiliary-space algorithm.",
+    "Photocopying an entire textbook to highlight notes uses O(n) extra space."
+  ],
+  "working_principle": "Memory usage comes from three parts: fixed program instructions/constants, the input data, and temporary variables or call-stack frames created during execution. When an algorithm creates a copy of an n-element array, its auxiliary space grows linearly with n.",
+  "advantages": [
+    "Helps prevent out-of-memory errors on embedded systems and large datasets.",
+    "Highlights time-space trade-offs where extra memory can speed up lookups."
+  ],
+  "limitations": [
+    "Focusing only on minimizing memory can sometimes force slower algorithms."
+  ],
+  "common_mistakes": [
+    "Forgetting that recursive function calls use stack memory proportional to recursion depth.",
+    "Confusing input array size with auxiliary space."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Compare Auxiliary Space",
+      "prompt": "Compare reversing an array using a second array of size n versus swapping elements from both ends using one temporary variable.",
+      "hint": "Count only the extra variables or arrays allocated by your algorithm."
+    }
+  ],
+  "quiz_ref": {
+    "ref_id": "quiz:space-complexity",
+    "status": "planned",
+    "target_milestone": 6,
+    "notes": "10-question assessment bank in Phase 6.7"
+  },
+  "viva_ref": {
+    "ref_id": "viva:space-complexity",
+    "status": "planned",
+    "target_milestone": 10,
+    "notes": "Viva questions in Milestone 10"
+  }
+}

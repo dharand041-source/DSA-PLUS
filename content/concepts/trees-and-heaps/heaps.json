@@ -1,0 +1,102 @@
+{
+  "id": "c-37",
+  "slug": "heaps",
+  "title": "Heaps",
+  "module_slug": "trees-and-heaps",
+  "difficulty": "intermediate",
+  "prerequisites": ["binary-trees", "array-traversal"],
+  "content_version": "1.0.0",
+  "is_theoretical": false,
+  "previous_slug": "binary-search-trees",
+  "next_slug": "priority-queues",
+  "learning_objectives": [
+    "Understand the complete-binary-tree array representation (parent (i-1)/2, children 2i+1, 2i+2).",
+    "Maintain the Min-Heap invariant using sift-down (heapify) in O(log n) time.",
+    "Build a Min-Heap from an unsorted array in O(n) bottom-up time."
+  ],
+  "introduction": "A binary heap is a complete binary tree stored compactly in an array. In a Min-Heap, every parent is smaller than or equal to its children, guaranteeing that the global minimum sits at index 0.",
+  "real_world_examples": [
+    "Efficiently finding the smallest item in a dynamic collection without fully sorting it."
+  ],
+  "working_principle": "Given an array of n elements, call sift_down(i) for i from n/2 - 1 down to 0. Sift-down compares node i with its left (2i+1) and right (2i+2) children, swaps with the smaller child if needed, and repeats.",
+  "algorithm_explanation": "Read n integers, build a Min-Heap bottom-up in O(n) time, and print the heap array.",
+  "pseudocode": "FOR i = n / 2 - 1 DOWNTO 0:\n  SIFT_DOWN(heap, n, i)",
+  "dry_run": [
+    {"step": 1, "state": "arr=[9, 5, 6, 2, 3], i=1 (val=5)", "explanation": "Children 2 and 3; swap 5 with 2 -> [9, 2, 6, 5, 3]."},
+    {"step": 2, "state": "i=0 (val=9)", "explanation": "Swap 9 with 2, then 9 with 3 -> [2, 3, 6, 5, 9]."}
+  ],
+  "complexity": {
+    "best_time": "O(n)",
+    "average_time": "O(n)",
+    "worst_time": "O(n)",
+    "auxiliary_space": "O(1)",
+    "notes": "Bottom-up build_heap runs in O(n) time and O(1) auxiliary space (iterative sift-down)."
+  },
+  "examples": [
+    {
+      "language": "c",
+      "execution_kind": "executable",
+      "source_code": "#include <stdio.h>\n\nvoid sift_down(int h[], int n, int i) {\n    while (1) {\n        int sm = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < n && h[l] < h[sm]) sm = l;\n        if (r < n && h[r] < h[sm]) sm = r;\n        if (sm == i) break;\n        int t = h[i]; h[i] = h[sm]; h[sm] = t; i = sm;\n    }\n}\n\nint main(void) {\n    int n, h[100];\n    if (scanf(\"%d\", &n) != 1 || n <= 0 || n > 100) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%d\", &h[i]);\n    for (int i = n / 2 - 1; i >= 0; i--) sift_down(h, n, i);\n    for (int i = 0; i < n; i++) printf(\"%d%c\", h[i], i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "5\n9 5 6 2 3\n",
+      "expected_output": "2 3 6 5 9",
+      "assumptions": ["1 <= n <= 100"],
+      "edge_cases": [
+        {"label": "single-element", "sample_input": "1\n4\n", "expected_output": "4"}
+      ]
+    },
+    {
+      "language": "cpp",
+      "execution_kind": "executable",
+      "source_code": "#include <iostream>\n#include <utility>\n#include <vector>\n\nvoid sift_down(std::vector<int>& h, int n, int i) {\n    while (true) {\n        int sm = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < n && h[l] < h[sm]) sm = l;\n        if (r < n && h[r] < h[sm]) sm = r;\n        if (sm == i) break;\n        std::swap(h[i], h[sm]); i = sm;\n    }\n}\n\nint main() {\n    int n; if (!(std::cin >> n) || n <= 0) return 0;\n    std::vector<int> h(n); for (int i = 0; i < n; ++i) std::cin >> h[i];\n    for (int i = n / 2 - 1; i >= 0; --i) sift_down(h, n, i);\n    for (int i = 0; i < n; ++i) std::cout << h[i] << (i + 1 == n ? '\\n' : ' ');\n    return 0;\n}",
+      "sample_input": "5\n9 5 6 2 3\n",
+      "expected_output": "2 3 6 5 9",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-element", "sample_input": "1\n4\n", "expected_output": "4"}
+      ]
+    },
+    {
+      "language": "java",
+      "execution_kind": "executable",
+      "class_name": "HeapsDemo",
+      "source_code": "import java.util.Scanner;\n\npublic class HeapsDemo {\n    static void siftDown(int[] h, int n, int i) {\n        while (true) {\n            int sm = i, l = 2 * i + 1, r = 2 * i + 2;\n            if (l < n && h[l] < h[sm]) sm = l;\n            if (r < n && h[r] < h[sm]) sm = r;\n            if (sm == i) break;\n            int t = h[i]; h[i] = h[sm]; h[sm] = t; i = sm;\n        }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(); if (n <= 0) return;\n        int[] h = new int[n]; for (int i = 0; i < n; i++) h[i] = sc.nextInt();\n        for (int i = n / 2 - 1; i >= 0; i--) siftDown(h, n, i);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) { if (i > 0) sb.append(' '); sb.append(h[i]); }\n        System.out.println(sb);\n    }\n}",
+      "sample_input": "5\n9 5 6 2 3\n",
+      "expected_output": "2 3 6 5 9",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-element", "sample_input": "1\n4\n", "expected_output": "4"}
+      ]
+    },
+    {
+      "language": "python",
+      "execution_kind": "executable",
+      "source_code": "import sys\n\ndef sift_down(h: list[int], n: int, i: int) -> None:\n    while True:\n        sm = i; l = 2 * i + 1; r = 2 * i + 2\n        if l < n and h[l] < h[sm]: sm = l\n        if r < n and h[r] < h[sm]: sm = r\n        if sm == i: break\n        h[i], h[sm] = h[sm], h[i] ; i = sm\n\ndata = sys.stdin.read().split()\nif data:\n    n = int(data[0])\n    h = [int(x) for x in data[1:1 + n]]\n    for i in range(n // 2 - 1, -1, -1):\n        sift_down(h, n, i)\n    print(\" \".join(str(x) for x in h))\n",
+      "sample_input": "5\n9 5 6 2 3\n",
+      "expected_output": "2 3 6 5 9",
+      "assumptions": ["n >= 1"],
+      "edge_cases": [
+        {"label": "single-element", "sample_input": "1\n4\n", "expected_output": "4"}
+      ]
+    }
+  ],
+  "advantages": [
+    "O(1) minimum/maximum peek, O(log n) insert/extract, and O(n) bottom-up heap construction."
+  ],
+  "limitations": [
+    "Searching for an arbitrary element takes O(n) time."
+  ],
+  "common_mistakes": [
+    "Building a heap by inserting n elements one-by-one (O(n log n)) when bottom-up heapify is O(n)."
+  ],
+  "practice_exercises": [
+    {
+      "title": "Max-Heap Conversion",
+      "prompt": "What two comparisons change in sift_down to build a Max-Heap instead of a Min-Heap?",
+      "hint": "Replace h[l] < h[sm] and h[r] < h[sm] with >."
+    }
+  ],
+  "quiz_ref": {"ref_id": "quiz:heaps", "status": "planned", "target_milestone": 6, "notes": "10-question assessment bank in Phase 6.7"},
+  "visualization_ref": {"ref_id": "viz:heaps", "status": "planned", "target_milestone": 7, "notes": "Heap visualizer"},
+  "code_mentor_ref": {"ref_id": "mentor:heaps", "status": "planned", "target_milestone": 8, "notes": "Code Mentor support"},
+  "viva_ref": {"ref_id": "viva:heaps", "status": "planned", "target_milestone": 10, "notes": "Viva questions in Milestone 10"}
+}
